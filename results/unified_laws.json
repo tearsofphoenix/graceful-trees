@@ -1,0 +1,471 @@
+{
+  "ser_full_connectivity": {
+    "4": {
+      "n": 4,
+      "total_labeled_graceful_trees_mod_comp": 2,
+      "rosa_Pn_component_size": 2,
+      "is_G_n_connected": true,
+      "num_components": 1,
+      "component_sizes": [
+        2
+      ]
+    },
+    "5": {
+      "n": 5,
+      "total_labeled_graceful_trees_mod_comp": 6,
+      "rosa_Pn_component_size": 6,
+      "is_G_n_connected": true,
+      "num_components": 1,
+      "component_sizes": [
+        6
+      ]
+    },
+    "6": {
+      "n": 6,
+      "total_labeled_graceful_trees_mod_comp": 20,
+      "rosa_Pn_component_size": 20,
+      "is_G_n_connected": true,
+      "num_components": 1,
+      "component_sizes": [
+        20
+      ]
+    },
+    "7": {
+      "n": 7,
+      "total_labeled_graceful_trees_mod_comp": 82,
+      "rosa_Pn_component_size": 82,
+      "is_G_n_connected": true,
+      "num_components": 1,
+      "component_sizes": [
+        82
+      ]
+    },
+    "8": {
+      "n": 8,
+      "total_labeled_graceful_trees_mod_comp": 376,
+      "rosa_Pn_component_size": 376,
+      "is_G_n_connected": true,
+      "num_components": 1,
+      "component_sizes": [
+        376
+      ]
+    }
+  },
+  "ser_from_rosa_path": {
+    "4": {
+      "n": 4,
+      "total_unlabeled_trees": 2,
+      "reached_from_single_Pn": 2,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 1,
+      "dist_histogram": {
+        "0": 1,
+        "1": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 2,
+      "dist_le_leaves_minus_2_pct": 100.0,
+      "max_excess_over_leaves_minus_2": 0,
+      "labeled_states_explored": 2,
+      "expansions": 2,
+      "exact_full_component": true,
+      "elapsed_sec": 0.0
+    },
+    "5": {
+      "n": 5,
+      "total_unlabeled_trees": 3,
+      "reached_from_single_Pn": 3,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 2,
+      "dist_histogram": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 3,
+      "dist_le_leaves_minus_2_pct": 100.0,
+      "max_excess_over_leaves_minus_2": 0,
+      "labeled_states_explored": 6,
+      "expansions": 6,
+      "exact_full_component": true,
+      "elapsed_sec": 0.0
+    },
+    "6": {
+      "n": 6,
+      "total_unlabeled_trees": 6,
+      "reached_from_single_Pn": 6,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 4,
+      "dist_histogram": {
+        "0": 1,
+        "1": 3,
+        "2": 1,
+        "4": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 5,
+      "dist_le_leaves_minus_2_pct": 83.33,
+      "max_excess_over_leaves_minus_2": 1,
+      "labeled_states_explored": 20,
+      "expansions": 20,
+      "exact_full_component": true,
+      "elapsed_sec": 0.0
+    },
+    "7": {
+      "n": 7,
+      "total_unlabeled_trees": 11,
+      "reached_from_single_Pn": 11,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 5,
+      "dist_histogram": {
+        "0": 1,
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "5": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 9,
+      "dist_le_leaves_minus_2_pct": 81.82,
+      "max_excess_over_leaves_minus_2": 1,
+      "labeled_states_explored": 82,
+      "expansions": 82,
+      "exact_full_component": true,
+      "elapsed_sec": 0.002
+    },
+    "8": {
+      "n": 8,
+      "total_unlabeled_trees": 23,
+      "reached_from_single_Pn": 23,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 6,
+      "dist_histogram": {
+        "0": 1,
+        "1": 6,
+        "2": 9,
+        "3": 3,
+        "4": 2,
+        "5": 1,
+        "6": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 19,
+      "dist_le_leaves_minus_2_pct": 82.61,
+      "max_excess_over_leaves_minus_2": 1,
+      "labeled_states_explored": 203,
+      "expansions": 187,
+      "exact_full_component": false,
+      "elapsed_sec": 0.007
+    },
+    "9": {
+      "n": 9,
+      "total_unlabeled_trees": 47,
+      "reached_from_single_Pn": 47,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 8,
+      "dist_histogram": {
+        "0": 1,
+        "1": 8,
+        "2": 16,
+        "3": 12,
+        "4": 3,
+        "5": 5,
+        "6": 1,
+        "8": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 39,
+      "dist_le_leaves_minus_2_pct": 82.98,
+      "max_excess_over_leaves_minus_2": 2,
+      "labeled_states_explored": 494,
+      "expansions": 485,
+      "exact_full_component": false,
+      "elapsed_sec": 0.03
+    },
+    "10": {
+      "n": 10,
+      "total_unlabeled_trees": 106,
+      "reached_from_single_Pn": 106,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 9,
+      "dist_histogram": {
+        "0": 1,
+        "1": 13,
+        "2": 33,
+        "3": 30,
+        "4": 13,
+        "5": 8,
+        "6": 6,
+        "7": 1,
+        "9": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 93,
+      "dist_le_leaves_minus_2_pct": 87.74,
+      "max_excess_over_leaves_minus_2": 2,
+      "labeled_states_explored": 1188,
+      "expansions": 1178,
+      "exact_full_component": false,
+      "elapsed_sec": 0.106
+    },
+    "11": {
+      "n": 11,
+      "total_unlabeled_trees": 235,
+      "reached_from_single_Pn": 235,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 11,
+      "dist_histogram": {
+        "0": 1,
+        "1": 14,
+        "2": 61,
+        "3": 73,
+        "4": 38,
+        "5": 24,
+        "6": 13,
+        "7": 6,
+        "8": 2,
+        "9": 1,
+        "10": 1,
+        "11": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 196,
+      "dist_le_leaves_minus_2_pct": 83.4,
+      "max_excess_over_leaves_minus_2": 3,
+      "labeled_states_explored": 1379,
+      "expansions": 1375,
+      "exact_full_component": false,
+      "elapsed_sec": 0.123
+    },
+    "12": {
+      "n": 12,
+      "total_unlabeled_trees": 551,
+      "reached_from_single_Pn": 551,
+      "coverage_pct": 100.0,
+      "missing_count": 0,
+      "max_ser_dist_from_Pn": 12,
+      "dist_histogram": {
+        "0": 1,
+        "1": 18,
+        "2": 97,
+        "3": 167,
+        "4": 124,
+        "5": 70,
+        "6": 39,
+        "7": 21,
+        "8": 8,
+        "9": 3,
+        "10": 2,
+        "12": 1
+      },
+      "dist_le_leaves_minus_2_cnt": 473,
+      "dist_le_leaves_minus_2_pct": 85.84,
+      "max_excess_over_leaves_minus_2": 3,
+      "labeled_states_explored": 2183,
+      "expansions": 2180,
+      "exact_full_component": false,
+      "elapsed_sec": 0.238
+    }
+  },
+  "recursive_alpha_gluing": {
+    "by_n": {
+      "2": {
+        "total_trees": 1,
+        "d1_covered": 1,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 1,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 1,
+        "d1_v1_missing": 0
+      },
+      "3": {
+        "total_trees": 1,
+        "d1_covered": 1,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 1,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 1,
+        "d1_v1_missing": 0
+      },
+      "4": {
+        "total_trees": 2,
+        "d1_covered": 2,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 2,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 2,
+        "d1_v1_missing": 0
+      },
+      "5": {
+        "total_trees": 3,
+        "d1_covered": 3,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 3,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 3,
+        "d1_v1_missing": 0
+      },
+      "6": {
+        "total_trees": 6,
+        "d1_covered": 6,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 6,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 6,
+        "d1_v1_missing": 0
+      },
+      "7": {
+        "total_trees": 11,
+        "d1_covered": 11,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 11,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 10,
+        "d1_v1_missing": 0
+      },
+      "8": {
+        "total_trees": 23,
+        "d1_covered": 23,
+        "d1_pct": 100.0,
+        "d1_v1_covered": 23,
+        "d1_v1_pct": 100.0,
+        "d1_v1_alpha_proved": 21,
+        "d1_v1_missing": 0
+      },
+      "9": {
+        "total_trees": 47,
+        "d1_covered": 46,
+        "d1_pct": 97.87,
+        "d1_v1_covered": 46,
+        "d1_v1_pct": 97.87,
+        "d1_v1_alpha_proved": 42,
+        "d1_v1_missing": 1
+      },
+      "10": {
+        "total_trees": 106,
+        "d1_covered": 103,
+        "d1_pct": 97.17,
+        "d1_v1_covered": 103,
+        "d1_v1_pct": 97.17,
+        "d1_v1_alpha_proved": 94,
+        "d1_v1_missing": 3
+      },
+      "11": {
+        "total_trees": 235,
+        "d1_covered": 226,
+        "d1_pct": 96.17,
+        "d1_v1_covered": 226,
+        "d1_v1_pct": 96.17,
+        "d1_v1_alpha_proved": 205,
+        "d1_v1_missing": 9
+      }
+    },
+    "minimal_obstructions_d1": [
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "invariants": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 4,
+          "leaf_ratio": 0.4444444444444444,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      }
+    ],
+    "minimal_obstructions_d1_v1": [
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "invariants": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 4,
+          "leaf_ratio": 0.4444444444444444,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      }
+    ],
+    "elapsed_sec": 0.757
+  },
+  "one_cut_rosa_spiders_verified": 12
+}

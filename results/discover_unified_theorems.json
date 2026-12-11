@@ -1,0 +1,187 @@
+{
+  "inductive_grammar_u1": {
+    "by_n": {
+      "2": {
+        "total": 1,
+        "after_d1_growth": 1,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 1,
+        "u1_pct": 100.0,
+        "alpha_constructed": 1,
+        "time_sec": 0.0
+      },
+      "3": {
+        "total": 1,
+        "after_d1_growth": 1,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 1,
+        "u1_pct": 100.0,
+        "alpha_constructed": 1,
+        "time_sec": 0.0
+      },
+      "4": {
+        "total": 2,
+        "after_d1_growth": 2,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 2,
+        "u1_pct": 100.0,
+        "alpha_constructed": 2,
+        "time_sec": 0.0
+      },
+      "5": {
+        "total": 3,
+        "after_d1_growth": 3,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 3,
+        "u1_pct": 100.0,
+        "alpha_constructed": 3,
+        "time_sec": 0.0
+      },
+      "6": {
+        "total": 6,
+        "after_d1_growth": 6,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 6,
+        "u1_pct": 100.0,
+        "alpha_constructed": 6,
+        "time_sec": 0.0
+      },
+      "7": {
+        "total": 11,
+        "after_d1_growth": 11,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 11,
+        "u1_pct": 100.0,
+        "alpha_constructed": 10,
+        "time_sec": 0.02
+      },
+      "8": {
+        "total": 23,
+        "after_d1_growth": 23,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 23,
+        "u1_pct": 100.0,
+        "alpha_constructed": 21,
+        "time_sec": 0.06
+      },
+      "9": {
+        "total": 47,
+        "after_d1_growth": 47,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 47,
+        "u1_pct": 100.0,
+        "alpha_constructed": 42,
+        "time_sec": 0.15
+      },
+      "10": {
+        "total": 106,
+        "after_d1_growth": 106,
+        "after_d1_pct": 100.0,
+        "after_1ser_closure": 106,
+        "u1_pct": 100.0,
+        "alpha_constructed": 94,
+        "time_sec": 0.37
+      },
+      "11": {
+        "total": 235,
+        "after_d1_growth": 234,
+        "after_d1_pct": 99.57,
+        "after_1ser_closure": 234,
+        "u1_pct": 99.57,
+        "alpha_constructed": 211,
+        "time_sec": 1.06
+      }
+    },
+    "elapsed_sec": 1.66
+  },
+  "h4_rooted_n11": {
+    "n": 11,
+    "total_rooted_trees_checked": 1842,
+    "fails": 0,
+    "status": "SURVIVED",
+    "counterexamples": [],
+    "elapsed_sec": 0.34
+  },
+  "alpha_defect_n14": {
+    "n": 14,
+    "total_trees": 3159,
+    "defect_0_alpha": 2904,
+    "defect_1": 255,
+    "defect_ge_2_or_unresolved": 0,
+    "alpha_pct": 91.93,
+    "defect_le_1_pct": 100.0,
+    "unresolved_examples": [],
+    "elapsed_sec": 84.95
+  },
+  "spiders_3leg_one_cut": {
+    "max_m": 30,
+    "total_3leg_spiders": 781,
+    "one_cut_closed_covered": 438
+  },
+  "lobsters_hh_coverage": {
+    "7": {
+      "total_lobsters": 11,
+      "caterpillars": 10,
+      "proved_by_hh_le2": 11,
+      "pct": 100.0,
+      "cumulative_by_depth": {
+        "0": 10,
+        "1": 11
+      }
+    },
+    "8": {
+      "total_lobsters": 23,
+      "caterpillars": 20,
+      "proved_by_hh_le2": 23,
+      "pct": 100.0,
+      "cumulative_by_depth": {
+        "0": 20,
+        "1": 23
+      }
+    },
+    "9": {
+      "total_lobsters": 47,
+      "caterpillars": 36,
+      "proved_by_hh_le2": 47,
+      "pct": 100.0,
+      "cumulative_by_depth": {
+        "0": 36,
+        "1": 46,
+        "2": 47
+      }
+    },
+    "10": {
+      "total_lobsters": 105,
+      "caterpillars": 72,
+      "proved_by_hh_le2": 105,
+      "pct": 100.0,
+      "cumulative_by_depth": {
+        "0": 72,
+        "1": 100,
+        "2": 105
+      }
+    },
+    "11": {
+      "total_lobsters": 231,
+      "caterpillars": 136,
+      "proved_by_hh_le2": 230,
+      "pct": 99.57,
+      "cumulative_by_depth": {
+        "0": 136,
+        "1": 213,
+        "2": 230
+      }
+    },
+    "12": {
+      "total_lobsters": 532,
+      "caterpillars": 272,
+      "proved_by_hh_le2": 523,
+      "pct": 98.31,
+      "cumulative_by_depth": {
+        "0": 272,
+        "1": 467,
+        "2": 523
+      }
+    }
+  }
+}

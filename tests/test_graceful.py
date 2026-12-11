@@ -18,6 +18,8 @@ from constructive import (
     enumerate_hrnciar_haviar_neighbors,
     krt_rooted_product_label,
     spider_acc_constructive_label,
+    spider_one_cut_constructive_label,
+    subdivided_star_s2k_label,
 )
 from core import (
     OEIS_A000055,
@@ -94,26 +96,32 @@ def test_krt_rooted_product_theorem():
     print(f"[PASS] KRT Rooted Product Theorem verified up to n=100! Cert: {cert}")
 
 
-def test_spider_acc_one_cut_theorem():
-    # Verify One-Cut Rosa-Path Transfer Theorem on S(a, c, c) across parities and scales up to n=150
+def test_spider_one_cut_and_s2k_theorems():
+    # Verify One-Cut Rosa-Path Transfer Theorem on all 3 families up to n=201
     test_cases = [
-        [2, 2, 2],      # n=7 (minimal non-alpha tree)
-        [3, 2, 2],      # n=8 (odd a, even c)
-        [4, 3, 3],      # n=11 (even a, odd c)
-        [11, 12, 12],   # n=36
-        [16, 17, 17],   # n=51
-        [33, 33, 33],   # n=100
-        [49, 50, 50],   # n=150
+        [2, 2, 2], [3, 2, 2], [4, 3, 3], [33, 33, 33], [60, 70, 70],   # S(a, c, c)
+        [2, 2, 3], [5, 4, 5], [33, 33, 34], [60, 69, 70],              # S(a, c, c+1)
+        [1, 3, 2], [4, 5, 3], [20, 59, 30], [50, 99, 50],              # S(a, 2c-1, c)
     ]
     for legs in test_cases:
         n_sp, sp_edges = gen_spider(legs)
-        lab = spider_acc_constructive_label(n_sp, sp_edges)
-        assert lab is not None, f"Failed on S{tuple(legs)}"
+        out = spider_one_cut_constructive_label(n_sp, sp_edges)
+        assert out is not None, f"Failed on S{tuple(legs)}"
+        lab, cert = out
         assert verify_graceful_py(n_sp, sp_edges, lab), f"Py verify failed on S{tuple(legs)}"
         assert verify_graceful_c(n_sp, sp_edges, lab), f"C verify failed on S{tuple(legs)}"
-        lab2, cert = constructive_prove_graceful(n_sp, sp_edges)
+        lab2, _ = constructive_prove_graceful(n_sp, sp_edges)
         assert lab2 is not None and verify_graceful_py(n_sp, sp_edges, lab2)
-    print(f"[PASS] One-Cut Rosa-Path Transfer Theorem verified on {len(test_cases)} S(a,c,c) spiders up to n=150")
+    print(f"[PASS] Unified One-Cut Rosa-Path Transfer Theorem verified on {len(test_cases)} spiders across 3 families up to n=201")
+
+    # Verify Exact Parity-Reflection Theorem for ALL Subdivided Stars S(2^k), k = 2..100 (up to n = 201!)
+    for k in range(2, 101):
+        n_st, st_edges = gen_spider([2] * k)
+        lab = subdivided_star_s2k_label(n_st, st_edges)
+        assert lab is not None and lab[0] == 0, f"Failed on S(2^{k})"
+        assert verify_graceful_py(n_st, st_edges, lab)
+        assert verify_graceful_c(n_st, st_edges, lab)
+    print("[PASS] Exact Parity-Reflection Theorem verified for ALL subdivided stars S(2^k), k=2..100 (up to n=201)!")
 
 
 def test_hrnciar_haviar_transfers():
@@ -133,6 +141,6 @@ if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
     test_krt_rooted_product_theorem()
-    test_spider_acc_one_cut_theorem()
+    test_spider_one_cut_and_s2k_theorems()
     test_hrnciar_haviar_transfers()
     print("\nALL TESTS PASSED!")

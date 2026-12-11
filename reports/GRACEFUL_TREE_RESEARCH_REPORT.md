@@ -124,3 +124,35 @@ Top gradient-attributed structural features learned by the GNN:
 | n=75 | 240,000 | 240,000 | 17 / 3 / 0.35 | 24.46 / 4.88 / 0.37 | **GRACEFUL** (98,870 steps, 0.156s) |
 | n=100 | 240,000 | 240,000 | 22 / 5 / 0.37 | 29.92 / 5.26 / 0.37 | **GRACEFUL** (219,734 steps, 0.443s) |
 
+## 6. Unified Constructive Laws & Roadmap Toward a Complete Proof
+
+### 6.1 Matroid-Intersection Reconfiguration Graph $\mathcal{G}_n$ & Single-Seed Rosa Path $P_n$ Reachability
+
+Recasting graceful trees on $\{0, \dots, m\}$ as common bases of the **Graphic Matroid** $M_{\text{graph}}(K_{m+1})$ and the **Difference Partition Matroid** $M_{\text{diff}}$, a **Single-Edge Rewire (SER)** removes any edge $(x, y)$ of length $d$ (splitting $V$ into $A \sqcup B$) and inserts any crossing edge $(u, v) \in A \times B$ of the same length $d$ (keeping vertex labels $f(i)=i$ 100% invariant).
+
+- **Exact Connectivity of $\mathcal{G}_n$**: Exhaustive enumeration confirms $\mathcal{G}_n$ is **100% connected (1 single component)** across ALL labeled graceful trees (modulo complement) for every $n = 4 \dots 9$: `n=4 (2)`, `n=5 (6)`, `n=6 (20)`, `n=7 (82)`, `n=8 (376)`, and `n=9 (2,010)`.
+- **Single-Seed Reachability from ONE Tree $(P_n, f_{\text{Rosa}})$**:
+  - Reaches **100.00% of all non-isomorphic unlabeled trees** for $n = 4 \dots 12$ (`551/551` at $n=12$ in 0.24s) and **99.85% (`1,299/1,301`)** at $n = 13$ (0.72s).
+  - **83%–90%** of all trees are reached in $\le L - 2$ single-edge rewires ($L$ = leaf count).
+
+### 6.2 Universal $\alpha$-Cut Bridge Dilation (Rule D1) & The Unique $S(2^k)$ Obstruction
+
+- **Rule D1 ($\alpha$-Cut Bridge Dilation)**: Dilating any $\alpha$-tree $A$ at its cut $L$ by $+k$ opens the contiguous gap $[L, L+k-1]$ and shifts $A$'s differences to $\{k+1, \dots, m\}$, allowing any graceful tree $B$ of size $k$ to plug in via bridge $(a, b)$ of difference $k$ whenever $h(a) + k - L \in \{g(b), k-1-g(b)\}$ ($a \in A_{\text{low}}$) or $h(a) - L \in \{g(b), k-1-g(b)\}$ ($a \in A_{\text{high}}$).
+- **Bottom-Up Inductive Coverage from $K_1$**:
+  - Pure Rule D1 alone generates **100%** of trees for $n \le 8$ (including the non-$\alpha$ tree $S(2,2,2)$), **97.87%** ($46/47$) at $n=9$, and **97.17%** ($103/106$) at $n=10$.
+  - Adding 1-Step SER closure ($\mathcal{U}_1 = \text{Rule D1} + \text{1-SER}$ from $K_1$) reaches **100.00% for $n = 2 \dots 10$** (`106/106`) and **99.57% (`234/235`) at $n=11$**.
+  - **Unique Obstruction**: The sole missing tree of pure D1 at $n=9$ is $S(2^4)$, and the sole missing tree of $\mathcal{U}_1$ at $n=11$ is $S(2^5)$ — both belonging to the subdivided star family $S(2^k)$.
+- **Exact 3-Line Parity-Reflection Theorem for ALL $S(2^k)$ ($k \ge 1$, [`subdivided_star_s2k_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: Setting $f(\text{center})=0$, $f(u_i) = 2i$, $f(w_i) = 2k + 1 - 2i$ ($i=1\dots k$) realizes all even differences $\{2, 4, \dots, 2k\}$ on central edges and all odd differences $|4i - (2k+1)|$ (splitting cleanly into $\{1 \bmod 4\} \cup \{3 \bmod 4\}$) on leaf edges — eliminating the unique $S(2^k)$ obstruction in $O(n)$ with $f(\text{center})=0$ (verified for all $k=2\dots 100$, up to $n=201$).
+
+### 6.3 Exact `H4` ($f(r) \in \{0, 1\}$) Verification ($n \le 12$) & Conditional Reduction Roadmap
+
+- **Exact `H4` Audit**: Verified across **ALL 7,937 non-isomorphic rooted trees for $n = 1 \dots 12$** (including all 1,842 rooted trees at $n=11$ in 0.34s and all 4,766 rooted trees at $n=12$ in 2.47s) with **0 counterexamples**.
+- **Theorem (`H4`-Induced Universal Pendant Extension)**: Conditioned on `H4` for size $< n$, Rule D1 unconditionally proves graceful every tree containing a pendant $P_3$ (Type S1), a pendant depth-2 star $K_{1, s+1}$ attached via a leaf (Type S2), or any pendant $\alpha$-subtree $(A, a)$ admitting $\alpha$-labelings with $a$ at both cut-distance 0 and cut-distance 1 (Type S3).
+- Combined with Rosa (1967) caterpillars and Hrnčiar–Haviar (2001) diameter $\le 5$ trees, this reduces **100% of trees for $n \le 10$**, **99.57% at $n=11$**, **99.09% at $n=12$**, and **98.16% (`1,277/1,301`) at $n=13$** — isolating the exact remaining barrier to trees of diameter $\ge 6$ whose every distance-2 pendant subtree lacks a cut-distance-0 $\alpha$-labeling (minimal prototype: $(P_5, \text{middle})$).
+
+### 6.4 Exact Almost-$\alpha$ Frontier ($\delta_\alpha(T) \le 1$ on ALL 5,406 Trees $n \le 14$) & Unified One-Cut Spiders
+
+- **Exact $n = 14$ Audit (3,159 trees, 84.95s)**: **2,904 (91.93%)** are exact $\alpha$-trees ($\delta_\alpha=0$), **255 (8.07%)** have $\delta_\alpha=1$, and **0 trees** require $\delta_\alpha \ge 2$ (total **5,406 / 5,406** trees $n \le 14$ satisfy $\delta_\alpha(T) \le 1$).
+- **Defect Cancellation**: Joining two non-$\alpha$ $S(2,2,2)$ trees by a center-edge, leaf-edge, or path of length 2 cancels their $\alpha$-defect back to $\delta_\alpha = 0$ (exact $\alpha$-trees).
+- **Unified One-Cut Rosa-Path Transfer Family**: Extended to THREE infinite $O(n)$ 3-leg spider families — $S(a, c, c)$, $S(a, c, c+1)$, and $S(a, 2c-1, c)$ — covering **438 / 781 (56.08%)** of all 3-leg spiders $m \le 30$ in a single path cut (verified up to $n = 201$).
+

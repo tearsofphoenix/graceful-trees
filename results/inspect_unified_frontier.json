@@ -1,0 +1,712 @@
+{
+  "h4_rooted_n12": {
+    "n": 12,
+    "total_rooted_checked": 4766,
+    "fails": 0,
+    "status": "SURVIVED",
+    "counterexamples": [],
+    "elapsed_sec": 2.47
+  },
+  "u1_n11_uncapped": {
+    "n11_covered": 234,
+    "n11_total": 235,
+    "n11_missing": [
+      {
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "inv": {
+          "n": 11,
+          "diameter": 4,
+          "max_deg": 5,
+          "leaves": 5,
+          "leaf_ratio": 0.45454545454545453,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.09090909090909091,
+          "non_cat_verts": 3,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      }
+    ]
+  },
+  "h4_safe_peel_audit": {
+    "by_n": {
+      "7": {
+        "total": 11,
+        "reducible_or_cat": 10,
+        "reducible_pct": 90.91,
+        "irreducible_count": 1,
+        "breakdown": {
+          "Caterpillar": 10,
+          "IRREDUCIBLE": 1
+        }
+      },
+      "8": {
+        "total": 23,
+        "reducible_or_cat": 22,
+        "reducible_pct": 95.65,
+        "irreducible_count": 1,
+        "breakdown": {
+          "Caterpillar": 20,
+          "S3_General_H4Safe_Pendant": 1,
+          "S1_Pendant_P3": 1,
+          "IRREDUCIBLE": 1
+        }
+      },
+      "9": {
+        "total": 47,
+        "reducible_or_cat": 43,
+        "reducible_pct": 91.49,
+        "irreducible_count": 4,
+        "breakdown": {
+          "Caterpillar": 36,
+          "IRREDUCIBLE": 4,
+          "S3_General_H4Safe_Pendant": 2,
+          "S1_Pendant_P3": 4,
+          "S2_Pendant_Depth2_Star": 1
+        }
+      },
+      "10": {
+        "total": 106,
+        "reducible_or_cat": 96,
+        "reducible_pct": 90.57,
+        "irreducible_count": 10,
+        "breakdown": {
+          "Caterpillar": 72,
+          "S3_General_H4Safe_Pendant": 5,
+          "S1_Pendant_P3": 14,
+          "IRREDUCIBLE": 10,
+          "S2_Pendant_Depth2_Star": 5
+        }
+      },
+      "11": {
+        "total": 235,
+        "reducible_or_cat": 216,
+        "reducible_pct": 91.91,
+        "irreducible_count": 19,
+        "breakdown": {
+          "Caterpillar": 136,
+          "S2_Pendant_Depth2_Star": 20,
+          "S3_General_H4Safe_Pendant": 19,
+          "S1_Pendant_P3": 41,
+          "IRREDUCIBLE": 19
+        }
+      },
+      "12": {
+        "total": 551,
+        "reducible_or_cat": 506,
+        "reducible_pct": 91.83,
+        "irreducible_count": 45,
+        "breakdown": {
+          "Caterpillar": 272,
+          "IRREDUCIBLE": 45,
+          "S3_General_H4Safe_Pendant": 50,
+          "S1_Pendant_P3": 123,
+          "S2_Pendant_Depth2_Star": 61
+        }
+      }
+    },
+    "small_irreducible_examples": [
+      {
+        "n": 7,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "inv": {
+          "n": 7,
+          "diameter": 4,
+          "max_deg": 3,
+          "leaves": 3,
+          "leaf_ratio": 0.42857142857142855,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.14285714285714285,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 8,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "inv": {
+          "n": 8,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 4,
+          "leaf_ratio": 0.5,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.0,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "inv": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 5,
+          "leaf_ratio": 0.5555555555555556,
+          "branch_pts": 2,
+          "bipartite_imbalance": 0.3333333333333333,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "inv": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 5,
+          "leaf_ratio": 0.5555555555555556,
+          "branch_pts": 2,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "inv": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 4,
+          "leaf_ratio": 0.4444444444444444,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "inv": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 5,
+          "leaves": 5,
+          "leaf_ratio": 0.5555555555555556,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "inv": {
+          "n": 10,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 6,
+          "leaf_ratio": 0.6,
+          "branch_pts": 2,
+          "bipartite_imbalance": 0.2,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "inv": {
+          "n": 10,
+          "diameter": 4,
+          "max_deg": 3,
+          "leaves": 6,
+          "leaf_ratio": 0.6,
+          "branch_pts": 4,
+          "bipartite_imbalance": 0.4,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "inv": {
+          "n": 10,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 6,
+          "leaf_ratio": 0.6,
+          "branch_pts": 3,
+          "bipartite_imbalance": 0.2,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            9
+          ]
+        ],
+        "inv": {
+          "n": 10,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 5,
+          "leaf_ratio": 0.5,
+          "branch_pts": 2,
+          "bipartite_imbalance": 0.2,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      },
+      {
+        "n": 10,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "inv": {
+          "n": 10,
+          "diameter": 4,
+          "max_deg": 5,
+          "leaves": 6,
+          "leaf_ratio": 0.6,
+          "branch_pts": 2,
+          "bipartite_imbalance": 0.0,
+          "non_cat_verts": 1,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      }
+    ],
+    "elapsed_sec": 0.07
+  }
+}

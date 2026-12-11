@@ -472,27 +472,23 @@ def caterpillar_alpha_label_variants(n: int, edges: Sequence[Tuple[int, int]]) -
 
 
 # =========================================================================
-# Theorem 3b: Exact O(n) One-Cut Rosa-Path Transfer for ALL 3-Leg Spiders S(a, c, c)
-#   Given S(a, c, c) (two equal legs of length c >= 1 and one arbitrary leg a >= 1,
-#   m = a + 2c):
-#     1. Label P_{m+1} = (v_0, ..., v_m) via Rosa's alternating path labeling:
-#          f(v_{2j}) = j,   f(v_{2j+1}) = m - j.
-#     2. Delete edge (v_{a+c}, v_{a+c+1}) (exact difference = c) and add edge
-#        (v_a, v_m) (exact difference = c because a === m (mod 2)!).
-#     3. Vertex v_a becomes the center with 3 legs of lengths a, c, and c!
+# Theorem 3b: Exact O(n) One-Cut Rosa-Path Transfer for THREE Infinite
+#   3-Leg Spider Families: S(a, c, c), S(a, c, c+1), and S(a, 2c-1, c)
+#   Start from Rosa's alternating path P_{m+1} = (v_0, ..., v_m):
+#     f(v_{2j}) = j,   f(v_{2j+1}) = m - j,   |f(v_i)-f(v_{i+1})| = m - i.
+#     - S(a, c, c)   : delete (v_{a+c}, v_{a+c+1}) [diff c], add (v_a, v_m) [diff c, same parity].
+#     - S(a, c, c+1) : delete (v_{a+c}, v_{a+c+1}) [diff c+1], add (v_a, v_m) [diff c+1, opp parity].
+#     - S(a, 2c-1, c): delete (v_{a+2c-1}, v_{a+2c}) [diff c], add (v_a, v_{a+2c}) [diff c, direct].
 # =========================================================================
-def spider_acc_constructive_label(n: int, edges: Sequence[Tuple[int, int]]) -> Optional[List[int]]:
+def spider_one_cut_constructive_label(n: int, edges: Sequence[Tuple[int, int]]) -> Optional[Tuple[List[int], str]]:
     if n < 7:
         return None
     adj = build_adj(n, edges)
     branch_verts = [u for u in range(n) if len(adj[u]) >= 3]
-    if len(branch_verts) != 1:
+    if len(branch_verts) != 1 or len(adj[branch_verts[0]]) != 3:
         return None
     center = branch_verts[0]
-    if len(adj[center]) != 3:
-        return None
 
-    # Extract the 3 leg paths starting from center
     legs: List[List[int]] = []
     for start in adj[center]:
         leg = [start]
@@ -505,39 +501,84 @@ def spider_acc_constructive_label(n: int, edges: Sequence[Tuple[int, int]]) -> O
             leg.append(cur)
         legs.append(leg)
 
-    # Check if two legs have equal length c
-    lens = [len(L) for L in legs]
-    a_idx = -1
-    if lens[0] == lens[1]:
-        a_idx, b_idx, c_idx = 2, 0, 1
-    elif lens[0] == lens[2]:
-        a_idx, b_idx, c_idx = 1, 0, 2
-    elif lens[1] == lens[2]:
-        a_idx, b_idx, c_idx = 0, 1, 2
+    m = n - 1
+    perms = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+    for ia, ib, ic in perms:
+        la, lb, lc = legs[ia], legs[ib], legs[ic]
+        a, b, c = len(la), len(lb), len(lc)
+
+        if c == b or c == b + 1:
+            path_verts = list(reversed(la)) + [center] + list(lb) + list(reversed(lc))
+            labels = [-1] * n
+            for k, u in enumerate(path_verts):
+                labels[u] = (k // 2) if (k % 2 == 0) else (m - k // 2)
+            if verify_graceful_py(n, edges, labels):
+                fam = f"S({a},{b},{b})" if c == b else f"S({a},{b},{b+1})"
+                return labels, f"One-Cut Rosa-Path Transfer (Reversed): {fam} (n={n})"
+
+        if b == 2 * c - 1:
+            path_verts = list(reversed(la)) + [center] + list(lb) + list(lc)
+            labels = [-1] * n
+            for k, u in enumerate(path_verts):
+                labels[u] = (k // 2) if (k % 2 == 0) else (m - k // 2)
+            if verify_graceful_py(n, edges, labels):
+                return labels, f"One-Cut Rosa-Path Transfer (Direct): S({a},{b},{c}) (n={n})"
+
+    return None
+
+
+def spider_acc_constructive_label(n: int, edges: Sequence[Tuple[int, int]]) -> Optional[List[int]]:
+    """Backward-compatible wrapper returning labels for One-Cut Rosa-Path Transfer spiders."""
+    out = spider_one_cut_constructive_label(n, edges)
+    return out[0] if out is not None else None
+
+
+# =========================================================================
+# Theorem 3c: Exact O(n) Parity-Reflection Theorem for ALL Subdivided Stars S(2^k)
+#   (The unique minimal obstruction to pure Rule-D1 alpha-cut dilation!)
+#   For ANY k >= 1 (n = 2k + 1 vertices, m = 2k edges):
+#     f(center) = 0,   f(mid_i) = 2i,   f(leaf_i) = 2k + 1 - 2i   (i = 1..k).
+#   Central edges give all evens {2, 4, ..., 2k};
+#   Leaf edges |4i - (2k+1)| split cleanly into {1 mod 4} U {3 mod 4} = all odds {1..2k-1}!
+# =========================================================================
+def subdivided_star_s2k_label(n: int, edges: Sequence[Tuple[int, int]]) -> Optional[List[int]]:
+    if n < 3 or n % 2 == 0:
+        return None
+    k = (n - 1) // 2
+    adj = build_adj(n, edges)
+    branch_verts = [u for u in range(n) if len(adj[u]) >= 3]
+    if k == 1:
+        return [0, 2, 1] if len(edges) == 2 and verify_graceful_py(3, edges, [0, 2, 1]) else None
+    if k == 2:
+        # S(2,2) = P_5; find center (unique vertex with two neighbors of deg 2)
+        centers = [u for u in range(n) if len(adj[u]) == 2 and all(len(adj[v]) == 2 for v in adj[u])]
+        if len(centers) != 1:
+            return None
+        center = centers[0]
     else:
+        if len(branch_verts) != 1 or len(adj[branch_verts[0]]) != k:
+            return None
+        center = branch_verts[0]
+
+    # Verify every neighbor of center has degree 2 and leads to a leaf
+    legs: List[Tuple[int, int]] = []
+    for mid in adj[center]:
+        if len(adj[mid]) != 2:
+            return None
+        leaf = adj[mid][0] if adj[mid][1] == center else adj[mid][1]
+        if len(adj[leaf]) != 1:
+            return None
+        legs.append((mid, leaf))
+    if len(legs) != k:
         return None
 
-    leg_a = legs[a_idx]  # length a, ordered center -> tip
-    leg_b = legs[b_idx]  # length c, ordered center -> tip
-    leg_c = legs[c_idx]  # length c, ordered center -> tip
-    m = n - 1
-
-    # Map vertices of S(a, c, c) to positions 0..m on the Rosa path:
-    #   v_0 .. v_{a-1}: leg_a reversed (tip -> near center)
-    #   v_a           : center
-    #   v_{a+1}..v_{a+c}: leg_b (near center -> tip)
-    #   v_{a+c+1}..v_m  : leg_c reversed (tip -> near center, so v_m is adjacent to center v_a!)
-    path_verts = list(reversed(leg_a)) + [center] + list(leg_b) + list(reversed(leg_c))
-    assert len(path_verts) == n
-
     labels = [-1] * n
-    for k, u in enumerate(path_verts):
-        if k % 2 == 0:
-            labels[u] = k // 2
-        else:
-            labels[u] = m - (k // 2)
+    labels[center] = 0
+    for idx, (mid, leaf) in enumerate(legs, start=1):
+        labels[mid] = 2 * idx
+        labels[leaf] = 2 * k + 1 - 2 * idx
 
-    assert verify_graceful_py(n, edges, labels), "S(a,c,c) One-Cut Transfer formula failed!"
+    assert verify_graceful_py(n, edges, labels), "S(2^k) Parity-Reflection formula failed!"
     return labels
 
 
@@ -545,8 +586,9 @@ def spider_acc_constructive_label(n: int, edges: Sequence[Tuple[int, int]]) -> O
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling
-#     2. Exact One-Cut Rosa-Path Transfer for 3-leg spiders S(a, c, c)
-#     3. Recursive KRT Rooted-Product Decomposition (T = T0 o_r H)
+#     2. Exact Parity-Reflection Theorem for ALL Subdivided Stars S(2^k)
+#     3. Exact One-Cut Rosa-Path Transfer for S(a,c,c), S(a,c,c+1), S(a,2c-1,c)
+#     4. Recursive KRT Rooted-Product Decomposition (T = T0 o_r H)
 # =========================================================================
 def constructive_prove_graceful(
     n: int, edges: Sequence[Tuple[int, int]]
@@ -561,12 +603,17 @@ def constructive_prove_graceful(
     if lab is not None:
         return lab, f"Rosa(1967) Caterpillar alpha-labeling (n={n})"
 
-    # 2. Exact One-Cut Rosa-Path Transfer for 3-leg spiders S(a, c, c)
-    lab = spider_acc_constructive_label(n, edges)
+    # 2. Exact Parity-Reflection Theorem for ALL Subdivided Stars S(2^k)
+    lab = subdivided_star_s2k_label(n, edges)
     if lab is not None:
-        return lab, f"One-Cut Rosa-Path Transfer for 3-Leg Spider S(a,c,c) (n={n})"
+        return lab, f"Parity-Reflection Theorem for Subdivided Star S(2^{(n-1)//2}) (n={n})"
 
-    # 3. Recursive Koh-Rogers-Tan (1979) Rooted Product Decomposition T = T0 o_r H
+    # 3. Exact One-Cut Rosa-Path Transfer for S(a,c,c), S(a,c,c+1), S(a,2c-1,c)
+    sp_out = spider_one_cut_constructive_label(n, edges)
+    if sp_out is not None:
+        return sp_out
+
+    # 4. Recursive Koh-Rogers-Tan (1979) Rooted Product Decomposition T = T0 o_r H
     decomp = detect_rooted_product_decomposition(n, edges)
     if decomp is not None:
         p, t0_edges, q, h_edges, root_h, vmap = decomp

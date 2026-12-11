@@ -1,0 +1,483 @@
+{
+  "orbit_complete_d1": {
+    "by_n": {
+      "2": {
+        "total": 1,
+        "d1_covered": 1,
+        "d1_pct": 100.0,
+        "alpha_constructed": 1,
+        "missing": 0,
+        "time_sec": 0.0
+      },
+      "3": {
+        "total": 1,
+        "d1_covered": 1,
+        "d1_pct": 100.0,
+        "alpha_constructed": 1,
+        "missing": 0,
+        "time_sec": 0.0
+      },
+      "4": {
+        "total": 2,
+        "d1_covered": 2,
+        "d1_pct": 100.0,
+        "alpha_constructed": 2,
+        "missing": 0,
+        "time_sec": 0.0
+      },
+      "5": {
+        "total": 3,
+        "d1_covered": 3,
+        "d1_pct": 100.0,
+        "alpha_constructed": 3,
+        "missing": 0,
+        "time_sec": 0.0
+      },
+      "6": {
+        "total": 6,
+        "d1_covered": 6,
+        "d1_pct": 100.0,
+        "alpha_constructed": 6,
+        "missing": 0,
+        "time_sec": 0.01
+      },
+      "7": {
+        "total": 11,
+        "d1_covered": 11,
+        "d1_pct": 100.0,
+        "alpha_constructed": 10,
+        "missing": 0,
+        "time_sec": 0.01
+      },
+      "8": {
+        "total": 23,
+        "d1_covered": 23,
+        "d1_pct": 100.0,
+        "alpha_constructed": 21,
+        "missing": 0,
+        "time_sec": 0.04
+      },
+      "9": {
+        "total": 47,
+        "d1_covered": 46,
+        "d1_pct": 97.87,
+        "alpha_constructed": 42,
+        "missing": 1,
+        "time_sec": 0.11
+      },
+      "10": {
+        "total": 106,
+        "d1_covered": 103,
+        "d1_pct": 97.17,
+        "alpha_constructed": 94,
+        "missing": 3,
+        "time_sec": 0.27
+      }
+    },
+    "first_missing": [
+      {
+        "n": 9,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "invariants": {
+          "n": 9,
+          "diameter": 4,
+          "max_deg": 4,
+          "leaves": 4,
+          "leaf_ratio": 0.4444444444444444,
+          "branch_pts": 1,
+          "bipartite_imbalance": 0.1111111111111111,
+          "non_cat_verts": 2,
+          "max_dist_spine": 2,
+          "is_caterpillar": 0,
+          "is_lobster": 1
+        }
+      }
+    ],
+    "elapsed_sec": 0.44
+  },
+  "alpha_defect_obstructions": {
+    "S(2,2,2)_n7": {
+      "n": 7,
+      "min_alpha_defect": 1,
+      "status": "defect=1",
+      "time_sec": 0.0
+    },
+    "S(2,2,2,2)_n9": {
+      "n": 9,
+      "min_alpha_defect": 1,
+      "status": "defect=1",
+      "time_sec": 0.001
+    },
+    "S(2,2,2,2,2)_n11": {
+      "n": 11,
+      "min_alpha_defect": 1,
+      "status": "defect=1",
+      "time_sec": 0.011
+    },
+    "S(2,2,2,2,2,2)_n13": {
+      "n": 13,
+      "min_alpha_defect": 1,
+      "status": "defect=1",
+      "time_sec": 0.125
+    },
+    "S(3,3,3,3)_n13": {
+      "n": 13,
+      "min_alpha_defect": 0,
+      "status": "alpha (defect=0)",
+      "time_sec": 0.066
+    },
+    "2xS(2,2,2)_center_edge_n14": {
+      "n": 14,
+      "min_alpha_defect": 0,
+      "status": "alpha (defect=0)",
+      "time_sec": 0.111
+    },
+    "2xS(2,2,2)_leaf_edge_n14": {
+      "n": 14,
+      "min_alpha_defect": 0,
+      "status": "alpha (defect=0)",
+      "time_sec": 0.0
+    },
+    "2xS(2,2,2)_center_path2_n15": {
+      "n": 15,
+      "min_alpha_defect": 0,
+      "status": "alpha (defect=0)",
+      "time_sec": 0.0
+    },
+    "S(2^7)_n15": {
+      "n": 15,
+      "min_alpha_defect": 1,
+      "status": "defect=1",
+      "time_sec": 0.721
+    },
+    "Tree_3xS(2,2)_n16": {
+      "n": 16,
+      "min_alpha_defect": 0,
+      "status": "alpha (defect=0)",
+      "time_sec": 0.413
+    }
+  },
+  "monotone_ser_potential": {
+    "5": {
+      "n": 5,
+      "total_labeled_non_path": 4,
+      "can_dec_leaves_pct": 100.0,
+      "can_inc_diam_pct": 100.0,
+      "can_dec_L_or_inc_D_pct": 100.0,
+      "stuck_count": 0,
+      "total_labeled_non_cat": 0,
+      "can_dec_noncat_pct": 0.0,
+      "can_become_cat_1step_pct": 0.0,
+      "stuck_examples": []
+    },
+    "6": {
+      "n": 6,
+      "total_labeled_non_path": 14,
+      "can_dec_leaves_pct": 100.0,
+      "can_inc_diam_pct": 100.0,
+      "can_dec_L_or_inc_D_pct": 100.0,
+      "stuck_count": 0,
+      "total_labeled_non_cat": 0,
+      "can_dec_noncat_pct": 0.0,
+      "can_become_cat_1step_pct": 0.0,
+      "stuck_examples": []
+    },
+    "7": {
+      "n": 7,
+      "total_labeled_non_path": 74,
+      "can_dec_leaves_pct": 83.78,
+      "can_inc_diam_pct": 83.78,
+      "can_dec_L_or_inc_D_pct": 85.14,
+      "stuck_count": 11,
+      "total_labeled_non_cat": 5,
+      "can_dec_noncat_pct": 100.0,
+      "can_become_cat_1step_pct": 100.0,
+      "stuck_examples": [
+        {
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "leaves": 3,
+          "diam": 5
+        },
+        {
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "leaves": 3,
+          "diam": 5
+        },
+        {
+          "edges": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "leaves": 3,
+          "diam": 5
+        }
+      ]
+    },
+    "8": {
+      "n": 8,
+      "total_labeled_non_path": 366,
+      "can_dec_leaves_pct": 77.05,
+      "can_inc_diam_pct": 79.78,
+      "can_dec_L_or_inc_D_pct": 80.6,
+      "stuck_count": 71,
+      "total_labeled_non_cat": 50,
+      "can_dec_noncat_pct": 98.0,
+      "can_become_cat_1step_pct": 98.0,
+      "stuck_examples": [
+        {
+          "edges": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "leaves": 3,
+          "diam": 6
+        },
+        {
+          "edges": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              4,
+              7
+            ]
+          ],
+          "leaves": 3,
+          "diam": 6
+        },
+        {
+          "edges": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "leaves": 3,
+          "diam": 6
+        }
+      ]
+    }
+  },
+  "ser_from_Pn_n13": {
+    "n": 13,
+    "total_unlabeled_trees": 1301,
+    "reached_from_single_Pn": 1299,
+    "coverage_pct": 99.85,
+    "missing_count": 2,
+    "max_ser_dist_from_Pn": 23,
+    "dist_histogram": {
+      "0": 1,
+      "1": 22,
+      "2": 174,
+      "3": 373,
+      "4": 331,
+      "5": 199,
+      "6": 103,
+      "7": 51,
+      "8": 23,
+      "9": 12,
+      "10": 3,
+      "12": 1,
+      "13": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "17": 1,
+      "23": 1
+    },
+    "dist_le_leaves_minus_2_cnt": 1169,
+    "dist_le_leaves_minus_2_pct": 89.99,
+    "max_excess_over_leaves_minus_2": 13,
+    "labeled_states_explored": 5178,
+    "expansions": 5178,
+    "exact_full_component": false,
+    "elapsed_sec": 0.716
+  },
+  "ser_full_connectivity_n9": {
+    "n": 9,
+    "total_labeled_graceful_trees_mod_comp": 2010,
+    "rosa_Pn_component_size": 2010,
+    "is_G_n_connected": true,
+    "num_components": 1,
+    "component_sizes": [
+      2010
+    ],
+    "elapsed_sec": 0.05
+  }
+}
