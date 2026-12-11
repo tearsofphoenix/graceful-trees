@@ -6,3 +6,10 @@ __pycache__/
 c_engine/graceful_engine
 c_engine/libgraceful.dylib
 c_engine/libgraceful.so
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture"
+message: "If you use this manuscript, constructive labelers, or verification certificates, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Isaac"
+    affiliation: "Panda Intelligence Software LTD"
+    email: "i@pandacat.ai"
+    orcid: "https://orcid.org/0009-0003-7255-9217"
+repository-code: "https://github.com/tearsofphoenix/graceful-trees"
+url: "https://github.com/tearsofphoenix/graceful-trees"
+version: "1.0.0"
+keywords:
+  - "graceful tree conjecture"
+  - "alpha-labeling"
+  - "spine folding"
+  - "lobster conjecture"
+  - "parity obstruction"
+  - "matroid intersection"
+  - "reconfiguration graph"
+  - "combinatorics"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Liu"
+      given-names: "Isaac"
+      affiliation: "Panda Intelligence Software LTD"
+      email: "i@pandacat.ai"
+      orcid: "https://orcid.org/0009-0003-7255-9217"
+  title: "Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture"
+  url: "https://github.com/tearsofphoenix/graceful-trees/blob/main/paper/graceful_trees_constructive_algebra.pdf"
