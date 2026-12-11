@@ -1,10 +1,14 @@
 # Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25089490.svg)](https://doi.org/10.5281/zenodo.25089490)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0003--7255--9217-A6CE39.svg)](https://orcid.org/0009-0003-7255-9217)
+[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-blue.svg)](LICENSE)
+
 Companion code, independent C/Python verifiers, exhaustive JSON certificates, and camera-ready LaTeX manuscript for:
 
 > **Isaac Liu** (Panda Intelligence Software LTD · `i@pandacat.ai` · ORCID [`0009-0003-7255-9217`](https://orcid.org/0009-0003-7255-9217))  
 > *Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture*  
-> 📄 **Manuscript**: [`paper/graceful_trees_constructive_algebra.pdf`](paper/graceful_trees_constructive_algebra.pdf) (20 pages) · [`graceful_trees_constructive_algebra.tex`](paper/graceful_trees_constructive_algebra.tex)
+> 📄 **Manuscript**: [`paper/graceful_trees_constructive_algebra.pdf`](paper/graceful_trees_constructive_algebra.pdf) (21 pages) · [`graceful_trees_constructive_algebra.tex`](paper/graceful_trees_constructive_algebra.tex) · **DOI**: [`10.5281/zenodo.25089490`](https://doi.org/10.5281/zenodo.25089490)
 
 ---
 
@@ -91,9 +95,11 @@ Machine-readable metadata is provided in [`CITATION.cff`](CITATION.cff). BibTeX:
   author       = {Isaac Liu},
   title        = {Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture},
   year         = {2026},
-  howpublished = {Preprint and companion verification archive},
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.25089490},
   note         = {ORCID: 0009-0003-7255-9217},
-  url          = {https://github.com/tearsofphoenix/graceful-trees}
+  url          = {https://doi.org/10.5281/zenodo.25089490}
 }
 ```
 

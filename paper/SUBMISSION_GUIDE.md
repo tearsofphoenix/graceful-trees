@@ -2,7 +2,8 @@
 
 **Manuscript**: *Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture*  
 **Author**: Isaac Liu (Panda Intelligence Software LTD, `i@pandacat.ai`, ORCID `0009-0003-7255-9217`)  
-**Files**: `paper/graceful_trees_constructive_algebra.tex` and `paper/graceful_trees_constructive_algebra.pdf` (20 pages, AMS `amsart`, MSC 2020: Primary `05C78`; Secondary `05C05, 05B35, 05C85`).
+**Zenodo DOI**: `10.5281/zenodo.25089490` (Concept DOI: `10.5281/zenodo.25089489`)  
+**Files**: `paper/graceful_trees_constructive_algebra.tex` and `paper/graceful_trees_constructive_algebra.pdf` (AMS `amsart`, MSC 2020: Primary `05C78`; Secondary `05C05, 05B35, 05C85`).
 
 ---
 
@@ -62,6 +63,7 @@ Dear Professor [Last Name],
 I hope this message finds you well. I am an independent researcher (Isaac Liu, Panda Intelligence Software LTD; ORCID: 0009-0003-7255-9217) preparing to submit a manuscript to arXiv (math.CO) on constructive methods for Rosa's Graceful Tree Conjecture and Bermond's Lobster Conjecture, and I am writing to kindly ask whether you would consider endorsing my submission.
 
 Title: Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture
+Zenodo Archive (DOI): https://doi.org/10.5281/zenodo.25089490
 PDF: https://github.com/tearsofphoenix/graceful-trees/blob/main/paper/graceful_trees_constructive_algebra.pdf
 Code & exact C/Python verifiers: https://github.com/tearsofphoenix/graceful-trees
 
@@ -99,7 +101,7 @@ The paper addresses two classical bottlenecks in Rosa's Graceful Tree Conjecture
 - Complete obstruction classification for rooted f(r)=1 labelings through n<=12 (49/49 non-star failures explained by a 3-line Unique-Even-Degree Parity Theorem and a Double-Broom Impossibility Theorem), contrasted with closed-form even-order f(r)=1 theorems and an exhaustive verification of all 38,598 even-order rooted trees through n<=14 with zero non-star counterexamples.
 - Two defect-tolerant Rule D1 gluing theorems for hosts of alpha-defect 1 (including a Missing-Difference Graceful + hole-vertex construction), achieving 100% (38,585/38,585) zero-circularity bottom-up closure of the Even-Order f(r)=1 Conjecture through n<=14.
 
-All constructive algorithms, independent C and Python verifiers, unit tests, and JSON certificates are publicly archived at https://github.com/tearsofphoenix/graceful-trees (reproducible in under one minute via `python3 reproduce_paper.py`).
+All constructive algorithms, independent C and Python verifiers, unit tests, and JSON certificates are publicly archived at https://github.com/tearsofphoenix/graceful-trees and Zenodo (DOI: 10.5281/zenodo.25089490), reproducible in under one minute via `python3 reproduce_paper.py`.
 
 This manuscript is original, has not been published previously, and is not under consideration elsewhere.
 

@@ -10,6 +10,14 @@ authors:
     orcid: "https://orcid.org/0009-0003-7255-9217"
 repository-code: "https://github.com/tearsofphoenix/graceful-trees"
 url: "https://github.com/tearsofphoenix/graceful-trees"
+doi: "10.5281/zenodo.25089490"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25089490"
+    description: "Zenodo v1.0.0 archive"
+  - type: doi
+    value: "10.5281/zenodo.25089489"
+    description: "Zenodo concept DOI (all versions)"
 version: "1.0.0"
 keywords:
   - "graceful tree conjecture"
@@ -29,4 +37,6 @@ preferred-citation:
       email: "i@pandacat.ai"
       orcid: "https://orcid.org/0009-0003-7255-9217"
   title: "Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture"
-  url: "https://github.com/tearsofphoenix/graceful-trees/blob/main/paper/graceful_trees_constructive_algebra.pdf"
+  doi: "10.5281/zenodo.25089490"
+  url: "https://doi.org/10.5281/zenodo.25089490"
+

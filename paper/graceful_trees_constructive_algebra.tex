@@ -44,7 +44,7 @@ Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closur
 \author{Isaac Liu}
 \address{Panda Intelligence Software LTD}
 \email{i@pandacat.ai}
-\thanks{ORCID: \href{https://orcid.org/0009-0003-7255-9217}{0009-0003-7255-9217}. Companion code, exact C/Python verifiers, and exhaustive JSON certificates are publicly archived at \url{https://github.com/tearsofphoenix/graceful-trees}.}
+\thanks{ORCID: \href{https://orcid.org/0009-0003-7255-9217}{0009-0003-7255-9217}. Companion code, exact C/Python verifiers, and exhaustive JSON certificates are publicly archived at \url{https://github.com/tearsofphoenix/graceful-trees} (Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25089490}{10.5281/zenodo.25089490}).}
 \date{\today}
 
 \subjclass[2020]{Primary 05C78; Secondary 05C05, 05B35, 05C85}
@@ -56,7 +56,7 @@ Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closur
 We establish a unified collection of exact constructive theorems, parity and structural obstructions, and defect-tolerant inductive gluing laws for Rosa's Graceful Tree Conjecture and Bermond's Lobster Conjecture.
 First, starting from Rosa's $O(n)$ $\alpha$-labeling of an arbitrary caterpillar $C(c_0,\dots,c_L)$, we prove an \emph{Exact Spine-Edge Identity} and an \emph{Exact Rosa Locality Identity} (under which the right tail $|V(C_{>c})|$ cancels identically), deriving a closed-form \emph{Spine-Folding Algebra}: a single-cut Same-Parity Spine-Tail Fold (Theorem~L1), an unconditionally connected Simultaneous $k$-Cut Folding Theorem (Theorem~L2), and a \emph{Local Modular Lobster Algebra} (Theorem~L3) proving that arbitrary chains of $k\ge 1$ local twin-star, single-star, and depth-$3$ modules interleaved with arbitrary caterpillar spine segments are graceful in $O(n)$ time for unbounded spine length and unbounded branch count. Augmenting spine folding with one Hrn\v{c}iar--Haviar Type-1 leaf transfer, a $4$-line \emph{Generalized Modular Parity-Reflection Theorem} for uniform and heavy-leg stars-of-stars $T(k,s;c)$ and $T(k,s)^{+t}$, a $3$-line \emph{Complement-Pairing Double Subdivided-Star Theorem} for $S(2^{k_0},1^a)-S(2^{k_1})$, a parity-unrestricted \emph{Bridged Double Subdivided-Star Theorem} for $S(2^{k_0},1^a)-P_d-S(2^{k_1})$ ($d\in\{2,3\}$), and $\alpha$-caterpillar bridge attachment (Rule~D1) yields zero-search constructive proofs for \emph{$99.894\%$ ($13{,}174/13{,}188$)} of all free trees for $n\le 15$---including \emph{$100.000\%$ ($1{,}390/1{,}390$)} of all non-lobster trees and \emph{$100.000\%$ ($6{,}446/6{,}446$)} of all diameter-$\ge 6$ lobsters, with all $14$ remaining trees having diameter $4$ or $5$ (already graceful by Hrn\v{c}iar--Haviar).
 
-Second, we investigate rooted graceful labelings with pinned root label $f(r)=1$. We prove an elementary \emph{Unique-Even-Degree Parity Theorem} forcing $f(r)\equiv 0 \pmod{2}$ whenever $r$ is the sole even-degree vertex, and a complete \emph{Double-Broom Impossibility Theorem} showing that $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) admits $f(r)=0$ but never $f(r)=1$. Together these two theorems classify $100\%$ ($49/49$) of all non-star rooted trees failing $f(r)=1$ for $n\le 12$. In sharp contrast, we prove a closed-form \emph{Even-Order Double-Star Theorem} giving $f(u)=1$ for every even-order $D(a,b)$, a \emph{Universal $0\to 1$ Two-Leg Lift Lemma}, a \emph{Complete $5$-Orbit $f(r)=1$ Theorem} for all $S(2^k)^+$ ($k\ge 2$), and exhaustively verify the \emph{Even-Order Universal $f(r)=1$ Conjecture} ($\EEven$) across all $38{,}598$ even-order rooted trees for $n\le 14$ with zero non-star-center counterexamples.
+Second, we classify obstructions to rooted graceful labelings with pinned root label $f(r)=1$. We prove an elementary \emph{Unique-Even-Degree Parity Theorem} forcing $f(r)\equiv 0 \pmod{2}$ whenever $r$ is the sole even-degree vertex, and a complete \emph{Double-Broom Impossibility Theorem} showing that $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) admits $f(r)=0$ but never $f(r)=1$. Together these two theorems classify $100\%$ ($49/49$) of all non-star rooted trees failing $f(r)=1$ for $n\le 12$. In sharp contrast, we prove a closed-form \emph{Even-Order Double-Star Theorem} giving $f(u)=1$ for every even-order $D(a,b)$, a \emph{Universal $0\to 1$ Two-Leg Lift Lemma}, a \emph{Complete $5$-Orbit $f(r)=1$ Theorem} for all $S(2^k)^+$ ($k\ge 2$), and exhaustively verify the \emph{Even-Order Universal $f(r)=1$ Conjecture} ($\EEven$) across all $38{,}598$ even-order rooted trees for $n\le 14$ with zero non-star-center counterexamples.
 
 Third, we eliminate the unique minimal obstruction $S(2^k)$ to $\alpha$-cut bridge dilation (Rule~D1) via a $3$-line \emph{Parity-Reflection Theorem}, and break Rule~D1's $\alpha$-host restriction by proving two \emph{Defect-Tolerant Rule~D1} gluing theorems for hosts of $\alpha$-defect $\delta_\alpha=1$: a Matched-Size Bridge Dilation ($k=d_0$) and a general-size Missing-Difference Graceful (MDG) plus Hole-Vertex Dilation ($k\ge d_0$). Combining our closed-form $f(r)=1$ theorems, the Two-Leg Lift Lemma, defect-tolerant Rule~D1, and root-frozen SER plus Hrn\v{c}iar--Haviar pair transfers yields \emph{$100.000\%$ ($38{,}585/38{,}585$, $0$ open)} zero-circularity bottom-up constructive closure of $\EEven$ across \emph{all} non-star even-order rooted trees for $n\le 14$ (including all $32{,}971/32{,}971$ at $n=14$). We conclude with exhaustive evidence for Universal MDG ($10{,}018/10{,}018$ for $n\le 12$), exact connectivity and zero-trap $2$-SER caterpillar descent in the matroid-intersection reconfiguration graph $\cG_n$, and sharp open conjectures.
 \end{abstract}
@@ -72,7 +72,7 @@ A \emph{graceful labeling} (originally termed a \emph{$\beta$-valuation} by Rosa
 \[
 \diff_f(uv) := |f(u)-f(v)| \qquad (uv \in E(T))
 \]
-exhaust $\{1,2,\dots,m\}$. Rosa~\cite{Rosa1967} proved that if $T$ is graceful, then the complete graph $K_{2m+1}$ decomposes cyclically into $2m+1$ edge-disjoint copies of $T$, and conjectured that every finite tree is graceful (the Ringel--Kotzig--Rosa Graceful Tree Conjecture). Despite nearly six decades of research---including Rosa's proof that all caterpillars admit $\alpha$-labelings~\cite{Rosa1967}, Bermond's conjecture that all lobsters are graceful~\cite{Bermond1978}, Koh--Rogers--Tan rooted product compositions~\cite{KRT1979}, Hrn\v{c}iar and Haviar's transfer proof for all trees of diameter at most five~\cite{HH2001}, Fang's exhaustive computational verification up to $n\le 35$~\cite{Fang2011}, and extensive special-family constructions catalogued in Gallian's dynamic survey~\cite{Gallian2024}---the general conjecture remains open.
+exhaust $\{1,2,\dots,m\}$. Rosa~\cite{Rosa1967} proved that if $T$ is graceful, then the complete graph $K_{2m+1}$ decomposes cyclically into $2m+1$ edge-disjoint copies of $T$, and conjectured that every finite tree is graceful (the Ringel--Kotzig--Rosa Graceful Tree Conjecture). Despite nearly six decades of research---including Rosa's proof that all caterpillars admit $\alpha$-labelings~\cite{Rosa1967}, Bermond's conjecture that all lobsters are graceful~\cite{Bermond1978}, Koh--Rogers--Tan rooted product compositions~\cite{KRT1979}, Huang--Kotzig--Rosa results on spiders and $\alpha$-amalgamations~\cite{HKR1982}, Hrn\v{c}iar and Haviar's transfer proof for all trees of diameter at most five~\cite{HH2001}, Fang's exhaustive computational verification up to $n\le 35$~\cite{Fang2011}, and extensive special-family constructions catalogued in Gallian's dynamic survey~\cite{Gallian2024}---the general conjecture remains open.
 
 Two structural bottlenecks have historically obstructed a general inductive or constructive proof:
 \begin{enumerate}[label=(\roman*)]
@@ -80,7 +80,13 @@ Two structural bottlenecks have historically obstructed a general inductive or c
 \item \emph{Root-pinning parity interference}: Natural inductive reductions peel a pendant subtree at a bridge edge and invoke a rooted induction hypothesis such as $f(r)=0$ or $f(r)=1$. However, $f(r)=0$ fails already at $n=6$, and $f(r)=1$ exhibits intricate odd-order failures that obscure which rooted invariant actually closes inductively.
 \end{enumerate}
 
-The present work resolves both bottlenecks structurally and provides a unified framework of closed-form $O(n)$ constructive laws, exact obstruction classifications, defect-tolerant inductive gluing rules, and matroid-intersection reconfiguration dynamics.
+The present work addresses both bottlenecks within a unified constructive--inductive framework and connects directly to four established lines of prior work:
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Lobsters and spiders}: Prior partial proofs of Bermond's conjecture rely on perfect matchings or Skolem sequences (Morgan~\cite{Morgan2002}, Morgan--Rees~\cite{MorganRees2003}) or component-moving from diameter-$4$ trees (Mishra--Panigrahi~\cite{MP2005,MP2008}), while uniform-leg spiders including $S(2^k)$ were established by Bahls--Lake--Wertheim~\cite{BLW2010} (building on Huang--Kotzig--Rosa~\cite{HKR1982}). Our Spine-Folding Algebra (Theorems~L1--L3) works directly on arbitrary caterpillar spines via an exact tail-cancellation identity without matching or diameter constraints, and our $3$-line parity-reflection formula for $S(2^k)$ pins $f(c)=0$ for direct Rule~D1 composition while extending uniformly to $T(k,s;c)$, $T(k,s)^{+t}$, and bridged double subdivided stars.
+\item \emph{Rotatable trees}: Root-pinned graceful labelings were introduced by Chung and Hwang~\cite{ChungHwang1981} via $k$-rotatability ($0$-rotatability fails already for diameter-$4$ caterpillars~\cite{VanBussel2004}). Our Conjecture~$\EEven$ proposes that restricting to \emph{even order} eliminates every non-star obstruction to $1$-rotatability, in sharp contrast to the odd-order parity and double-broom obstructions classified here.
+\item \emph{Near-$\alpha$ and $\alpha$-deficit}: Relaxations of $\alpha$-labelings have been studied via near-$\alpha$ (gracious) labelings~\cite{EZKV2000} and vertex-based $\alpha$-deficit~\cite{BCMRS2012}; here we track the \emph{edge-crossing $\alpha$-defect} $\delta_\alpha(A)$ because it counts the exact number of non-shifting edges under threshold dilation.
+\item \emph{Range-relaxed and near-graceful labelings}: Range-relaxed labelings were analyzed by Van Bussel~\cite{VanBussel2002}; our Missing-Difference Graceful ($\MDG$) notion strengthens near-graceful labelings by prescribing the \emph{exact} omitted edge difference $d_0$, which is precisely what is needed to absorb a single defect edge in Rule~D1.
+\end{itemize}
 
 \subsection{Basic Definitions and Notation}
 
@@ -803,11 +809,11 @@ The matroid-intersection reconfiguration graph $\cG_n$ is connected for every $n
 
 \subsection*{Code and Data Availability}
 
-All constructive algorithms (\texttt{src/constructive.py}), the multi-threaded C generation and verification engine (\texttt{c\_engine/graceful\_engine.c}), all twelve unit test suites (\texttt{tests/test\_graceful.py}), every experiment script (\texttt{experiments/exp\_a}--\texttt{exp\_o}), and all JSON verification certificates are publicly archived under an open-source repository at
+All constructive algorithms (\texttt{src/constructive.py}), the multi-threaded C generation and verification engine (\texttt{c\_engine/graceful\_engine.c}), all thirteen unit test suites (\texttt{tests/test\_graceful.py}), every experiment script (\texttt{experiments/exp\_a}--\texttt{exp\_o}), and all JSON verification certificates are publicly archived under an open-source repository and permanent Zenodo record at
 \begin{center}
-\url{https://github.com/tearsofphoenix/graceful-trees}
+\url{https://github.com/tearsofphoenix/graceful-trees} \qquad DOI:~\href{https://doi.org/10.5281/zenodo.25089490}{\texttt{10.5281/zenodo.25089490}}
 \end{center}
-so that every theorem, table entry, and exhaustive audit reported in this paper can be reproduced independently in under one minute on a standard workstation.
+so that every theorem, table entry, and exhaustive audit reported in this paper can be reproduced independently in under one minute on a standard workstation via \texttt{python3 reproduce\_paper.py}.
 
 % =========================================================================
 \appendix
@@ -862,13 +868,33 @@ together with $(2r-2\lfloor(r-3)/2\rfloor,\; 4r+9+2\lfloor(r-3)/2\rfloor)$ when 
 Every block is computed in $O(k)$ time and has been independently verified in Python and C through $k=200$ ($n=402$).
 
 % =========================================================================
-\begin{thebibliography}{9}
+\begin{thebibliography}{19}
+
+\bibitem{BLW2010}
+P.~Bahls, S.~Lake, and A.~Wertheim,
+\emph{Gracefulness of families of spiders},
+Involve \textbf{3} (2010), no.~3, 241--247.
 
 \bibitem{Bermond1978}
 J.-C.~Bermond,
 \emph{Graceful graphs, radio antennae and French windmills},
 in: Graph Theory and Combinatorics (Proc.\ Conf., Open Univ., Milton Keynes, 1978),
 Res.\ Notes in Math., vol.~34, Pitman, London, 1979, pp.~18--37.
+
+\bibitem{BCMRS2012}
+G.~Brinkmann, S.~Crevals, H.~M\'elot, L.~Rylands, and E.~Steffen,
+\emph{$\alpha$-labelings and the structure of trees with nonzero $\alpha$-deficit},
+Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{14} (2012), no.~1, 159--174.
+
+\bibitem{ChungHwang1981}
+F.~R.~K.~Chung and F.~K.~Hwang,
+\emph{Rotatable graceful graphs},
+Ars Combin.\ \textbf{11} (1981), 239--250.
+
+\bibitem{EZKV2000}
+S.~I.~El-Zanati, M.~J.~Kenig, and C.~Vanden Eynden,
+\emph{Near $\alpha$-labelings of bipartite graphs},
+Australas.\ J.\ Combin.\ \textbf{21} (2000), 275--285.
 
 \bibitem{Fang2011}
 W.~Fang,
@@ -885,17 +911,53 @@ P.~Hrn\v{c}iar and A.~Haviar,
 \emph{All trees of diameter five are graceful},
 Discrete Math.\ \textbf{233} (2001), no.~1--3, 133--150.
 
+\bibitem{HKR1982}
+C.~Huang, A.~Kotzig, and A.~Rosa,
+\emph{Further results on tree labellings},
+Util.\ Math.\ \textbf{21} (1982), 31--48.
+
 \bibitem{KRT1979}
 K.~M.~Koh, D.~G.~Rogers, and T.~Tan,
 \emph{Products of graceful trees},
 Discrete Math.\ \textbf{31} (1980), no.~3, 279--292
 (preliminary announcement in Nanta Math.\ \textbf{12} (1979), 133--135).
 
+\bibitem{MP2005}
+D.~Mishra and P.~Panigrahi,
+\emph{Graceful lobsters obtained by partitioning and component moving of branches of diameter four trees},
+Comput.\ Math.\ Appl.\ \textbf{50} (2005), no.~3--4, 367--380.
+
+\bibitem{MP2008}
+D.~Mishra and P.~Panigrahi,
+\emph{Some graceful lobsters with all three types of branches incident on the vertices of the central path},
+Comput.\ Math.\ Appl.\ \textbf{56} (2008), no.~5, 1382--1394.
+
+\bibitem{Morgan2002}
+D.~Morgan,
+\emph{All lobsters with perfect matchings are graceful},
+Bull.\ Inst.\ Combin.\ Appl.\ \textbf{53} (2008), 82--86
+(preliminary version in Electron.\ Notes Discrete Math.\ \textbf{11} (2002), 503--508).
+
+\bibitem{MorganRees2003}
+D.~Morgan and R.~Rees,
+\emph{Using Skolem and Hooked-Skolem sequences to generate graceful trees},
+J.\ Combin.\ Math.\ Combin.\ Comput.\ \textbf{44} (2003), 47--63.
+
 \bibitem{Rosa1967}
 A.~Rosa,
 \emph{On certain valuations of the vertices of a graph},
 in: Theory of Graphs (Internat.\ Sympos., Rome, July 1966),
 Gordon and Breach, New York; Dunod, Paris, 1967, pp.~349--355.
+
+\bibitem{VanBussel2002}
+F.~Van Bussel,
+\emph{Relaxed graceful labellings of trees},
+Electron.\ J.\ Combin.\ \textbf{9} (2002), no.~1, \#R4.
+
+\bibitem{VanBussel2004}
+F.~Van Bussel,
+\emph{$0$-centred and $0$-ubiquitously graceful trees},
+Discrete Math.\ \textbf{277} (2004), no.~1--3, 193--218.
 
 \end{thebibliography}
 
