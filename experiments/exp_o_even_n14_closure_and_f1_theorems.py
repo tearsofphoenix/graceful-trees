@@ -68,6 +68,11 @@ from experiments.exp_k_even_n_f1_bottom_up_closure import (
 from experiments.exp_l_even_cat_and_s2k_plus_theorems import even_caterpillar_f1_label
 
 NUM_WORKERS = min(12, os.cpu_count() or 4)
+# Work is always split into a FIXED number of chunks, independent of the machine's
+# CPU count: chunk boundaries affect per-chunk dedup and witness-reservoir caps, so
+# tying them to NUM_WORKERS made the closure count depend on the host (e.g. 38,584
+# open=1 on 4 cores vs 38,585 open=0 on 12). NUM_CHUNKS=12 matches the published run.
+NUM_CHUNKS = 12
 
 
 # =========================================================================
@@ -294,7 +299,7 @@ def run_bottom_up_even_n14(orders: Sequence[int] = (4, 6, 8, 10, 12, 14)) -> Dic
             target_map: Dict[Tuple, Tuple[int, List[Tuple[int, int]], int, int]] = {}
             if n >= 12:
                 indexed = list(enumerate(trees))
-                step = max(1, (len(indexed) + NUM_WORKERS - 1) // NUM_WORKERS)
+                step = max(1, (len(indexed) + NUM_CHUNKS - 1) // NUM_CHUNKS)
                 chunks = [(n, indexed[i : i + step]) for i in range(0, len(indexed), step)]
                 for part in proc_pool.map(_expand_target_catalog_chunk, chunks):
                     for oh, val in part.items():
@@ -358,7 +363,7 @@ def run_bottom_up_even_n14(orders: Sequence[int] = (4, 6, 8, 10, 12, 14)) -> Dic
                     rem_cats.append((oh, e, r, diam))
             if rem_cats:
                 if len(rem_cats) >= 64:
-                    step = max(1, (len(rem_cats) + NUM_WORKERS - 1) // NUM_WORKERS)
+                    step = max(1, (len(rem_cats) + NUM_CHUNKS - 1) // NUM_CHUNKS)
                     chunks = [(n, rem_cats[i : i + step]) for i in range(0, len(rem_cats), step)]
                     for part in proc_pool.map(_build_even_cat_chunk, chunks):
                         for oh, le, tag in part:
@@ -451,7 +456,7 @@ def run_bottom_up_even_n14(orders: Sequence[int] = (4, 6, 8, 10, 12, 14)) -> Dic
                     already_set = set(proved[n].keys())
                     new_found: Dict[Tuple, Tuple[Tuple[int, int], ...]] = {}
                     if len(cur_frontier) >= 64:
-                        step = max(1, (len(cur_frontier) + NUM_WORKERS * 2 - 1) // (NUM_WORKERS * 2))
+                        step = max(1, (len(cur_frontier) + NUM_CHUNKS * 2 - 1) // (NUM_CHUNKS * 2))
                         chunks = [
                             (n, cur_frontier[i : i + step], already_set, collect_res)
                             for i in range(0, len(cur_frontier), step)

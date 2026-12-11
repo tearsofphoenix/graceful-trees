@@ -7,6 +7,7 @@ from __future__ import annotations
 import ctypes
 import math
 import os
+import platform
 import random
 from collections import deque
 from pathlib import Path
@@ -15,7 +16,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 # Load C shared library
-_LIB_PATH = Path(__file__).resolve().parent.parent / "c_engine" / "libgraceful.dylib"
+_LIB_EXT = "dylib" if platform.system() == "Darwin" else "so"
+_LIB_PATH = Path(__file__).resolve().parent.parent / "c_engine" / f"libgraceful.{_LIB_EXT}"
 _lib = ctypes.CDLL(str(_LIB_PATH))
 
 _c_int_p = ctypes.POINTER(ctypes.c_int)
