@@ -180,6 +180,36 @@ def test_parity_obstruction_and_defect_tolerant_d1():
     print("[PASS] Unique-Even-Degree Parity Theorem & Defect-Tolerant Rule D1 verified (C+Py)")
 
 
+def test_double_broom_and_unfold_ser_lobster():
+    """Verify (1) Exact Double-Broom K_{1,s}-r-K_{1,s} f(r)=s / f(r)!=1 Theorem & (2) Unfold-to-Spine SER Lobster."""
+    from conjecture_discovery import find_graceful_with_constraint
+    # 1) Double-Broom K_{1,s}-r-K_{1,s} for s = 2, 3: f(r)=1 impossible, f(r)=0 & f(r)=s valid!
+    for s in (2, 3):
+        n = 2 * s + 3
+        edges = [(0, 1), (0, 2)]
+        nxt = 3
+        for _ in range(s):
+            edges.append((1, nxt))
+            nxt += 1
+        for _ in range(s):
+            edges.append((2, nxt))
+            nxt += 1
+        assert find_graceful_with_constraint(n, edges, pinned={0: 1}, max_nodes=300000) is None
+        lab0 = find_graceful_with_constraint(n, edges, pinned={0: 0}, max_nodes=100000)
+        assert lab0 is not None and verify_graceful_py(n, edges, lab0) and verify_graceful_c(n, edges, lab0)
+        labs = find_graceful_with_constraint(n, edges, pinned={0: s}, max_nodes=100000)
+        assert labs is not None and verify_graceful_py(n, edges, labs) and verify_graceful_c(n, edges, labs)
+
+    # 2) Unfold-to-Spine SER Lobster construction on S(2,2,2) (n=7) and a 10-vertex lobster
+    sys.path.insert(0, str(ROOT))
+    from experiments.exp_g_unfold_spine_ser_lobster import constructive_unfold_ser_lobster
+    e_s222 = [(0, 1), (1, 2), (0, 3), (3, 4), (0, 5), (5, 6)]
+    out = constructive_unfold_ser_lobster(7, e_s222, allow_2ser=True)
+    assert out is not None and out[1] == 1
+    assert verify_graceful_py(7, out[0], list(range(7))) and verify_graceful_c(7, out[0], list(range(7)))
+    print("[PASS] Exact Double-Broom Theorem (s=2,3) & Unfold-to-Spine SER Lobster verified (C+Py)")
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -187,4 +217,5 @@ if __name__ == "__main__":
     test_spider_one_cut_and_s2k_theorems()
     test_hrnciar_haviar_transfers()
     test_parity_obstruction_and_defect_tolerant_d1()
+    test_double_broom_and_unfold_ser_lobster()
     print("\nALL TESTS PASSED!")

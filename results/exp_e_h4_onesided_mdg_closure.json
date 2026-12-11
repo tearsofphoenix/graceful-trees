@@ -1,0 +1,427 @@
+{
+  "e1_dual_host_frozen_anchor": {
+    "by_n": {
+      "3": {
+        "trees": 1,
+        "alpha_trees": 1,
+        "pairs_all": 6,
+        "pairs_alpha": 6,
+        "d0_of_alpha_pct": 100.0,
+        "d1_of_alpha_pct": 100.0,
+        "d2_of_alpha_pct": 100.0,
+        "d2_of_all_pct": 100.0,
+        "elapsed_sec": 0.0
+      },
+      "4": {
+        "trees": 2,
+        "alpha_trees": 2,
+        "pairs_all": 24,
+        "pairs_alpha": 24,
+        "d0_of_alpha_pct": 100.0,
+        "d1_of_alpha_pct": 100.0,
+        "d2_of_alpha_pct": 100.0,
+        "d2_of_all_pct": 100.0,
+        "elapsed_sec": 0.0
+      },
+      "5": {
+        "trees": 3,
+        "alpha_trees": 3,
+        "pairs_all": 60,
+        "pairs_alpha": 60,
+        "d0_of_alpha_pct": 88.33,
+        "d1_of_alpha_pct": 100.0,
+        "d2_of_alpha_pct": 100.0,
+        "d2_of_all_pct": 100.0,
+        "elapsed_sec": 0.02
+      },
+      "6": {
+        "trees": 6,
+        "alpha_trees": 6,
+        "pairs_all": 180,
+        "pairs_alpha": 180,
+        "d0_of_alpha_pct": 80.56,
+        "d1_of_alpha_pct": 95.56,
+        "d2_of_alpha_pct": 99.44,
+        "d2_of_all_pct": 99.44,
+        "elapsed_sec": 0.01
+      },
+      "7": {
+        "trees": 11,
+        "alpha_trees": 10,
+        "pairs_all": 462,
+        "pairs_alpha": 420,
+        "d0_of_alpha_pct": 71.67,
+        "d1_of_alpha_pct": 88.57,
+        "d2_of_alpha_pct": 96.19,
+        "d2_of_all_pct": 87.45,
+        "elapsed_sec": 0.02
+      },
+      "8": {
+        "trees": 23,
+        "alpha_trees": 21,
+        "pairs_all": 1288,
+        "pairs_alpha": 1176,
+        "d0_of_alpha_pct": 66.07,
+        "d1_of_alpha_pct": 84.18,
+        "d2_of_alpha_pct": 94.39,
+        "d2_of_all_pct": 86.18,
+        "elapsed_sec": 0.05
+      },
+      "9": {
+        "trees": 47,
+        "alpha_trees": 42,
+        "pairs_all": 3384,
+        "pairs_alpha": 3024,
+        "d0_of_alpha_pct": 59.95,
+        "d1_of_alpha_pct": 81.35,
+        "d2_of_alpha_pct": 91.3,
+        "d2_of_all_pct": 81.59,
+        "elapsed_sec": 0.18
+      }
+    },
+    "total_sec": 0.3
+  },
+  "e2_mdg_leaf_diff_freedom": {
+    "by_n": {
+      "3": {
+        "trees": 1,
+        "rb_pairs": 9,
+        "rb_exists_pct": 100.0,
+        "rb_d0_triples": 27,
+        "rb_d0_pass_pct": 77.78,
+        "elapsed_sec": 0.0
+      },
+      "4": {
+        "trees": 2,
+        "rb_pairs": 32,
+        "rb_exists_pct": 100.0,
+        "rb_d0_triples": 128,
+        "rb_d0_pass_pct": 75.78,
+        "elapsed_sec": 0.0
+      },
+      "5": {
+        "trees": 3,
+        "rb_pairs": 75,
+        "rb_exists_pct": 100.0,
+        "rb_d0_triples": 375,
+        "rb_d0_pass_pct": 72.8,
+        "elapsed_sec": 0.01
+      },
+      "6": {
+        "trees": 6,
+        "rb_pairs": 216,
+        "rb_exists_pct": 100.0,
+        "rb_d0_triples": 1296,
+        "rb_d0_pass_pct": 78.86,
+        "elapsed_sec": 0.04
+      },
+      "7": {
+        "trees": 11,
+        "rb_pairs": 539,
+        "rb_exists_pct": 100.0,
+        "rb_d0_triples": 3773,
+        "rb_d0_pass_pct": 79.46,
+        "elapsed_sec": 0.37
+      }
+    },
+    "total_sec": 0.42
+  },
+  "e3_anchor_transport_gn": {
+    "by_n": {
+      "5": {
+        "labeled_states": 6,
+        "adj_orbit_pairs": 6,
+        "max_ser_transport_dist": 0,
+        "dist_histogram": {
+          "0": 6
+        },
+        "elapsed_sec": 0.0
+      },
+      "6": {
+        "labeled_states": 20,
+        "adj_orbit_pairs": 14,
+        "max_ser_transport_dist": 0,
+        "dist_histogram": {
+          "0": 14
+        },
+        "elapsed_sec": 0.0
+      },
+      "7": {
+        "labeled_states": 82,
+        "adj_orbit_pairs": 37,
+        "max_ser_transport_dist": 0,
+        "dist_histogram": {
+          "0": 37
+        },
+        "elapsed_sec": 0.0
+      },
+      "8": {
+        "labeled_states": 376,
+        "adj_orbit_pairs": 92,
+        "max_ser_transport_dist": 2,
+        "dist_histogram": {
+          "0": 91,
+          "2": 1
+        },
+        "elapsed_sec": 0.02
+      },
+      "9": {
+        "labeled_states": 2010,
+        "adj_orbit_pairs": 239,
+        "max_ser_transport_dist": 4,
+        "dist_histogram": {
+          "0": 238,
+          "4": 1
+        },
+        "elapsed_sec": 0.12
+      }
+    },
+    "total_sec": 0.14
+  },
+  "e4_even_f1_mdg_and_double_broom": {
+    "double_broom_f1": {
+      "s=2_n=7": {
+        "f_r_eq_1": false,
+        "f_r_eq_0": true
+      },
+      "s=3_n=9": {
+        "f_r_eq_1": false,
+        "f_r_eq_0": true
+      },
+      "s=4_n=11": {
+        "f_r_eq_1": false,
+        "f_r_eq_0": true
+      },
+      "s=5_n=13": {
+        "f_r_eq_1": false,
+        "f_r_eq_0": true
+      },
+      "s=6_n=15": {
+        "f_r_eq_1": false,
+        "f_r_eq_0": true
+      }
+    },
+    "even_n_strict_f1_mdg": {
+      "4": {
+        "nonstar_rd0_triples": 6,
+        "fails": 1,
+        "pass_pct": 83.33,
+        "fail_examples": [
+          {
+            "root": 1,
+            "d0": 2,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      "6": {
+        "nonstar_rd0_triples": 90,
+        "fails": 4,
+        "pass_pct": 95.56,
+        "fail_examples": [
+          {
+            "root": 2,
+            "d0": 2,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ]
+          },
+          {
+            "root": 0,
+            "d0": 4,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          {
+            "root": 4,
+            "d0": 3,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "8": {
+        "nonstar_rd0_triples": 791,
+        "fails": 6,
+        "pass_pct": 99.24,
+        "fail_examples": [
+          {
+            "root": 0,
+            "d0": 6,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "root": 2,
+            "d0": 3,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          },
+          {
+            "root": 2,
+            "d0": 2,
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ],
+              [
+                0,
+                6
+              ],
+              [
+                0,
+                7
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "elapsed_sec": 0.32
+  }
+}

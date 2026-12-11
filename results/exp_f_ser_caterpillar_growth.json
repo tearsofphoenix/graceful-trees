@@ -1,0 +1,246 @@
+{
+  "f1_ser_descent_anatomy": {
+    "by_n": {
+      "7": {
+        "total_good_1ser_moves": 21,
+        "component_size_hist": {
+          "1": 6,
+          "2": 15
+        },
+        "alpha_transition_hist": {
+          "d1->d1": 15,
+          "d1->d0": 6
+        },
+        "unlabeled_noncats": 1,
+        "unlabeled_leaf_reflection_only_count": 1,
+        "unlabeled_comp_le_2_count": 1
+      },
+      "8": {
+        "total_good_1ser_moves": 217,
+        "component_size_hist": {
+          "1": 47,
+          "2": 126,
+          "3": 44
+        },
+        "alpha_transition_hist": {
+          "d0->d0": 9,
+          "d0->d1": 6,
+          "d1->d1": 145,
+          "d1->d0": 34,
+          "d2->d1": 6,
+          "d2->d2": 9,
+          "d2->d0": 2,
+          "d1->d2": 6
+        },
+        "unlabeled_noncats": 3,
+        "unlabeled_leaf_reflection_only_count": 3,
+        "unlabeled_comp_le_2_count": 3
+      },
+      "9": {
+        "total_good_1ser_moves": 2257,
+        "component_size_hist": {
+          "1": 399,
+          "2": 1017,
+          "3": 619,
+          "4": 222
+        },
+        "alpha_transition_hist": {
+          "d0->d1": 47,
+          "d0->d0": 87,
+          "d0->d2": 5,
+          "d1->d1": 1399,
+          "d1->d0": 145,
+          "d1->d2": 149,
+          "d2->d1": 141,
+          "d2->d2": 256,
+          "d2->d0": 28
+        },
+        "unlabeled_noncats": 11,
+        "unlabeled_leaf_reflection_only_count": 11,
+        "unlabeled_comp_le_2_count": 11
+      }
+    },
+    "elapsed_sec": 0.14
+  },
+  "f2_rosa_caterpillar_ser_coverage": {
+    "by_n": {
+      "7": {
+        "caterpillars": 10,
+        "rosa_seed_states": 16,
+        "noncat_total": 1,
+        "noncat_1ser": 1,
+        "noncat_1ser_pct": 100.0,
+        "noncat_2ser": 1,
+        "noncat_2ser_pct": 100.0,
+        "lobster_noncat_total": 1,
+        "lobster_1ser": 1,
+        "lobster_1ser_pct": 100.0,
+        "lobster_2ser": 1,
+        "lobster_2ser_pct": 100.0,
+        "elapsed_sec": 0.0
+      },
+      "8": {
+        "caterpillars": 20,
+        "rosa_seed_states": 32,
+        "noncat_total": 3,
+        "noncat_1ser": 3,
+        "noncat_1ser_pct": 100.0,
+        "noncat_2ser": 3,
+        "noncat_2ser_pct": 100.0,
+        "lobster_noncat_total": 3,
+        "lobster_1ser": 3,
+        "lobster_1ser_pct": 100.0,
+        "lobster_2ser": 3,
+        "lobster_2ser_pct": 100.0,
+        "elapsed_sec": 0.01
+      },
+      "9": {
+        "caterpillars": 36,
+        "rosa_seed_states": 64,
+        "noncat_total": 11,
+        "noncat_1ser": 10,
+        "noncat_1ser_pct": 90.91,
+        "noncat_2ser": 11,
+        "noncat_2ser_pct": 100.0,
+        "lobster_noncat_total": 11,
+        "lobster_1ser": 10,
+        "lobster_1ser_pct": 90.91,
+        "lobster_2ser": 11,
+        "lobster_2ser_pct": 100.0,
+        "elapsed_sec": 0.01
+      },
+      "10": {
+        "caterpillars": 72,
+        "rosa_seed_states": 128,
+        "noncat_total": 34,
+        "noncat_1ser": 30,
+        "noncat_1ser_pct": 88.24,
+        "noncat_2ser": 34,
+        "noncat_2ser_pct": 100.0,
+        "lobster_noncat_total": 33,
+        "lobster_1ser": 29,
+        "lobster_1ser_pct": 87.88,
+        "lobster_2ser": 33,
+        "lobster_2ser_pct": 100.0,
+        "elapsed_sec": 0.03
+      },
+      "11": {
+        "caterpillars": 136,
+        "rosa_seed_states": 256,
+        "noncat_total": 99,
+        "noncat_1ser": 86,
+        "noncat_1ser_pct": 86.87,
+        "noncat_2ser": 98,
+        "noncat_2ser_pct": 98.99,
+        "lobster_noncat_total": 95,
+        "lobster_1ser": 82,
+        "lobster_1ser_pct": 86.32,
+        "lobster_2ser": 94,
+        "lobster_2ser_pct": 98.95,
+        "elapsed_sec": 0.18
+      },
+      "12": {
+        "caterpillars": 272,
+        "rosa_seed_states": 512,
+        "noncat_total": 279,
+        "noncat_1ser": 238,
+        "noncat_1ser_pct": 85.3,
+        "noncat_2ser": 276,
+        "noncat_2ser_pct": 98.92,
+        "lobster_noncat_total": 260,
+        "lobster_1ser": 220,
+        "lobster_1ser_pct": 84.62,
+        "lobster_2ser": 257,
+        "lobster_2ser_pct": 98.85,
+        "elapsed_sec": 0.52
+      }
+    },
+    "total_sec": 0.75
+  },
+  "f3_constructive_lobster_benchmark": {
+    "exhaustive_n7_n11": {
+      "7": {
+        "noncat_lobsters": 1,
+        "solved": 0,
+        "pct": 0.0,
+        "sz1_lobsters": 1,
+        "sz1_solved": 0,
+        "sz1_pct": 0.0
+      },
+      "8": {
+        "noncat_lobsters": 3,
+        "solved": 0,
+        "pct": 0.0,
+        "sz1_lobsters": 2,
+        "sz1_solved": 0,
+        "sz1_pct": 0.0
+      },
+      "9": {
+        "noncat_lobsters": 11,
+        "solved": 0,
+        "pct": 0.0,
+        "sz1_lobsters": 6,
+        "sz1_solved": 0,
+        "sz1_pct": 0.0
+      },
+      "10": {
+        "noncat_lobsters": 33,
+        "solved": 0,
+        "pct": 0.0,
+        "sz1_lobsters": 14,
+        "sz1_solved": 0,
+        "sz1_pct": 0.0
+      },
+      "11": {
+        "noncat_lobsters": 95,
+        "solved": 3,
+        "pct": 3.16,
+        "sz1_lobsters": 35,
+        "sz1_solved": 3,
+        "sz1_pct": 8.57
+      }
+    },
+    "large_unit_leg_lobsters": {
+      "20": {
+        "tested": 20,
+        "solved": 0,
+        "pct": 0.0,
+        "avg_ser_moves": 0.0
+      },
+      "30": {
+        "tested": 20,
+        "solved": 0,
+        "pct": 0.0,
+        "avg_ser_moves": 0.0
+      },
+      "50": {
+        "tested": 20,
+        "solved": 0,
+        "pct": 0.0,
+        "avg_ser_moves": 0.0
+      }
+    },
+    "elapsed_sec": 0.96
+  },
+  "f4_unlabeled_descent_n10_n11": {
+    "by_n": {
+      "10": {
+        "unlabeled_noncats": 34,
+        "1ser_descent_ok": 32,
+        "1ser_pct": 94.12,
+        "seq2_descent_ok": 34,
+        "seq2_pct": 100.0,
+        "elapsed_sec": 0.0
+      },
+      "11": {
+        "unlabeled_noncats": 99,
+        "1ser_descent_ok": 97,
+        "1ser_pct": 97.98,
+        "seq2_descent_ok": 98,
+        "seq2_pct": 98.99,
+        "elapsed_sec": 0.01
+      }
+    },
+    "total_sec": 0.02
+  }
+}
