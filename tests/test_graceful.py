@@ -15,6 +15,7 @@ from constructive import (
     caterpillar_alpha_label,
     constructive_prove_graceful,
     detect_rooted_product_decomposition,
+    double_star_even_f1_label,
     enumerate_hrnciar_haviar_neighbors,
     krt_rooted_product_label,
     spider_acc_constructive_label,
@@ -277,6 +278,21 @@ def test_closed_form_l1_l2_and_even_n_f1():
     print(f"[PASS] Closed-Form Theorems L1 (max_n={max_n_l1}) & L2 ({l2_ok} k=2..5 folds) + Even-n f(r)=1 ({checked}/113 at n=8) verified (C+Py)")
 
 
+def test_even_double_star_f1_theorem():
+    """Verify Exact 4-Line Closed-Form Even Double-Star D(a, b) f(u)=1 Theorem across all 841 pairs up to n=60."""
+    checked = 0
+    for n in range(4, 62, 2):
+        for a in range(1, n - 2):
+            b = n - 2 - a
+            n_ds, e_ds, lab_ds = double_star_even_f1_label(a, b)
+            assert n_ds == n and lab_ds[0] == 1
+            assert verify_graceful_py(n_ds, e_ds, lab_ds)
+            assert verify_graceful_c(n_ds, e_ds, lab_ds)
+            checked += 1
+    assert checked == 841
+    print(f"[PASS] 4-Line Even Double-Star D(a, b) f(u)=1 Theorem verified on ALL {checked} pairs up to n=60 (C+Py)")
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -286,4 +302,5 @@ if __name__ == "__main__":
     test_parity_obstruction_and_defect_tolerant_d1()
     test_double_broom_and_unfold_ser_lobster()
     test_closed_form_l1_l2_and_even_n_f1()
+    test_even_double_star_f1_theorem()
     print("\nALL TESTS PASSED!")

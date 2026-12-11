@@ -723,6 +723,59 @@ def theorem_l2_simultaneous_k_fold_label(
 
 
 # =========================================================================
+# Theorem 3e: Exact 4-Line Closed-Form Theorem for ALL Even-Order Double-Stars
+#   D(a, b) with Root Center f(u) = 1 (a >= 1, b >= 1, a + b EVEN, n = a + b + 2)
+#   Proof:
+#     m = n - 1 = a + b + 1 is ODD; set h = (m - 1) // 2.
+#     Assign f(u) = 1, f(v) = m (diff m-1), and one leaf of v at 0 (diff m).
+#     The remaining m - 2 = 2h - 1 labels {2..m-1} decompose into (h-1) reflection
+#     pairs {x, m+1-x} (x = 2..h) — each pair yielding TWO distinct diffs {x-1, m-x}
+#     when placed together on either u or v — plus the UNIQUE midpoint x* = h + 1
+#     (diff h on either u or v). Since a + (b-1) = 2h-1 is ODD, exactly one of a, b-1
+#     is odd: assign x* to that side and distribute the (h-1) pairs arbitrarily!
+# =========================================================================
+def double_star_even_f1_label(a: int, b: int) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """
+    Construct D(a, b) on n = a + b + 2 EVEN vertices (u=0 with a leaves, v=1 with b leaves)
+    and its exact O(n) graceful labeling with f(u) = 1.
+    """
+    if a < 1 or b < 1 or (a + b) % 2 != 0:
+        raise ValueError("Require a >= 1, b >= 1, and a + b even (n = a + b + 2 even)")
+    n = a + b + 2
+    m = n - 1
+    h = (m - 1) // 2
+    edges: List[Tuple[int, int]] = [(0, 1)]
+    u_leaves = list(range(2, 2 + a))
+    v_leaves = list(range(2 + a, n))
+    for w in u_leaves:
+        edges.append((0, w))
+    for w in v_leaves:
+        edges.append((1, w))
+
+    labels = [-1] * n
+    labels[0] = 1
+    labels[1] = m
+    labels[v_leaves[0]] = 0
+    rem_u = list(u_leaves)
+    rem_v = list(v_leaves[1:])
+    if len(rem_u) % 2 == 1:
+        labels[rem_u.pop()] = h + 1
+    else:
+        labels[rem_v.pop()] = h + 1
+
+    pairs = [(x, m + 1 - x) for x in range(2, h + 1)]
+    idx = 0
+    for i in range(0, len(rem_u), 2):
+        labels[rem_u[i]], labels[rem_u[i + 1]] = pairs[idx]
+        idx += 1
+    for i in range(0, len(rem_v), 2):
+        labels[rem_v[i]], labels[rem_v[i + 1]] = pairs[idx]
+        idx += 1
+    assert labels[0] == 1 and verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+# =========================================================================
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling
