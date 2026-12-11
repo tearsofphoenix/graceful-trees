@@ -489,6 +489,15 @@ def main():
             f"Verified on **{n123['n2_double_s2k']['verified_py']:,}** instances up to **`n = {n123['n2_double_s2k']['max_n_verified']}`**."
         )
         lines.append(
+            f"- **Theorem N4 — Bridged Double Subdivided-Star Theorem $S(2^{{k_0}}, 1^a) - P_d - S(2^{{k_1}})$ ($d \\in \\{{2, 3\\}}$) "
+            f"([`bridged_double_s2k_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: "
+            f"Eliminates the sole remaining `diam >= 6` survivor $S(2^3)-v-S(2^3)$ at $n=15$ and proves the ENTIRE two-parameter family "
+            f"for ALL $k_0, k_1 \\ge 1, a \\ge 0$ with ZERO parity restrictions! "
+            f"When $k_0, k_1$ are not both odd, Rosa-dilated $P_3$/$P_4$ opens $\\{{2,\\dots,2K+1\\}}$ partitioned into symmetric pairs $P_i=\\{{2i,2K+3-2i\\}}$; "
+            f"when both $k_0, k_1 \\ge 3$ are odd, a constant 4-leg outer-pair gadget replaces $\\{{P_1,P_2,P_{{K-1}},P_K\\}}$ while all inner couples $P_3\\dots P_{{K-2}}$ distribute freely. "
+            f"Verified on **{n123['n2_bridged_s2k_d2_d3']['verified_py']:,}** Py / **{n123['n2_bridged_s2k_d2_d3']['verified_c_and_py']:,}** C+Py instances up to **`n = {n123['n2_bridged_s2k_d2_d3']['max_n_verified']}`**."
+        )
+        lines.append(
             f"- **Theorem L3 / N3 — Exact Rosa Locality Identity & Local Modular Lobster Algebra "
             f"([`theorem_l3_modular_lobster_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: "
             f"For any caterpillar $C(c_0,\\dots,c_L)$ ($w_i := 1+c_i$) and any $0 \\le a < q < c \\le L$ with $a \\not\\equiv c \\pmod 2$, "
@@ -505,7 +514,7 @@ def main():
         lines.append("### 12.2 Exhaustive Zero-Search Scale Audit Across ALL 13,188 Free Trees ($n = 1 \\dots 15$, `N4`)")
         lines.append("")
         lines.append(
-            f"Combining oriented `L1 + L2 (k<=2)` + `1 HH leaf transfer` + Theorems `N1`/`N2` + `Rule D1 (α-Cat + N1/N2)` "
+            f"Combining oriented `L1 + L2 (k<=2)` + `1 HH leaf transfer` + Theorems `N1`/`N2`/`N4` + `Rule D1 (α-Cat + N1/N2/N4)` "
             f"(every single witness C + Python double-verified: **{tot['total_verified_witnesses_c_and_py']:,}** witnesses in `{tot['elapsed_sec']}s`):"
         )
         lines.append("")
@@ -539,9 +548,67 @@ def main():
         lines.append(
             f"- **Sharp Structural Boundary ($n \\le 15$)**:\n"
             f"  1. **100.000% (`1,390 / 1,390`) of ALL non-lobster trees** for $n \\le 15$ are closed purely by oriented `L1 + L2 (k<=2) + 1 HH`!\n"
-            f"  2. **99.984% (`6,445 / 6,446`) of ALL `diam >= 6` lobsters** are closed — across ALL 13,188 free trees $n \\le 15$, "
-            f"14 of the 15 remaining misses have diameter 4 (`10`) or 5 (`4`) (already graceful by Hrnčiar–Haviar 2001), leaving "
-            f"**literally ONE single `diam >= 6` tree**: the double-core lobster $S(2^3) - v - S(2^3)$ (`n=15, tidx=342`)."
+            f"  2. **100.000% (`6,446 / 6,446`, ZERO misses!) of ALL `diam >= 6` lobsters** for $n \\le 15$ are closed with ZERO search — "
+            f"across ALL 13,188 free trees $n \\le 15$, **every single one of the 14 remaining misses** has diameter 4 (`10`) or 5 (`4`), "
+            f"already proved graceful by Hrnčiar–Haviar (2001)."
+        )
+        lines.append("")
+
+    # Section 13: Experiment O (Direction 2 — E-Even Zero-Circularity n=14 Closure + Lemma O1 & Theorem O2)
+    exp_o = load_json("exp_o_even_n14_closure_and_f1_theorems.json")
+    if exp_o:
+        o12 = exp_o["theorems_o1_o2"]
+        o2_info = o12["theorem_o2_s2k_plus_5orbits"]
+        o1_info = o12["lemma_o1_two_leg_lift"]
+        cl = exp_o["bottom_up_even_closure_n4_14"]
+        lines.append("## 13. Direction 2 Scale-Up: Lemma O1, Complete 5-Orbit $S(2^k)^+$, and 100.000% Zero-Circularity `E-Even` Closure Through $n = 14$ (Experiment O)")
+        lines.append("")
+        lines.append("### 13.1 New Unbounded-Order $O(n)$ $f(r)=1$ Theorems (`O1`–`O2`)")
+        lines.append("")
+        lines.append(
+            f"- **Lemma O1 — Universal $0 \\to 1$ Two-Leg Lift ([`two_leg_lift_0_to_1_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: "
+            f"For ANY graceful tree $(B, r)$ of order $n_B$ with $g(r) \\in \\{{0, n_B-1\\}}$, shifting $g$ by $+1$ and attaching a pendant 2-leg $r - u - w$ "
+            f"with $f(u) = n_B+1, f(w) = 0$ yields an exact $O(n)$ graceful labeling with $f(r) = 1$. "
+            f"Immediately proves $f(r)=1$ in $O(n)$ time for $S(2^k, 1^c)$ at center and $S(2^{{k_0}}, 1^a)-P_d-S(2^{{k_1}})$ ($d \\in \\{{1,2,3\\}}, k_0 \\ge 2$) at center $c_0$ "
+            f"(verified on **{o1_info['total_py']:,}** Py+C lifts up to `n = {o1_info['max_n']}`), and generates **3,784** instant zero-circularity witnesses bottom-up ($n = 8 \\dots 14$)."
+        )
+        lines.append(
+            f"- **Theorem O2 — Complete 5-Orbit Universal $f(r)=1$ Theorem for $S(2^k)^+$ ([`s2k_plus_all_orbits_f1_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: "
+            f"Proves $f(r) = 1$ in $O(k)$ closed form for **ALL FIVE** vertex automorphism orbits of $S(2^k)^+$ ($k \\ge 2$, even $n = 2k+2$): "
+            f"`center` (complement of Theorem 3c+), `heavy_mid` (Theorem 3f), `normal_mid` (new 3-line $c=2k$ boundary-pair formula with ZERO parity splits for all $k \\ge 3$), "
+            f"`heavy_leaf` (new 2-line $+2$-shift of Theorem 3c for $S(2^{{k-1}})$ + heavy claw $\\{{2k+1, 1, 0\\}}$), and `normal_leaf` (direct Theorem 3c+). "
+            f"Verified on **{o2_info['py_verified']:,}** Py / **{o2_info['c_verified']:,}** C+Py instances across `k = {o2_info['k_range']}` up to **`n = {o2_info['max_n']}`**."
+        )
+        lines.append("")
+        lines.append("### 13.2 100.000% Zero-Circularity Forward Bottom-Up `E-Even` Closure ($n = 4, 6, 8, 10, 12, 14$)")
+        lines.append("")
+        lines.append(
+            f"Without EVER running a search or backtracking solver on any target tree $T$ (all **{cl['grand_proved']:,}** witnesses explicitly constructed forward bottom-up "
+            f"and double-verified by BOTH Python and C with `f(r) == 1` in **`{cl['total_sec']}s`**):"
+        )
+        lines.append("")
+        lines.append("| Even $n$ | Non-Star Rooted | B0 Base (incl. Lemma O1 Lift) | After S2 + D1 | Final Proved | `diam >= 6` | Open | Time |")
+        lines.append("|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for nk in ("4", "6", "8", "10", "12", "14"):
+            r = cl["by_n"][nk]
+            sc = r["stage_counts"]
+            lift_add = sc["after_lemma_o1_lift"] - sc["after_theorem_o2"]
+            d6_str = "---" if r["diam_ge_6_total"] == 0 else f"{r['diam_ge_6_proved']:,}/{r['diam_ge_6_total']:,}"
+            lines.append(
+                f"| {nk} | {r['nonstar_rooted']:,} | {sc['after_lemma_o1_lift']:,} (+{lift_add:,} lift) | "
+                f"{sc['after_s3_d1']:,} | **{r['proved_count']:,}/{r['nonstar_rooted']:,} ({r['proved_pct']:.3f}%)** | "
+                f"{d6_str} | {r['open_count']} | {r['elapsed_sec']}s |"
+            )
+        tot_b0 = sum(cl["by_n"][nk]["stage_counts"]["after_lemma_o1_lift"] for nk in ("4", "6", "8", "10", "12", "14"))
+        tot_lift = sum(
+            cl["by_n"][nk]["stage_counts"]["after_lemma_o1_lift"] - cl["by_n"][nk]["stage_counts"]["after_theorem_o2"]
+            for nk in ("4", "6", "8", "10", "12", "14")
+        )
+        tot_d1 = sum(cl["by_n"][nk]["stage_counts"]["after_s3_d1"] for nk in ("4", "6", "8", "10", "12", "14"))
+        lines.append(
+            f"| **4–14** | **{cl['grand_total_nonstar_rooted']:,}** | **{tot_b0:,} (+{tot_lift:,} lift)** | "
+            f"**{tot_d1:,}** | **{cl['grand_proved']:,}/{cl['grand_total_nonstar_rooted']:,} ({cl['grand_proved_pct']:.3f}%)** | "
+            f"**{cl['grand_diam_ge_6_proved']:,}/{cl['grand_diam_ge_6_total']:,}** | **{cl['grand_open']}** | **{cl['total_sec']}s** |"
         )
         lines.append("")
 

@@ -1,0 +1,295 @@
+{
+  "theorems_o1_o2": {
+    "theorem_o2_s2k_plus_5orbits": {
+      "k_range": "2..200",
+      "orbits": [
+        "center",
+        "heavy_mid",
+        "normal_mid",
+        "heavy_leaf",
+        "normal_leaf"
+      ],
+      "py_verified": 995,
+      "c_verified": 630,
+      "max_n": 402,
+      "distinct_5_orbits_checked_k": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "lemma_o1_two_leg_lift": {
+      "s2k_1c_center_py": 360,
+      "s2k_1c_center_c": 360,
+      "bridged_d123_center_py": 1764,
+      "bridged_d123_center_c": 1764,
+      "total_py": 2124,
+      "total_c": 2124,
+      "max_n": 128
+    },
+    "elapsed_sec": 0.16
+  },
+  "bottom_up_even_closure_n4_14": {
+    "orders": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "grand_total_nonstar_rooted": 38585,
+    "grand_proved": 38585,
+    "grand_proved_pct": 100.0,
+    "grand_open": 0,
+    "grand_diam_ge_6_proved": 33911,
+    "grand_diam_ge_6_total": 33911,
+    "by_n": {
+      "4": {
+        "nonstar_rooted": 2,
+        "proved_count": 2,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 2,
+          "after_evencat_zerobt": 2,
+          "after_theorem_o2": 2,
+          "after_lemma_o1_lift": 2,
+          "after_s2_forward_ser": 2,
+          "after_s3_d1": 2,
+          "final": 2
+        },
+        "ser_wave_progress": {
+          "base_b0": 2
+        },
+        "diam_ge_6_proved": 0,
+        "diam_ge_6_total": 0,
+        "breakdown": {
+          "B0_Rosa_Alpha": 2
+        },
+        "open_samples": [],
+        "elapsed_sec": 0.0
+      },
+      "6": {
+        "nonstar_rooted": 18,
+        "proved_count": 18,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 11,
+          "after_evencat_zerobt": 17,
+          "after_theorem_o2": 18,
+          "after_lemma_o1_lift": 18,
+          "after_s2_forward_ser": 18,
+          "after_s3_d1": 18,
+          "final": 18
+        },
+        "ser_wave_progress": {
+          "base_b0": 18
+        },
+        "diam_ge_6_proved": 0,
+        "diam_ge_6_total": 0,
+        "breakdown": {
+          "B0_Rosa_Alpha": 11,
+          "B0_EvenCat_ZeroBT": 4,
+          "B0_DoubleStar_Thm": 2,
+          "B0_TheoremO2_S2kPlus": 1
+        },
+        "open_samples": [],
+        "elapsed_sec": 0.0
+      },
+      "8": {
+        "nonstar_rooted": 113,
+        "proved_count": 113,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 52,
+          "after_evencat_zerobt": 88,
+          "after_theorem_o2": 93,
+          "after_lemma_o1_lift": 96,
+          "after_s2_forward_ser": 112,
+          "after_s3_d1": 112,
+          "final": 113
+        },
+        "ser_wave_progress": {
+          "base_b0": 96,
+          "S2_ForwardSER_w1": 112,
+          "S2_ForwardSER_w2": 112,
+          "S5_MultiWit_r1_w1": 113
+        },
+        "diam_ge_6_proved": 24,
+        "diam_ge_6_total": 24,
+        "breakdown": {
+          "B0_Rosa_Alpha": 52,
+          "B0_EvenCat_ZeroBT": 32,
+          "B0_DoubleStar_Thm": 4,
+          "B0_TheoremO2_S2kPlus": 5,
+          "B0_LemmaO1_TwoLegLift": 3,
+          "S2_ForwardSER_w1": 16,
+          "S5_MultiWit_r1_w1": 1
+        },
+        "open_samples": [],
+        "elapsed_sec": 0.61
+      },
+      "10": {
+        "nonstar_rooted": 717,
+        "proved_count": 717,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 233,
+          "after_evencat_zerobt": 417,
+          "after_theorem_o2": 422,
+          "after_lemma_o1_lift": 463,
+          "after_s2_forward_ser": 708,
+          "after_s3_d1": 711,
+          "final": 717
+        },
+        "ser_wave_progress": {
+          "base_b0": 463,
+          "S2_ForwardSER_w1": 691,
+          "S2_ForwardSER_w2": 708,
+          "S2_ForwardSER_w3": 708,
+          "S4_D1_ForwardSER_w1": 711,
+          "S5_MultiWit_r1_w1": 717
+        },
+        "diam_ge_6_proved": 378,
+        "diam_ge_6_total": 378,
+        "breakdown": {
+          "B0_Rosa_Alpha": 233,
+          "B0_EvenCat_ZeroBT": 178,
+          "B0_DoubleStar_Thm": 6,
+          "B0_TheoremO2_S2kPlus": 5,
+          "B0_LemmaO1_TwoLegLift": 41,
+          "S2_ForwardSER_w1": 228,
+          "S2_ForwardSER_w2": 17,
+          "R3_DefectD1_NonCatA": 1,
+          "R3_DefectD1_CatA": 2,
+          "S5_MultiWit_r1_w1": 6
+        },
+        "open_samples": [],
+        "elapsed_sec": 0.1
+      },
+      "12": {
+        "nonstar_rooted": 4764,
+        "proved_count": 4764,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 986,
+          "after_evencat_zerobt": 1918,
+          "after_theorem_o2": 1923,
+          "after_lemma_o1_lift": 2327,
+          "after_s2_forward_ser": 4739,
+          "after_s3_d1": 4747,
+          "final": 4764
+        },
+        "ser_wave_progress": {
+          "base_b0": 2327,
+          "S2_ForwardSER_w1": 4464,
+          "S2_ForwardSER_w2": 4719,
+          "S2_ForwardSER_w3": 4733,
+          "S2_ForwardSER_w4": 4737,
+          "S2_ForwardSER_w5": 4739,
+          "S2_ForwardSER_w6": 4739,
+          "S4_D1_ForwardSER_w1": 4748,
+          "S4_D1_ForwardSER_w2": 4748,
+          "S5_MultiWit_r1_w1": 4760,
+          "S5_MultiWit_r1_w2": 4760,
+          "S5_MultiWit_r2_w1": 4763,
+          "S5_MultiWit_r2_w2": 4763,
+          "S5_MultiWit_r3_w1": 4764
+        },
+        "diam_ge_6_proved": 3671,
+        "diam_ge_6_total": 3671,
+        "breakdown": {
+          "B0_Rosa_Alpha": 986,
+          "B0_EvenCat_ZeroBT": 924,
+          "B0_DoubleStar_Thm": 8,
+          "B0_TheoremO2_S2kPlus": 5,
+          "B0_LemmaO1_TwoLegLift": 404,
+          "S2_ForwardSER_w1": 2137,
+          "S2_ForwardSER_w2": 255,
+          "S2_ForwardSER_w3": 14,
+          "S2_ForwardSER_w4": 4,
+          "S2_ForwardSER_w5": 2,
+          "R3_DefectD1_CatA": 2,
+          "R2_TwoCat_OddD1": 2,
+          "R3_DefectD1_NonCatA": 4,
+          "S4_D1_ForwardSER_w1": 1,
+          "S5_MultiWit_r1_w1": 12,
+          "S5_MultiWit_r2_w1": 3,
+          "S5_MultiWit_r3_w1": 1
+        },
+        "open_samples": [],
+        "elapsed_sec": 2.53
+      },
+      "14": {
+        "nonstar_rooted": 32971,
+        "proved_count": 32971,
+        "proved_pct": 100.0,
+        "open_count": 0,
+        "stage_counts": {
+          "after_rosa_alpha": 4039,
+          "after_evencat_zerobt": 8661,
+          "after_theorem_o2": 8666,
+          "after_lemma_o1_lift": 12002,
+          "after_s2_forward_ser": 32908,
+          "after_s3_d1": 32930,
+          "final": 32971
+        },
+        "ser_wave_progress": {
+          "base_b0": 12002,
+          "S2_ForwardSER_w1": 29547,
+          "S2_ForwardSER_w2": 32708,
+          "S2_ForwardSER_w3": 32887,
+          "S2_ForwardSER_w4": 32904,
+          "S2_ForwardSER_w5": 32907,
+          "S2_ForwardSER_w6": 32908,
+          "S2_ForwardSER_w7": 32908,
+          "S4_D1_ForwardSER_w1": 32930,
+          "S5_MultiWit_r1_w1": 32965,
+          "S5_MultiWit_r1_w2": 32967,
+          "S5_MultiWit_r1_w3": 32967,
+          "S5_MultiWit_r2_w1": 32969,
+          "S5_MultiWit_r2_w2": 32969,
+          "S5_MultiWit_r3_w1": 32971
+        },
+        "diam_ge_6_proved": 29838,
+        "diam_ge_6_total": 29838,
+        "breakdown": {
+          "B0_Rosa_Alpha": 4039,
+          "B0_EvenCat_ZeroBT": 4612,
+          "B0_DoubleStar_Thm": 10,
+          "B0_TheoremO2_S2kPlus": 5,
+          "B0_LemmaO1_TwoLegLift": 3336,
+          "S2_ForwardSER_w1": 17545,
+          "S2_ForwardSER_w2": 3161,
+          "S2_ForwardSER_w3": 179,
+          "S2_ForwardSER_w4": 17,
+          "S2_ForwardSER_w5": 3,
+          "S2_ForwardSER_w6": 1,
+          "R2_TwoCat_OddD1": 3,
+          "R1_CatHost_EvenD1": 4,
+          "R3_DefectD1_NonCatA": 13,
+          "R3_DefectD1_CatA": 2,
+          "S5_MultiWit_r1_w1": 35,
+          "S5_MultiWit_r1_w2": 2,
+          "S5_MultiWit_r2_w1": 2,
+          "S5_MultiWit_r3_w1": 2
+        },
+        "open_samples": [],
+        "elapsed_sec": 13.0
+      }
+    },
+    "total_sec": 16.3
+  }
+}

@@ -55,6 +55,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from constructive import (
     apply_type1_leaf_transfer,
+    bridged_double_s2k_label,
     build_rosa_caterpillar_exact,
     double_subdivided_star_label,
     theorem_l3_modular_lobster_label,
@@ -161,8 +162,30 @@ def run_n1_n2_n3_theorem_verifications() -> Dict:
     n2_py += 1
     n2_max_n = max(n2_max_n, n_big)
 
+    # N2-Bridged (Theorem N4): S(2^{k0}, 1^a) - P_d - S(2^{k1}) for d in {2, 3} (all parities!)
+    n2_br_py = n2_br_c = 0
+    n2_br_max_n = 0
+    for d_br in (2, 3):
+        for k0 in range(1, 20):
+            for k1 in range(1, 20):
+                for a in (0, 1, 3, 10):
+                    n, edges, lab = bridged_double_s2k_label(k0, k1, d=d_br, a=a)
+                    assert verify_graceful_py(n, edges, lab)
+                    n2_br_py += 1
+                    if n <= 256:
+                        assert verify_graceful_c(n, edges, lab)
+                        n2_br_c += 1
+                    if n > n2_br_max_n:
+                        n2_br_max_n = n
+        for k0, k1, a in ((101, 99, 5), (100, 100, 10), (1, 151, 7)):
+            n_b, e_b, l_b = bridged_double_s2k_label(k0, k1, d=d_br, a=a)
+            assert verify_graceful_py(n_b, e_b, l_b)
+            n2_br_py += 1
+            n2_br_max_n = max(n2_br_max_n, n_b)
+
     print(
-        f"  [N2 Double S(2^k0,1^a)-S(2^k1)] verified {n2_py} Py / {n2_c} C+Py | max_n={n2_max_n}",
+        f"  [N2 Double S(2^k0,1^a)-P_d-S(2^k1)] d=1: {n2_py} Py / {n2_c} C+Py (max_n={n2_max_n}) | "
+        f"d=2,3: {n2_br_py} Py / {n2_br_c} C+Py (max_n={n2_br_max_n})",
         flush=True,
     )
 
@@ -228,6 +251,11 @@ def run_n1_n2_n3_theorem_verifications() -> Dict:
             "verified_py": n2_py,
             "verified_c_and_py": n2_c,
             "max_n_verified": n2_max_n,
+        },
+        "n2_bridged_s2k_d2_d3": {
+            "verified_py": n2_br_py,
+            "verified_c_and_py": n2_br_c,
+            "max_n_verified": n2_br_max_n,
         },
         "n3_theorem_l3_modular_lobster": {
             "lobsters_verified_py": n3_lob_py,
@@ -448,7 +476,7 @@ def generate_n1_n2_and_d1_witnesses(
                     wit_n1_pure[h2] = (e2, l2, f"N1_T({k},{s})^(+{rem})")
                 _apply_hh_leaf_transfers_into(n, e2, l2, f"N1_T({k},{s})^(+{rem})", noncat_set, wit_n1_hh, wit_n1_hh)
 
-    # N2 pure + 1 HH
+    # N2 + N4 (d=1, 2, 3) pure + 1 HH
     for k0 in range(1, n):
         for k1 in range(1, n):
             K = k0 + k1
@@ -461,6 +489,17 @@ def generate_n1_n2_and_d1_witnesses(
             if h in noncat_set and h not in wit_n2_pure:
                 wit_n2_pure[h] = (e, l, f"N2_S(2^{k0},1^{a})-S(2^{k1})")
             _apply_hh_leaf_transfers_into(n, e, l, f"N2_S(2^{k0},1^{a})-S(2^{k1})", noncat_set, wit_n2_hh, wit_n2_hh)
+            for d_br in (2, 3):
+                base_d = d_br + 1 + 2 * K
+                if base_d <= n:
+                    a_d = n - base_d
+                    _, ed, ld = bridged_double_s2k_label(k0, k1, d=d_br, a=a_d)
+                    hd = free_tree_hash(n, ed)
+                    if hd in noncat_set and hd not in wit_n2_pure:
+                        wit_n2_pure[hd] = (ed, ld, f"N4_S(2^{k0},1^{a_d})-P{d_br}-S(2^{k1})")
+                    _apply_hh_leaf_transfers_into(
+                        n, ed, ld, f"N4_S(2^{k0},1^{a_d})-P{d_br}-S(2^{k1})", noncat_set, wit_n2_hh, wit_n2_hh
+                    )
 
     # Rule D1: alpha-Caterpillar Host A (order p) + Theorem N1/N2 Guest B (order b = n - p >= 7)
     guests_by_b: Dict[int, List[Tuple[List[Tuple[int, int]], List[int], str]]] = {}

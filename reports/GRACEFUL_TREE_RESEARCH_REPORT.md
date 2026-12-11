@@ -297,26 +297,48 @@ Constructing EXPLICIT C+Python double-verified `f(r)=1` witnesses strictly botto
 
 - **Theorem N1 — Generalized Modular Parity-Reflection for $T(k, s; c)$ & $T(k, s)^{+t}$ ([`tks_center_leaves_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py), [`tks_plus_t_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: Generalizing $S(2^k)$ ($s=1$) to arbitrary uniform star-branch degree $s \ge 1$ ($q := s+1 \ge 2$): for $T(k, s; c)$ ($k$ copies of $K_{1,s}$ attached to center $r$ plus $c \ge 0$ direct center leaves), $f(r)=0$, $f(u_i)=qi$, $f(w_{i,b})=q(k+1-i)-b$ ($1 \le b \le s$), direct leaves $\{kq+1,\dots,kq+c\}$ gives an exact 4-line mod-$2q$ graceful proof ($f(r)=0$ enables Rule D1 attachment to any $\alpha$-host!); inverting to $f(r)=kq$, $f(u_i)=q(i-1)$ proves $T(k, s)^{+t}$ for arbitrary extra leaves $t \ge 0$ on $u_1$ ($f(u_1)=0$). **Corollary (Modular HH Leaf-Transfer Orbit)**: Whenever $0 \le j = 2k+1-3i \le k$, symmetric leaf pairs $\{w_{i,b}, w_{i,s+1-b}\} $ (and midpoint when $s$ is odd) transfer freely from $u_i$ to $u_j$ under the exact same labeling $f$. Verified on **1,288** $T(k,s;c)$ + **966** $T(k,s)^{+t}$ + **1,318** HH-orbit transfers up to **`n = 373`**.
 - **Theorem N2 — Complement-Pairing Theorem for ALL Double Subdivided Stars $S(2^{k_0}, 1^a) - S(2^{k_1})$ ([`double_subdivided_star_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: With $K = k_0 + k_1 \ge 1$, $f(c_0)=0$, $f(c_1)=2K+1$, each self-complementary leg pair $P_i = \{2i, 2K+1-2i\}$ generates the identical difference pair $\{2i, |4i-(2K+1)|\}$ whether attached to $c_0$ as $(2i, 2K+1-2i)$ or reversed onto $c_1$ as $(2K+1-2i, 2i)$, and direct leaves on $c_0$ take $\{2K+2,\dots,2K+1+a\}$. Verified on **1,597** instances up to **`n = 412`**.
+- **Theorem N4 — Bridged Double Subdivided-Star Theorem $S(2^{k_0}, 1^a) - P_d - S(2^{k_1})$ ($d \in \{2, 3\}$) ([`bridged_double_s2k_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: Eliminates the sole remaining `diam >= 6` survivor $S(2^3)-v-S(2^3)$ at $n=15$ and proves the ENTIRE two-parameter family for ALL $k_0, k_1 \ge 1, a \ge 0$ with ZERO parity restrictions! When $k_0, k_1$ are not both odd, Rosa-dilated $P_3$/$P_4$ opens $\{2,\dots,2K+1\}$ partitioned into symmetric pairs $P_i=\{2i,2K+3-2i\}$; when both $k_0, k_1 \ge 3$ are odd, a constant 4-leg outer-pair gadget replaces $\{P_1,P_2,P_{K-1},P_K\}$ while all inner couples $P_3\dots P_{K-2}$ distribute freely. Verified on **2,894** Py / **2,888** C+Py instances up to **`n = 414`**.
 - **Theorem L3 / N3 — Exact Rosa Locality Identity & Local Modular Lobster Algebra ([`theorem_l3_modular_lobster_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: For any caterpillar $C(c_0,\dots,c_L)$ ($w_i := 1+c_i$) and any $0 \le a < q < c \le L$ with $a \not\equiv c \pmod 2$, the entire right tail $|V(C_{>c})|$ cancels identically: $|f(v_a)-f(v_c)| - |f(v_q)-f(v_{q+1})| = \sum_{a<i\le q,\,i\equiv c} w_i - \sum_{q<i\le c,\,i\not\equiv c} w_i$. Hence ANY unbounded-length chain of $k \ge 1$ local modules — Twin-Star $\mathcal{M}_{\mathrm{twin}}(s)$, Left/Right Single-Star $\mathcal{M}_{\mathrm{left}}(s,t)$ / $\mathcal{M}_{\mathrm{right}}(t,s)$, and Local Depth-3 $\mathcal{M}_{\mathrm{d3}}(c_1,c_2,c_3)$ — interleaved with arbitrary nonempty caterpillar spine segments (including shared spine vertices carrying two independent stars!) is graceful in $O(n)$ time. Verified on **480** multi-branch lobsters + **120** depth-3 trees up to **`k = 25`** simultaneous modules and **`n = 462`**.
 
 ### 12.2 Exhaustive Zero-Search Scale Audit Across ALL 13,188 Free Trees ($n = 1 \dots 15$, `N4`)
 
-Combining oriented `L1 + L2 (k<=2)` + `1 HH leaf transfer` + Theorems `N1`/`N2` + `Rule D1 (α-Cat + N1/N2)` (every single witness C + Python double-verified: **34,840** witnesses in `46.76s`):
+Combining oriented `L1 + L2 (k<=2)` + `1 HH leaf transfer` + Theorems `N1`/`N2`/`N4` + `Rule D1 (α-Cat + N1/N2/N4)` (every single witness C + Python double-verified: **35,033** witnesses in `34.54s`):
 
 | $n$ | All Trees Covered | Non-Cat Lobsters | `diam >= 6` Lobsters | Non-Lobsters | Misses | Time |
 |---:|---:|---:|---:|---:|---:|---:|
-| 7 | **11/11 (100.000%)** | 1/1 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.75s |
-| 8 | **23/23 (100.000%)** | 3/3 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.8s |
-| 9 | **47/47 (100.000%)** | 11/11 (100.000%) | 2/2 (100.000%) | 0/0 (100.0%) | 0 | 0.83s |
-| 10 | **106/106 (100.000%)** | 33/33 (100.000%) | 11/11 (100.000%) | 1/1 (100.0%) | 0 | 1.02s |
-| 11 | **235/235 (100.000%)** | 95/95 (100.000%) | 49/49 (100.000%) | 4/4 (100.0%) | 0 | 1.1s |
-| 12 | **551/551 (100.000%)** | 260/260 (100.000%) | 169/169 (100.000%) | 19/19 (100.0%) | 0 | 1.74s |
-| 13 | **1,300/1,301 (99.923%)** | 695/696 (99.856%) | 529/529 (100.000%) | 77/77 (100.0%) | 1 | 3.68s |
-| 14 | **3,156/3,159 (99.905%)** | 1,813/1,816 (99.835%) | 1,521/1,521 (100.000%) | 287/287 (100.0%) | 3 | 10.63s |
-| 15 | **7,730/7,741 (99.858%)** | 4,648/4,659 (99.764%) | 4,164/4,165 (99.976%) | 1,002/1,002 (100.0%) | 11 | 26.17s |
-| **1–15** | **13,173/13,188 (99.886%)** | **7,559/7,574 (99.802%)** | **6,445/6,446 (99.984%)** | **1,390/1,390 (100.0%)** | **15** | **46.76s** |
+| 7 | **11/11 (100.000%)** | 1/1 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.56s |
+| 8 | **23/23 (100.000%)** | 3/3 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.62s |
+| 9 | **47/47 (100.000%)** | 11/11 (100.000%) | 2/2 (100.000%) | 0/0 (100.0%) | 0 | 0.56s |
+| 10 | **106/106 (100.000%)** | 33/33 (100.000%) | 11/11 (100.000%) | 1/1 (100.0%) | 0 | 0.74s |
+| 11 | **235/235 (100.000%)** | 95/95 (100.000%) | 49/49 (100.000%) | 4/4 (100.0%) | 0 | 0.89s |
+| 12 | **551/551 (100.000%)** | 260/260 (100.000%) | 169/169 (100.000%) | 19/19 (100.0%) | 0 | 1.24s |
+| 13 | **1,300/1,301 (99.923%)** | 695/696 (99.856%) | 529/529 (100.000%) | 77/77 (100.0%) | 1 | 2.38s |
+| 14 | **3,156/3,159 (99.905%)** | 1,813/1,816 (99.835%) | 1,521/1,521 (100.000%) | 287/287 (100.0%) | 3 | 6.42s |
+| 15 | **7,731/7,741 (99.871%)** | 4,649/4,659 (99.785%) | 4,165/4,165 (100.000%) | 1,002/1,002 (100.0%) | 10 | 21.1s |
+| **1–15** | **13,174/13,188 (99.894%)** | **7,560/7,574 (99.815%)** | **6,446/6,446 (100.000%)** | **1,390/1,390 (100.0%)** | **14** | **34.54s** |
 
 - **Sharp Structural Boundary ($n \le 15$)**:
   1. **100.000% (`1,390 / 1,390`) of ALL non-lobster trees** for $n \le 15$ are closed purely by oriented `L1 + L2 (k<=2) + 1 HH`!
-  2. **99.984% (`6,445 / 6,446`) of ALL `diam >= 6` lobsters** are closed — across ALL 13,188 free trees $n \le 15$, 14 of the 15 remaining misses have diameter 4 (`10`) or 5 (`4`) (already graceful by Hrnčiar–Haviar 2001), leaving **literally ONE single `diam >= 6` tree**: the double-core lobster $S(2^3) - v - S(2^3)$ (`n=15, tidx=342`).
+  2. **100.000% (`6,446 / 6,446`, ZERO misses!) of ALL `diam >= 6` lobsters** for $n \le 15$ are closed with ZERO search — across ALL 13,188 free trees $n \le 15$, **every single one of the 14 remaining misses** has diameter 4 (`10`) or 5 (`4`), already proved graceful by Hrnčiar–Haviar (2001).
+
+## 13. Direction 2 Scale-Up: Lemma O1, Complete 5-Orbit $S(2^k)^+$, and 100.000% Zero-Circularity `E-Even` Closure Through $n = 14$ (Experiment O)
+
+### 13.1 New Unbounded-Order $O(n)$ $f(r)=1$ Theorems (`O1`–`O2`)
+
+- **Lemma O1 — Universal $0 \to 1$ Two-Leg Lift ([`two_leg_lift_0_to_1_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: For ANY graceful tree $(B, r)$ of order $n_B$ with $g(r) \in \{0, n_B-1\}$, shifting $g$ by $+1$ and attaching a pendant 2-leg $r - u - w$ with $f(u) = n_B+1, f(w) = 0$ yields an exact $O(n)$ graceful labeling with $f(r) = 1$. Immediately proves $f(r)=1$ in $O(n)$ time for $S(2^k, 1^c)$ at center and $S(2^{k_0}, 1^a)-P_d-S(2^{k_1})$ ($d \in \{1,2,3\}, k_0 \ge 2$) at center $c_0$ (verified on **2,124** Py+C lifts up to `n = 128`), and generates **3,784** instant zero-circularity witnesses bottom-up ($n = 8 \dots 14$).
+- **Theorem O2 — Complete 5-Orbit Universal $f(r)=1$ Theorem for $S(2^k)^+$ ([`s2k_plus_all_orbits_f1_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: Proves $f(r) = 1$ in $O(k)$ closed form for **ALL FIVE** vertex automorphism orbits of $S(2^k)^+$ ($k \ge 2$, even $n = 2k+2$): `center` (complement of Theorem 3c+), `heavy_mid` (Theorem 3f), `normal_mid` (new 3-line $c=2k$ boundary-pair formula with ZERO parity splits for all $k \ge 3$), `heavy_leaf` (new 2-line $+2$-shift of Theorem 3c for $S(2^{k-1})$ + heavy claw $\{2k+1, 1, 0\}$), and `normal_leaf` (direct Theorem 3c+). Verified on **995** Py / **630** C+Py instances across `k = 2..200` up to **`n = 402`**.
+
+### 13.2 100.000% Zero-Circularity Forward Bottom-Up `E-Even` Closure ($n = 4, 6, 8, 10, 12, 14$)
+
+Without EVER running a search or backtracking solver on any target tree $T$ (all **38,585** witnesses explicitly constructed forward bottom-up and double-verified by BOTH Python and C with `f(r) == 1` in **`16.3s`**):
+
+| Even $n$ | Non-Star Rooted | B0 Base (incl. Lemma O1 Lift) | After S2 + D1 | Final Proved | `diam >= 6` | Open | Time |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 2 | 2 (+0 lift) | 2 | **2/2 (100.000%)** | --- | 0 | 0.0s |
+| 6 | 18 | 18 (+0 lift) | 18 | **18/18 (100.000%)** | --- | 0 | 0.0s |
+| 8 | 113 | 96 (+3 lift) | 112 | **113/113 (100.000%)** | 24/24 | 0 | 0.61s |
+| 10 | 717 | 463 (+41 lift) | 711 | **717/717 (100.000%)** | 378/378 | 0 | 0.1s |
+| 12 | 4,764 | 2,327 (+404 lift) | 4,747 | **4,764/4,764 (100.000%)** | 3,671/3,671 | 0 | 2.53s |
+| 14 | 32,971 | 12,002 (+3,336 lift) | 32,930 | **32,971/32,971 (100.000%)** | 29,838/29,838 | 0 | 13.0s |
+| **4–14** | **38,585** | **14,908 (+3,784 lift)** | **38,520** | **38,585/38,585 (100.000%)** | **33,911/33,911** | **0** | **16.3s** |
 

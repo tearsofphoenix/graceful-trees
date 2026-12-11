@@ -1189,6 +1189,366 @@ def theorem_l3_modular_lobster_label(
 
 
 # =========================================================================
+# Theorem N4: Closed-Form O(n) Bridged Double Subdivided Star Theorem
+#   S(2^{k0}, 1^a) - P_d - S(2^{k1})  for d in {2, 3}, ALL k0 >= 1, k1 >= 1, a >= 0.
+#   (Generalizes Theorem N2 [d=1] and eliminates the SOLE diam >= 6 miss across
+#    all 13,188 free trees n <= 15: S(2^3) - v - S(2^3) at n=15!)
+#
+#   Proof (d=2, c0 - v - c1, K = k0 + k1, m = 2K + 2):
+#     - Case 1 (not both k0, k1 odd): f(c0)=0, f(v)=2K+2, f(c1)=1 (bridge diffs 2K+2, 2K+1).
+#       Partition {2..2K+1} into K pairs P_i = {2i, 2K+3-2i} (i=1..K).
+#       Each P_i gives odd leaf diff |4i-(2K+3)| (bijecting onto {1,3,...,2K-1});
+#       attached to c0=0 as (2i, 2K+3-2i) it gives even diff 2i, while attached to c1=1
+#       as (2K+3-2i, 2i) it gives even diff 2(K+1-i). Choosing S of size k0 closed under
+#       i <-> K+1-i (assigning midpoint (K+1)/2 to the odd side when K is odd) realizes
+#       all even diffs {2,4,...,2K}. Direct leaves on c0=0 take {2K+3,...,2K+2+a}.
+#     - Case 2 (k0, k1 both odd, k0 >= 3, K >= 4 even): Drop the 2 outer symmetric pairs
+#       {P_1, P_2, P_{K-1}, P_K} and replace them + v by the constant 4-leg boundary gadget:
+#         f(c0)=0, f(v)=2K+1, f(c1)=1 [diffs 2K+1, 2K],
+#         3 legs on c0: (2K+2, 3) [2K+2, 2K-1], (2, 2K) [2, 2K-2], (4, 2K-1) [4, 2K-5],
+#         1 leg  on c1: (2K-2, 5) [2K-3, 2K-7].
+#       The remaining (K-4)/2 symmetric pairs {P_i, P_{K+1-i}} (3 <= i <= K-2) distribute
+#       (k0-3)/2 to c0 and (k1-1)/2 to c1 identically to Case 1! Direct leaves on c0=0
+#       take {2K+3,...,2K+2+a}.
+#     - Case 3 (d=3, c0 - v1 - v2 - c1, m = 2K + 3): Identical pairing P_i = {2i, 2K+3-2i}:
+#       Case 3a (not both odd): f(c0)=0, f(v1)=2K+3, f(v2)=1, f(c1)=2K+2 (c1 attaches to 2i).
+#       Case 3b (both odd, k0>=3): f(c0)=0, f(v1)=2K+1, f(v2)=2, f(c1)=2K+2,
+#         3 legs on c0: (2K+3, 1), (4, 2K-1), (2K-2, 5); 1 leg on c1: (2K, 3).
+#     - Corner case (k0=1, k1>=3 odd, a>=1): Rule D1 gluing alpha-caterpillar
+#       A = C(1, a, 0, ..., 0) (v_d at cut-distance 0) with Theorem 3c guest B = S(2^{k1}).
+# =========================================================================
+def bridged_double_s2k_label(
+    k0: int, k1: int, d: int = 2, a: int = 0
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """
+    Constructive O(n) graceful labeling of S(2^{k0}, 1^a) - P_d - S(2^{k1})
+    for d in {2, 3} and ALL k0 >= 1, k1 >= 1, a >= 0.
+    Returns (n, edges, labels).
+    """
+    if d not in (2, 3):
+        raise ValueError("bridged_double_s2k_label supports d in {2, 3}")
+    if k0 < 1 or k1 < 1 or a < 0:
+        raise ValueError("Require k0 >= 1, k1 >= 1, a >= 0")
+
+    K = k0 + k1
+
+    # Corner case k0 == 1, k1 == 1 (path P_{d+5} + a direct leaves on c0=0)
+    if k0 == 1 and k1 == 1:
+        if d == 2:
+            edges = [(0, 1), (1, 2), (0, 3), (3, 4), (2, 5), (5, 6)]
+            lab = [0, 6, 2, 5, 3, 1, 4]
+            nxt = 7
+        else:
+            edges = [(0, 1), (1, 2), (2, 3), (0, 4), (4, 5), (3, 6), (6, 7)]
+            lab = [0, 6, 1, 5, 7, 4, 3, 2]
+            nxt = 8
+        for t in range(a):
+            edges.append((0, nxt))
+            lab.append(nxt)
+            nxt += 1
+        return nxt, edges, lab
+
+    # Corner case k0 == 1, k1 >= 3 odd, a >= 1: Rule D1 (cat C(1, a, 0...) + S(2^{k1}))
+    if k0 == 1 and k1 % 2 == 1 and k1 >= 3 and a >= 1:
+        # Host A = caterpillar C(1, a, 0, ..., 0) with spine 0 - 1 - ... - d:
+        # v_0=0 (1 leaf w0), v_1=1 (a leaves), v_2..v_d (0 leaves); p = d + 2 + a
+        p = d + 2 + a
+        ae: List[Tuple[int, int]] = [(i, i + 1) for i in range(d)]
+        al = [0] * p
+        lo, hi = 0, p - 1
+        nxt_a = d + 1
+        lc = [1, a] + [0] * (d - 1)
+        for i in range(d + 1):
+            if i % 2 == 0:
+                al[i] = lo
+                lo += 1
+                for _ in range(lc[i]):
+                    ae.append((i, nxt_a))
+                    al[nxt_a] = hi
+                    hi -= 1
+                    nxt_a += 1
+            else:
+                al[i] = hi
+                hi -= 1
+                for _ in range(lc[i]):
+                    ae.append((i, nxt_a))
+                    al[nxt_a] = lo
+                    lo += 1
+                    nxt_a += 1
+        L = lo
+        b = 2 * k1 + 1
+        # S(2^{k1}) via Theorem 3c: vertex 0 is center (label 0)
+        be = []
+        gl = [0] * b
+        for i in range(1, k1 + 1):
+            u, w = 2 * i - 1, 2 * i
+            be.append((0, u))
+            be.append((u, w))
+            gl[u] = 2 * i
+            gl[w] = 2 * k1 + 1 - 2 * i
+        # Dilate A by +b at cut L; bridge vertex is spine end v_d (index d)
+        al_dil = [x if x < L else x + b for x in al]
+        if al[d] == L - 1:
+            gl_use = [(b - 1) - x for x in gl]
+        else:
+            assert al[d] == L
+            gl_use = gl
+        edges = ae + [(u + p, v + p) for u, v in be] + [(d, p)]
+        lab = al_dil + [L + x for x in gl_use]
+        return p + b, edges, lab
+
+    # If k0 == 1, k1 >= 3 odd and a == 0, swap centers (isomorphic tree)
+    if k0 % 2 == 1 and k1 % 2 == 1 and k0 < 3:
+        k0, k1 = k1, k0
+
+    edges: List[Tuple[int, int]] = [(i, i + 1) for i in range(d)]
+    c1_idx = d
+    nxt = d + 1
+
+    if d == 2:
+        if not (k0 % 2 == 1 and k1 % 2 == 1):
+            lab = [0, 2 * K + 2, 1]
+            S = set()
+            if K % 2 == 1 and k0 % 2 == 1:
+                S.add((K + 1) // 2)
+            need_pairs = (k0 - len(S)) // 2
+            for i in range(1, need_pairs + 1):
+                S.add(i)
+                S.add(K + 1 - i)
+            for i in range(1, K + 1):
+                if i in S:
+                    edges.append((0, nxt))
+                    edges.append((nxt, nxt + 1))
+                    lab.extend([2 * i, 2 * K + 3 - 2 * i])
+                else:
+                    edges.append((c1_idx, nxt))
+                    edges.append((nxt, nxt + 1))
+                    lab.extend([2 * K + 3 - 2 * i, 2 * i])
+                nxt += 2
+        else:
+            lab = [0, 2 * K + 1, 1]
+            for u, w in ((2 * K + 2, 3), (2, 2 * K), (4, 2 * K - 1)):
+                edges.append((0, nxt))
+                edges.append((nxt, nxt + 1))
+                lab.extend([u, w])
+                nxt += 2
+            edges.append((c1_idx, nxt))
+            edges.append((nxt, nxt + 1))
+            lab.extend([2 * K - 2, 5])
+            nxt += 2
+            need_pairs_0 = (k0 - 3) // 2
+            S = set()
+            for t in range(need_pairs_0):
+                i = 3 + t
+                S.add(i)
+                S.add(K + 1 - i)
+            for i in range(3, K - 1):
+                if i in S:
+                    edges.append((0, nxt))
+                    edges.append((nxt, nxt + 1))
+                    lab.extend([2 * i, 2 * K + 3 - 2 * i])
+                else:
+                    edges.append((c1_idx, nxt))
+                    edges.append((nxt, nxt + 1))
+                    lab.extend([2 * K + 3 - 2 * i, 2 * i])
+                nxt += 2
+    else:  # d == 3
+        if not (k0 % 2 == 1 and k1 % 2 == 1):
+            lab = [0, 2 * K + 3, 1, 2 * K + 2]
+            S = set()
+            if K % 2 == 1 and k0 % 2 == 1:
+                S.add((K + 1) // 2)
+            need_pairs = (k0 - len(S)) // 2
+            for i in range(1, need_pairs + 1):
+                S.add(i)
+                S.add(K + 1 - i)
+            for i in range(1, K + 1):
+                parent = 0 if i in S else c1_idx
+                edges.append((parent, nxt))
+                edges.append((nxt, nxt + 1))
+                lab.extend([2 * i, 2 * K + 3 - 2 * i])
+                nxt += 2
+        else:
+            lab = [0, 2 * K + 1, 2, 2 * K + 2]
+            for u, w in ((2 * K + 3, 1), (4, 2 * K - 1), (2 * K - 2, 5)):
+                edges.append((0, nxt))
+                edges.append((nxt, nxt + 1))
+                lab.extend([u, w])
+                nxt += 2
+            edges.append((c1_idx, nxt))
+            edges.append((nxt, nxt + 1))
+            lab.extend([2 * K, 3])
+            nxt += 2
+            need_pairs_0 = (k0 - 3) // 2
+            S = set()
+            for t in range(need_pairs_0):
+                i = 3 + t
+                S.add(i)
+                S.add(K + 1 - i)
+            for i in range(3, K - 1):
+                parent = 0 if i in S else c1_idx
+                edges.append((parent, nxt))
+                edges.append((nxt, nxt + 1))
+                lab.extend([2 * i, 2 * K + 3 - 2 * i])
+                nxt += 2
+
+    # Direct leaves on c0 = 0
+    for t in range(a):
+        edges.append((0, nxt))
+        lab.append(2 * K + d + 1 + t)
+        nxt += 1
+
+    return nxt, edges, lab
+
+
+# =========================================================================
+# Lemma O1: Universal 0 -> 1 Two-Leg Lift
+#   Given ANY graceful tree (B, r) of order n_B with g(r) = 0, attaching a
+#   pendant 2-leg r - u - w at r yields an exact O(n) graceful labeling f
+#   of order n = n_B + 2 with f(r) = 1:
+#       f(v) = g(v) + 1  for v in V(B),
+#       f(u) = n_B + 1,   f(w) = 0.
+#   Immediate corollaries: O(n) f(r)=1 constructions for S(2^k, 1^c) at center,
+#   S(2^{k0}, 1^a)-P_d-S(2^{k1}) (d in {1,2,3}, k0 >= 2) at center c_0, etc.
+# =========================================================================
+def two_leg_lift_0_to_1_label(
+    n_b: int,
+    edges_b: Sequence[Tuple[int, int]],
+    labels_b: Sequence[int],
+    r: int,
+) -> Tuple[int, List[Tuple[int, int]], List[int], int]:
+    """
+    Universal 0 -> 1 Two-Leg Lift (Lemma O1).
+
+    Input:
+      (n_b, edges_b, labels_b, r) where `labels_b` is a graceful labeling of B
+      with `labels_b[r] == 0` (if `labels_b[r] == n_b - 1`, automatically
+      complements first so g(r) = 0).
+    Output:
+      (n, edges, labels, r) for T = B with a pendant 2-leg (r - u - w)
+      attached at r, where n = n_b + 2 and labels[r] == 1.
+    """
+    if labels_b[r] == n_b - 1:
+        g = [(n_b - 1) - x for x in labels_b]
+    else:
+        g = list(labels_b)
+    if g[r] != 0:
+        raise ValueError(f"two_leg_lift_0_to_1_label requires g(r) in {{0, n_b-1}}, got {labels_b[r]}")
+    u_idx = n_b
+    w_idx = n_b + 1
+    edges = list(edges_b) + [(r, u_idx), (u_idx, w_idx)]
+    lab = [x + 1 for x in g] + [n_b + 1, 0]
+    return n_b + 2, edges, lab, r
+
+
+# =========================================================================
+# Theorem O2: Complete 5-Orbit Universal f(r)=1 Theorem for S(2^k)^+
+#   For EVERY k >= 2 (even order n = 2k + 2) and EVERY ONE of the 5 vertex
+#   automorphism orbits of S(2^k)^+:
+#     1. "center"     (r = c)       : complement of Theorem 3c+ (s2k_plus_t_label)
+#     2. "heavy_mid"  (r = u_1)     : Theorem 3f (s2k_plus_u1_f1_label)
+#     3. "normal_mid" (r = u_2)     : 3-line c=2k boundary-pair formula (ALL k >= 3; k=2 explicit)
+#     4. "heavy_leaf" (r = w_{1,1}) : +2-shift of Theorem 3c for S(2^{k-1}) + heavy claw {2k+1, 1, 0}
+#     5. "normal_leaf"(r = w_k)     : direct Theorem 3c+ (s2k_plus_t_label)
+#   produces an explicit O(n) graceful labeling f with f(r) = 1.
+# =========================================================================
+def s2k_plus_all_orbits_f1_label(
+    k: int, orbit: str
+) -> Tuple[int, List[Tuple[int, int]], List[int], int]:
+    """
+    Closed-form O(n) graceful labeling of S(2^k)^+ (k >= 2, n = 2k + 2) with f(r) = 1
+    for ANY of its 5 root orbits:
+      orbit in {"center", "heavy_mid", "normal_mid", "heavy_leaf", "normal_leaf"}.
+
+    Canonical vertex layout of S(2^k)^+:
+      0 = center c
+      1 = heavy mid u_1, with leaves 2 = w_{1,1} and 3 = w_{1,2}
+      For j = 2..k: mid vertex 2j = u_j, leaf 2j+1 = w_j.
+    Returns (n, edges, labels, root_idx) with labels[root_idx] == 1.
+    """
+    if k < 2:
+        raise ValueError(f"k must be >= 2 for S(2^k)^+, got {k}")
+    n = 2 * k + 2
+    m = n - 1  # 2k + 1
+
+    if orbit == "heavy_mid":
+        n0, edges, lab = s2k_plus_u1_f1_label(k)
+        return n0, edges, lab, 1
+
+    if orbit == "center":
+        n0, edges, lab = s2k_plus_t_label(k, 1)
+        # In s2k_plus_t_label(k, 1): vertex 0 is center with label 2k = m - 1 -> complement gives f(0) = 1!
+        comp = [m - x for x in lab]
+        return n0, edges, comp, 0
+
+    if orbit == "normal_leaf":
+        n0, edges, lab = s2k_plus_t_label(k, 1)
+        # In s2k_plus_t_label(k, 1): last normal leg leaf (vertex 2k+1? find normal leaf with label 1)
+        # Specifically: leg 1 is heavy (u_1 = 1, leaves 2, 3); legs 2..k have leaves 2j+1.
+        # In s2k_plus_t_label(k, 1), normal leaf w_k has label 2k - 1 - 2(k-1) = 1 directly!
+        r_idx = lab.index(1)
+        return n0, edges, lab, r_idx
+
+    # Build canonical edges for orbits 3 and 4
+    edges: List[Tuple[int, int]] = [(0, 1), (1, 2), (1, 3)]
+    for j in range(2, k + 1):
+        u = 2 * j
+        edges.append((0, u))
+        edges.append((u, u + 1))
+
+    if orbit == "heavy_leaf":
+        # Shift Theorem 3c for S(2^{k-1}) by +2 on {2, ..., 2k}:
+        #   f(c) = 2; for i = 1..k-1: f(u_{i+1}) = 2 + 2i, f(w_{i+1}) = 2k + 1 - 2i
+        # Attach heavy leg: f(u_1) = 2k + 1 (diff 2k-1), f(w_{1,1}) = 1 (diff 2k), f(w_{1,2}) = 0 (diff 2k+1).
+        lab = [0] * n
+        lab[0] = 2
+        lab[1] = 2 * k + 1
+        lab[2] = 1
+        lab[3] = 0
+        for i in range(1, k):
+            u = 2 * (i + 1)
+            lab[u] = 2 + 2 * i
+            lab[u + 1] = 2 * k + 1 - 2 * i
+        return n, edges, lab, 2
+
+    if orbit == "normal_mid":
+        lab = [0] * n
+        if k == 2:
+            # Explicit base case k = 2 (n = 6, m = 5):
+            # c = 3, u_1 = 0, w_{1,1} = 5, w_{1,2} = 4, u_2 = 1, w_2 = 2 -> diffs {3, 5, 4, 2, 1}
+            lab[0] = 3
+            lab[1] = 0
+            lab[2] = 5
+            lab[3] = 4
+            lab[4] = 1
+            lab[5] = 2
+            return n, edges, lab, 4
+        # Universal 3-line formula for ALL k >= 3 (ZERO parity splits!):
+        #   c = 2k, u_1 = 0, w_{1,1} = 2k+1, w_{1,2} = 2,
+        #   u_2 = 1, w_2 = 2k-1,
+        #   u_3 = 3, w_3 = 2k-2,
+        #   for i = 2..k-2: u_{i+2} = 2i, w_{i+2} = 2k + 1 - 2i.
+        lab[0] = 2 * k
+        lab[1] = 0
+        lab[2] = 2 * k + 1
+        lab[3] = 2
+        lab[4] = 1
+        lab[5] = 2 * k - 1
+        lab[6] = 3
+        lab[7] = 2 * k - 2
+        for i in range(2, k - 1):
+            u = 2 * (i + 2)
+            lab[u] = 2 * i
+            lab[u + 1] = 2 * k + 1 - 2 * i
+        return n, edges, lab, 4
+
+    raise ValueError(
+        f"Unknown orbit {orbit!r}; expected one of "
+        f"('center', 'heavy_mid', 'normal_mid', 'heavy_leaf', 'normal_leaf')"
+    )
+
+
+# =========================================================================
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling

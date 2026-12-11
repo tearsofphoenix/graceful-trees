@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from constructive import (
     apply_type1_leaf_transfer,
+    bridged_double_s2k_label,
     caterpillar_alpha_label,
     constructive_prove_graceful,
     detect_rooted_product_decomposition,
@@ -21,6 +22,7 @@ from constructive import (
     enumerate_hrnciar_haviar_neighbors,
     krt_rooted_product_label,
     s2k_center_leaves_label,
+    s2k_plus_all_orbits_f1_label,
     s2k_plus_t_label,
     s2k_plus_u1_f1_label,
     spider_acc_constructive_label,
@@ -31,6 +33,7 @@ from constructive import (
     theorem_l3_modular_lobster_label,
     tks_center_leaves_label,
     tks_plus_t_label,
+    two_leg_lift_0_to_1_label,
 )
 from core import (
     OEIS_A000055,
@@ -404,6 +407,53 @@ def test_direction1_bermond_lobster_theorems():
     )
 
 
+def test_bridged_double_s2k_and_e_even_o1_o2_theorems():
+    """Verify Theorem N4 (Bridged Double S(2^k), d=2,3), Lemma O1 (0->1 Two-Leg Lift), and Theorem O2 (5-orbit S(2^k)^+)."""
+    # 1) Theorem N4: S(2^{k0}, 1^a) - P_d - S(2^{k1}) for d in {2, 3}, ALL parities including odd-odd!
+    cnt_n4 = 0
+    for d in (2, 3):
+        for k0 in range(1, 10):
+            for k1 in range(1, 10):
+                for a in (0, 1, 3):
+                    n, e, lab = bridged_double_s2k_label(k0, k1, d, a)
+                    assert n == 2 * (k0 + k1) + d + 1 + a
+                    assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+                    cnt_n4 += 1
+
+    # 2) Theorem O2: ALL 5 automorphism orbits of S(2^k)^+ with f(r) = 1 (k = 2..60)
+    orbits = ("center", "heavy_mid", "normal_mid", "heavy_leaf", "normal_leaf")
+    cnt_o2 = 0
+    for k in range(2, 61):
+        for orb in orbits:
+            n, e, lab, r = s2k_plus_all_orbits_f1_label(k, orb)
+            assert n == 2 * k + 2 and lab[r] == 1
+            assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+            cnt_o2 += 1
+
+    # 3) Lemma O1: Universal 0 -> 1 Two-Leg Lift on S(2^k, 1^c) and bridged double S(2^k)
+    cnt_o1 = 0
+    for k in range(1, 25):
+        for c in (0, 1, 3):
+            nb, eb, lb = s2k_center_leaves_label(k, c)
+            n, e, lab, r = two_leg_lift_0_to_1_label(nb, eb, lb, 0)
+            assert n == nb + 2 and lab[r] == 1
+            assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+            cnt_o1 += 1
+    for d in (2, 3):
+        for k0 in (2, 3, 4):
+            for k1 in (2, 3, 4):
+                nb, eb, lb = bridged_double_s2k_label(k0, k1, d, 0)
+                n, e, lab, r = two_leg_lift_0_to_1_label(nb, eb, lb, 0)
+                assert n == nb + 2 and lab[r] == 1
+                assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+                cnt_o1 += 1
+
+    print(
+        f"[PASS] Theorems N4 (Bridged Double S(2^k)={cnt_n4}), O1 (0->1 Two-Leg Lift={cnt_o1}), "
+        f"& O2 (5-Orbit S(2^k)^+={cnt_o2}) verified (C+Py)"
+    )
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -416,4 +466,5 @@ if __name__ == "__main__":
     test_even_double_star_f1_theorem()
     test_s2k_plus_t_and_s2k_plus_u1_f1_theorems()
     test_direction1_bermond_lobster_theorems()
+    test_bridged_double_s2k_and_e_even_o1_o2_theorems()
     print("\nALL TESTS PASSED!")
