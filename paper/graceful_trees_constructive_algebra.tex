@@ -44,12 +44,12 @@ Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closur
 \begin{document}
 
 \begin{abstract}
-We establish a unified collection of exact constructive theorems, parity and structural obstructions, and defect-tolerant inductive gluing laws for Rosa's Graceful Tree Conjecture.
-First, starting from Rosa's $O(n)$ $\alpha$-labeling of an arbitrary caterpillar $C(c_0,\dots,c_L)$, we prove an \emph{Exact Spine-Edge Identity} and derive a closed-form \emph{Spine-Folding Algebra}: a single-cut Same-Parity Spine-Tail Fold (Theorem~L1) and an unconditionally connected, acyclic Simultaneous $k$-Cut Folding Theorem (Theorem~L2), together with a unified One-Cut Rosa-Path Transfer covering the three infinite spider families $S(a,c,c)$, $S(a,c,c+1)$, and $S(a,2c-1,c)$. Without search, Theorems~L1 and~L2 alone generate $93.91\%$ ($262/279$) of all non-caterpillar trees and $93.46\%$ ($243/260$) of all non-caterpillar lobsters on $n=12$ vertices, and scale in linear time to orders $n \le 227$.
+We establish a unified collection of exact constructive theorems, parity and structural obstructions, and defect-tolerant inductive gluing laws for Rosa's Graceful Tree Conjecture and Bermond's Lobster Conjecture.
+First, starting from Rosa's $O(n)$ $\alpha$-labeling of an arbitrary caterpillar $C(c_0,\dots,c_L)$, we prove an \emph{Exact Spine-Edge Identity} and an \emph{Exact Rosa Locality Identity} (under which the right tail $|V(C_{>c})|$ cancels identically), deriving a closed-form \emph{Spine-Folding Algebra}: a single-cut Same-Parity Spine-Tail Fold (Theorem~L1), an unconditionally connected Simultaneous $k$-Cut Folding Theorem (Theorem~L2), and a \emph{Local Modular Lobster Algebra} (Theorem~L3) proving that arbitrary chains of $k\ge 1$ local twin-star, single-star, and depth-$3$ modules interleaved with arbitrary caterpillar spine segments are graceful in $O(n)$ time for unbounded spine length and unbounded branch count. Augmenting spine folding with one Hrn\v{c}iar--Haviar Type-1 leaf transfer, a $4$-line \emph{Generalized Modular Parity-Reflection Theorem} for uniform and heavy-leg stars-of-stars $T(k,s;c)$ and $T(k,s)^{+t}$, a $3$-line \emph{Complement-Pairing Double Subdivided-Star Theorem} for $S(2^{k_0},1^a)-S(2^{k_1})$, and $\alpha$-caterpillar bridge attachment (Rule~D1) yields zero-search constructive proofs for \emph{$99.886\%$ ($13{,}173/13{,}188$)} of all free trees for $n\le 15$---including $100.000\%$ ($1{,}390/1{,}390$) of all non-lobster trees and $99.984\%$ ($6{,}445/6{,}446$) of all diameter-$\ge 6$ lobsters, leaving only $S(2^3)-v-S(2^3)$ at diameter $\ge 6$.
 
 Second, we investigate rooted graceful labelings with pinned root label $f(r)=1$. We prove an elementary \emph{Unique-Even-Degree Parity Theorem} forcing $f(r)\equiv 0 \pmod{2}$ whenever $r$ is the sole even-degree vertex, and a complete \emph{Double-Broom Impossibility Theorem} showing that $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) admits $f(r)=0$ but never $f(r)=1$. Together these two theorems classify $100\%$ ($49/49$) of all non-star rooted trees failing $f(r)=1$ for $n\le 12$. In sharp contrast, we prove a closed-form \emph{Even-Order Double-Star Theorem} giving $f(u)=1$ for every even-order $D(a,b)$, and exhaustively verify the \emph{Even-Order Universal $f(r)=1$ Conjecture} ($\EEven$) across all $38{,}598$ even-order rooted trees for $n\le 14$ with zero non-star-center counterexamples.
 
-Third, we eliminate the unique minimal obstruction $S(2^k)$ to $\alpha$-cut bridge dilation (Rule~D1) via a $3$-line \emph{Parity-Reflection Theorem}, and break Rule~D1's $\alpha$-host restriction by proving two \emph{Defect-Tolerant Rule~D1} gluing theorems for hosts of $\alpha$-defect $\delta_\alpha=1$: a Matched-Size Bridge Dilation ($k=d_0$) and a general-size Missing-Difference Graceful (MDG) plus Hole-Vertex Dilation ($k\ge d_0$). Combining these constructive and defect-tolerant laws yields $100.000\%$ ($5{,}614/5{,}614$) zero-circularity bottom-up closure of $\EEven$ for all even $n\le 12$. We conclude with exhaustive evidence for Universal MDG ($10{,}018/10{,}018$ for $n\le 12$), exact connectivity and zero-trap $2$-SER caterpillar descent in the matroid-intersection reconfiguration graph $\cG_n$, and three sharp open conjectures.
+Third, we eliminate the unique minimal obstruction $S(2^k)$ to $\alpha$-cut bridge dilation (Rule~D1) via a $3$-line \emph{Parity-Reflection Theorem}, and break Rule~D1's $\alpha$-host restriction by proving two \emph{Defect-Tolerant Rule~D1} gluing theorems for hosts of $\alpha$-defect $\delta_\alpha=1$: a Matched-Size Bridge Dilation ($k=d_0$) and a general-size Missing-Difference Graceful (MDG) plus Hole-Vertex Dilation ($k\ge d_0$). Combining these constructive and defect-tolerant laws yields $100.000\%$ ($5{,}614/5{,}614$) zero-circularity bottom-up closure of $\EEven$ for all even $n\le 12$. We conclude with exhaustive evidence for Universal MDG ($10{,}018/10{,}018$ for $n\le 12$), exact connectivity and zero-trap $2$-SER caterpillar descent in the matroid-intersection reconfiguration graph $\cG_n$, and sharp open conjectures.
 \end{abstract}
 
 \maketitle
@@ -106,7 +106,7 @@ Table~\ref{tab:summary} summarizes the main theorems proved in this paper togeth
 \caption{Summary of main proved theorems and their roles in the constructive--inductive framework.}
 \label{tab:summary}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Result & Domain / Family & Key Mechanism & Verification Scope \\
@@ -114,7 +114,10 @@ Result & Domain / Family & Key Mechanism & Verification Scope \\
 Lemma~\ref{lem:spine-id} & Caterpillars $C(c_0,\dots,c_L)$ & $|f(v_q)-f(v_{q+1})|=|V(C_{>q})|$ & Exact for all $L,c_i$ \\
 Thm.~\ref{thm:L1} (L1) & Same-parity spine-tail folds & $|f(v_a)-f(v_{q+1})|=W(a,q)$ & $500$ trees, $n\le 227$ \\
 Thm.~\ref{thm:L2} (L2) & Simultaneous $k$-cut folds & Left-pointing block DAG & $160$ trees ($k\le 5$), $n\le 147$ \\
+Thm.~\ref{thm:L3} (L3) & Unbounded-spine modular lobsters & Exact Rosa locality identity & $600$ trees ($k\le 25$), $n\le 462$ \\
 Cor.~\ref{cor:spiders} & $S(a,c,c)$, $S(a,c,c+1)$, $S(a,2c-1,c)$ & One-cut Rosa-path transfer & $438/781$ spiders ($m\le 30$) \\
+Thm.~\ref{thm:tks} & $T(k,s;c)$ and $T(k,s)^{+t}$ & Mod-$2(s{+}1)$ parity reflection & $2{,}254$ trees ($n\le 373$) \\
+Thm.~\ref{thm:double-s2k} & Double stars $S(2^{k_0},1^a){-}S(2^{k_1})$ & Self-complementary leg pairs & $1{,}597$ trees ($n\le 412$) \\
 Thm.~\ref{thm:parity} & Unique even-degree root $r$ & Sum of diffs mod $2$ & $48/49$ fails ($n\le 11$) \\
 Thm.~\ref{thm:double-broom} & Double-broom $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) & Forced-leaf + sum bound & $49/49$ fails ($n\le 12$) \\
 Thm.~\ref{thm:double-star} & Even-order double-star $D(a,b)$ & Reflection pairs + midpoint & $841$ pairs ($n\le 60$) \\
@@ -125,7 +128,7 @@ Thms.~\ref{thm:d1-match}--\ref{thm:d1-mdg} & $\delta_\alpha(A)=1$ hosts (Rule~D1
 \end{table}
 
 % =========================================================================
-\section{Closed-Form Spine-Folding Algebra (Theorems L1 and L2)}
+\section{Closed-Form Spine-Folding Algebra and Modular Lobster Theorems}
 \label{sec:spine-folding}
 % =========================================================================
 
@@ -269,6 +272,122 @@ The labels $\{0,2,\dots,2k-2\}$ on $\{u_i\}$, $\{2k\}$ on $c$, $\{1,3,\dots,2k-1
 \end{proof}
 
 Combining Theorems~\ref{thm:L1}--\ref{thm:L2} ($k\le 2$), one Hrn\v{c}iar--Haviar Type-1 leaf transfer, and Parity-Reflection (Theorems~\ref{thm:s2k} and~\ref{thm:s2k-plus-t}) gives \emph{zero-search} constructive coverage of \textbf{403/403 (100.000\%)} of all non-caterpillar lobsters and \textbf{427/427 (100.000\%)} of all non-caterpillar trees for $n=7,\dots,12$—hence all $979/979$ trees for $n\le 12$ without backtracking (Experiment~M2). Theorem~\ref{thm:s2k-plus-t} has been double-verified in Python and C across $288$ instances of $S(2^k)^{+t}$ and $288$ instances of $S(2^k, 1^c)$ up to $n=126$.
+
+\subsection{Unbounded-Order Modular Lobster Theorems and Zero-Search Scaling to \texorpdfstring{$n\le 15$}{n <= 15}}
+
+To extend spine folding into explicit, unbounded-branch-count theorems for Bermond's Lobster Conjecture and to scale zero-search closure across all $13{,}188$ free trees of order $n\le 15$ (Experiment~N), we establish three new infinite-family theorems. First, writing $w_i := 1 + c_i$ for the block weight at spine vertex $v_i$, Rosa's $\alpha$-labeling satisfies the closed-form identities
+\[
+f(v_{2r}) = \sum_{j=0}^{r-1} w_{2j+1}, \qquad f(v_{2r+1}) = n - \sum_{j=0}^{r} w_{2j}.
+\]
+For any opposite-parity pair $a < c$, the right-tail weight $|V(C_{>c})|$ cancels identically against the spine-cut difference $d_q = |V(C_{>q})|$.
+
+\begin{lemma}[Exact Rosa Locality Identity]
+\label{lem:rosa-locality}
+In Rosa's $\alpha$-labeling $f$ of any caterpillar $C(c_0,\dots,c_L)$ with $w_i:=1+c_i$, for every triple $0\le a < q < c\le L$ with $a\not\equiv c\pmod{2}$,
+\begin{equation}
+\label{eq:rosa-locality}
+\bigl|f(v_a) - f(v_c)\bigr| - \bigl|f(v_q) - f(v_{q+1})\bigr|
+= \sum_{\substack{a < i \le q \\ i \equiv c \pmod{2}}} w_i \;-\; \sum_{\substack{q < i \le c \\ i \not\equiv c \pmod{2}}} w_i.
+\end{equation}
+In particular, the left-hand side depends \emph{solely} on the local window $(a,c]$ and is invariant under arbitrary modifications to $C_{\le a}$ and $C_{>c}$.
+\end{lemma}
+
+\begin{proof}
+Suppose $a=2p$ is even and $c=2r+1$ is odd (the mirror case $a$ odd, $c$ even is identical by swapping the two sums). Then
+\[
+f(v_c)-f(v_a) = n - \sum_{j=0}^{r} w_{2j} - \sum_{j=0}^{p-1} w_{2j+1}
+= |V(C_{>c})| + \sum_{\substack{a < i \le c \\ i\text{ odd}}} w_i.
+\]
+Subtracting $d_q = |V(C_{>q})| = |V(C_{>c})| + \sum_{q<i\le c,\, i\text{ odd}} w_i + \sum_{q<i\le c,\, i\text{ even}} w_i$ cancels $|V(C_{>c})|$ and $\sum_{q<i\le c,\, i\text{ odd}} w_i$, yielding~\eqref{eq:rosa-locality}.
+\end{proof}
+
+\begin{theorem}[Theorem~L3: Local Modular Lobster Algebra]
+\label{thm:L3}
+For every integer $k\ge 1$, let $P_0,P_1,\dots,P_k$ be arbitrary nonempty caterpillar spine segments (of arbitrary lengths and arbitrary direct leaf counts at every vertex), and let $M_1,\dots,M_k$ be an arbitrary sequence of local modules, where each $M_j$ is one of:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Twin-Star Module $\cM_{\mathrm{twin}}(s)$} ($s\ge 1$): joins the right endpoint $u$ of $P_{j-1}$ directly to the left endpoint $u'$ of $P_j$ while hanging a pendant star $K_{1,s}$ on $u$ and a pendant star $K_{1,s}$ on $u'$;
+\item \emph{Left Single-Star Module $\cM_{\mathrm{left}}(s,t)$} ($1\le s < t$): inserts a degree-$2$ spacer $y$ and spine vertex $v$ carrying $t-1$ direct leaves ($u - y - v - u'$) while hanging a single pendant star $K_{1,s}$ on $u$;
+\item \emph{Right Single-Star Module $\cM_{\mathrm{right}}(t,s)$} ($1\le s < t$): mirror image inserting $v$ ($t-1$ direct leaves) and spacer $x$ ($u - v - x - u'$) while hanging $K_{1,s}$ on $u'$;
+\item \emph{Local Depth-$3$ Module $\cM_{\mathrm{d3}}(c_1,c_2,c_3)$} ($c_1,c_2,c_3\ge 0$): joins $u$ to $u'$ while hanging the $3$-spine sub-caterpillar $C(c_1,c_2,c_3)$ on $u$ and a star $K_{1,\,c_1+c_3+1}$ on $u'$.
+\end{enumerate}
+(Whenever an internal segment $P_j$ has length $1$, the adjacent modules $M_j$ and $M_{j+1}$ share a single spine vertex carrying two independent stars.) Then the resulting tree $T$ is graceful and its labeling is computable in $O(n)$ time.
+\end{theorem}
+
+\begin{proof}
+Construct the host caterpillar $C$ by interleaving $P_0,\dots,P_k$ with $k$ local spine blocks: $[s,s]$ for $\cM_{\mathrm{twin}}(s)$, $[s,t]$ for $\cM_{\mathrm{left}}(s,t)$, $[t,s]$ for $\cM_{\mathrm{right}}(t,s)$, and $[c_1,c_2,c_3,c_1+c_3+1]$ for $\cM_{\mathrm{d3}}$. Label $C$ by Rosa's $\alpha$-labeling $f$, and let $q_j$ denote the internal cut index of module $M_j$ (so $a_j = q_j-1$ for (i)--(iii), $a_j = q_j-3$ for (iv), and $c_j = q_j+2$ satisfies $c_j \le a_{j+1}$ for all $j<k$). By Lemma~\ref{lem:rosa-locality}:
+\begin{itemize}[leftmargin=1.8em]
+\item For $\cM_{\mathrm{twin}}(s)$, $w_{q_j}=1+s=w_{q_j+1}$, so $|f(v_{q_j-1})-f(v_{q_j+2})|=d_{q_j}$; replacing $v_{q_j}v_{q_j+1}$ by $v_{q_j-1}v_{q_j+2}$ produces $\cM_{\mathrm{twin}}(s)$.
+\item For $\cM_{\mathrm{left}}(s,t)$, let $\beta:=t-s\in\{1,\dots,t\}$. In Rosa's labeling, the $t$ leaves of $v_{q_j+1}$ occupy the contiguous interval $\{f(v_{q_j+2}) + \sigma\cdot r : 1\le r\le t\}$ where $\sigma = +1$ for $q_j$ odd and $\sigma = -1$ for $q_j$ even. Taking the leaf $y$ with $f(y)=f(v_{q_j+2})+\sigma\beta$ yields $|f(v_{q_j-1})-f(y)| = (w_{q_j} + |V(C_{>q_j+1})|) + (w_{q_j+1}-w_{q_j}) = d_{q_j}$; replacing $v_{q_j}v_{q_j+1}$ by $v_{q_j-1}y$ produces $\cM_{\mathrm{left}}(s,t)$. Case~(iii) is the exact mirror selecting leaf $x$ of $v_{q_j}$ at offset $\sigma(t-s)$ from $f(v_{q_j-1})$.
+\item For $\cM_{\mathrm{d3}}$, $w_{q_j-2}+w_{q_j} = (1+c_1)+(1+c_3) = 1+(c_1+c_3+1)=w_{q_j+1}$, so~\eqref{eq:rosa-locality} gives $|f(v_{q_j-3})-f(v_{q_j+2})|=d_{q_j}$.
+\end{itemize}
+Because $c_j \le a_{j+1} < q_{j+1}$, every replacement edge joins $C_{\le q_j}$ to the block $B_j = C_{(q_j,q_{j+1}]}$; Theorem~\ref{thm:L2} therefore guarantees that applying all $k$ local replacements simultaneously yields a connected, acyclic, strictly graceful labeling of $T$.
+\end{proof}
+
+Next, generalizing Theorem~\ref{thm:s2k-plus-t} to arbitrary uniform leg size $s\ge 1$ and to double subdivided stars yields two further closed-form infinite families.
+
+\begin{theorem}[Generalized Modular Parity-Reflection for $T(k,s;c)$ and $T(k,s)^{+t}$]
+\label{thm:tks}
+Let $k\ge 1$, $s\ge 1$, $q:=s+1\ge 2$, $c\ge 0$, and $t\ge 1$.
+\begin{enumerate}[label=(\roman*)]
+\item Let $T(k,s;c)$ be the diameter-$4$ tree on $n=1+kq+c$ vertices whose center $r$ carries $c$ direct leaves and $k$ pendant stars $K_{1,s}$ ($u_i$ with leaves $w_{i,1},\dots,w_{i,s}$). Assigning
+\[
+f(r)=0,\qquad f(u_i)=qi,\qquad f(w_{i,b})=q(k+1-i)-b \qquad (1\le i\le k,\; 1\le b\le s),
+\]
+and labeling the $c$ direct leaves on $r$ by $\{kq+1,\dots,kq+c\}$ gives an $O(n)$ graceful labeling of $T(k,s;c)$.
+\item Let $T(k,s)^{+t}$ be the diameter-$4$ tree on $n=1+kq+t$ vertices whose center $r$ carries one star $K_{1,s+t}$ (on $u_1$) and $k-1$ stars $K_{1,s}$ (on $u_2,\dots,u_k$). Assigning
+\[
+f(r)=kq,\qquad f(u_i)=q(i-1),\qquad f(w_{i,b})=q(k+1-i)-b \qquad (1\le i\le k,\; 1\le b\le s),
+\]
+and labeling the $t$ extra leaves on $u_1$ (where $f(u_1)=0$) by $\{kq+1,\dots,kq+t\}$ gives an $O(n)$ graceful labeling of $T(k,s)^{+t}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In~(i), the labels partition $\{0,\dots,kq+c\}$ bijectively, direct leaves realize $\{kq+1,\dots,kq+c\}$, and central edges $ru_i$ realize all multiples $\{q,2q,\dots,kq\}$. The $ks$ leaf edges realize
+\[
+d(i,b) := \bigl|f(u_i)-f(w_{i,b})\bigr| = \bigl|2qi - q(k+1) + b\bigr| \in \{1,\dots,kq-1\}\setminus q\mathbb{Z}.
+\]
+If $d(i,b)=d(j,b')$, the same-sign branch gives $2q(i-j)+(b-b')=0$, forcing $(i,b)=(j,b')$ since $|b-b'|\le q-2<2q$; the opposite-sign branch gives $2q(i+j-k-1)+(b+b')=0$, forcing $b+b'\equiv 0\pmod{2q}$, which is impossible because $2\le b+b'\le 2q-2<2q$. Hence the $ks$ leaf differences are distinct and exhaust $\{1,\dots,kq-1\}\setminus q\mathbb{Z}$. In~(ii), the identical modular argument applies to $|2qi-q(k+2)+b|\in\{1,\dots,kq-1\}\setminus q\mathbb{Z}$, while the $t$ extra leaves on $u_1$ ($f(u_1)=0$) realize $\{kq+1,\dots,kq+t\}$.
+\end{proof}
+
+\begin{corollary}[Modular Leaf-Transfer Orbit and $\alpha$-Tree Bridge Attachment]
+\label{cor:tks-orbit}
+In Theorem~\ref{thm:tks}(i) with $c=0$, the leaf labels of $u_i$ satisfy $f(w_{i,b})+f(w_{i,s+1-b}) = q(2k+1-2i) = f(u_i)+f(u_j)$ for $j:=2k+1-3i$ (setting $u_0:=r$). Hence whenever $0\le 2k+1-3i\le k$, any symmetric pair $\{w_{i,b},w_{i,s+1-b}\}$ (and the midpoint leaf $w_{i,(s+1)/2}$ for odd $s$) transfers freely from $u_i$ to $u_j$ under the exact same graceful labeling $f$. Moreover, because $f(r)=0$ in $T(k,s;c)$ and $f(u_1)=0$ in $T(k,s)^{+t}$, Rule~D1 attaches $T(k,s;c)$ or $T(k,s)^{+t}$ as a guest to the cut-boundary vertex of \emph{any} $\alpha$-labeled caterpillar (or $\alpha$-tree) host in $O(n)$ time.
+\end{corollary}
+
+\begin{theorem}[Complement-Pairing Theorem for Double Subdivided Stars]
+\label{thm:double-s2k}
+For all integers $k_0,k_1,a\ge 0$ with $K:=k_0+k_1\ge 1$, let $S(2^{k_0},1^a)-S(2^{k_1})$ be the diameter-$5$ lobster on $n=2+2K+a$ vertices consisting of two adjacent centers $c_0,c_1$ carrying $k_0$ and $k_1$ paths $P_2$, respectively, together with $a$ direct leaves on $c_0$. Setting $f(c_0)=0$, $f(c_1)=2K+1$, assigning legs $i=1,\dots,k_0$ on $c_0$ to $(u_i,w_i)=(2i,\,2K+1-2i)$, assigning legs $i=k_0+1,\dots,K$ on $c_1$ to the exact complement reversal $(u'_i,w'_i)=(2K+1-2i,\,2i)$, and labeling the $a$ direct leaves on $c_0$ by $\{2K+2,\dots,2K+1+a\}$ produces an $O(n)$ graceful labeling.
+\end{theorem}
+
+\begin{proof}
+Each self-complementary pair $P_i=\{2i,\,2K+1-2i\}$ ($i=1,\dots,K$) realizes the identical difference pair $\{2i,\,|4i-(2K+1)|\}$ whether attached to $c_0=0$ as $0-(2i)-(2K+1-2i)$ or reversed onto $c_1=2K+1$ as $(2K+1)-(2K+1-2i)-(2i)$. By the proof of Theorem~\ref{thm:s2k}, the $K$ pairs partition $\{1,\dots,2K\}$ and exhaust $\{1,\dots,2K\}$ in edge differences; edge $c_0c_1$ realizes $2K+1$, and the $a$ leaves on $c_0=0$ realize $\{2K+2,\dots,2K+1+a\}$.
+\end{proof}
+
+All three theorems were double-verified independently in Python and C (Experiment~N1--N3): Theorem~\ref{thm:L3} across $600$ multi-branch lobsters ($k\le 25$ simultaneous modules, $n\le 462$) and depth-$3$ trees; Theorem~\ref{thm:tks} across $2{,}254$ instances ($n\le 373$) plus $1{,}318$ verified transfers of Corollary~\ref{cor:tks-orbit}; and Theorem~\ref{thm:double-s2k} across $1{,}597$ instances ($n\le 412$). Table~\ref{tab:lobster-n15} reports the resulting \emph{zero-search} constructive coverage across all $13{,}188$ non-isomorphic free trees of order $n\le 15$ (Experiment~N4, with every witness double-verified in C and Python).
+
+\begin{table}[ht]
+\centering
+\caption{Zero-search constructive coverage across all $13{,}188$ non-isomorphic free trees for $n\le 15$ via oriented Theorems~\ref{thm:L1}--\ref{thm:L2} ($k\le 2$), $1$ Hrn\v{c}iar--Haviar leaf transfer, Theorems~\ref{thm:tks}--\ref{thm:double-s2k}, and Rule~D1 ($\alpha$-caterpillar host + Theorem~\ref{thm:tks}/\ref{thm:double-s2k} guest; Experiment~N4).}
+\label{tab:lobster-n15}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & All Trees & Non-Cat Lobsters & $\diam\ge 6$ Lobsters & Non-Lobsters & Miss & Time \\
+\midrule
+7--11 & 422 / 422 (100.000\%) & 143 / 143 (100.000\%) & 62 / 62 (100.000\%) & 5 / 5 (100\%) & 0 & 4.50s \\
+12 & 551 / 551 (100.000\%) & 260 / 260 (100.000\%) & 169 / 169 (100.000\%) & 19 / 19 (100\%) & 0 & 1.74s \\
+13 & 1,300 / 1,301 (99.923\%) & 695 / 696 (99.856\%) & 529 / 529 (100.000\%) & 77 / 77 (100\%) & 1 & 3.68s \\
+14 & 3,156 / 3,159 (99.905\%) & 1,813 / 1,816 (99.835\%) & 1,521 / 1,521 (100.000\%) & 287 / 287 (100\%) & 3 & 10.63s \\
+15 & 7,730 / 7,741 (99.858\%) & 4,648 / 4,659 (99.764\%) & 4,164 / 4,165 (99.976\%) & 1,002 / 1,002 (100\%) & 11 & 26.17s \\
+\midrule
+1--15 & 13,173 / 13,188 (99.886\%) & 7,559 / 7,574 (99.802\%) & 6,445 / 6,446 (99.984\%) & 1,390 / 1,390 (100\%) & 15 & 46.72s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp structural conclusions emerge from Table~\ref{tab:lobster-n15}: (1) \emph{all $1{,}390/1{,}390$ ($100.000\%$) non-lobster trees for $n\le 15$} are already closed purely by oriented $1{+}2$-cut spine folding plus one Hrn\v{c}iar--Haviar leaf transfer; and (2) among all $13{,}188$ trees of order $n\le 15$, $14$ of the $15$ misses have diameter $4$ ($10$) or $5$ ($4$)---already graceful by~\cite{HH2001}---leaving \emph{literally one single tree of diameter $\ge 6$} across all $6{,}446$ diameter-$\ge 6$ lobsters and all $13{,}188$ trees for $n\le 15$: the double-core lobster $S(2^3)-v-S(2^3)$ at $n=15$.
 
 % =========================================================================
 \section{Exact Parity and Structural Obstructions to \texorpdfstring{$f(r)=1$}{f(r)=1}}

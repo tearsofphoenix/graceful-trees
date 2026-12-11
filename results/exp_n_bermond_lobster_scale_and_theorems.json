@@ -1,0 +1,896 @@
+{
+  "n1_n2_n3_infinite_theorems": {
+    "n1_tks": {
+      "tks_center_leaves_py": 1288,
+      "tks_center_leaves_c_and_py": 1190,
+      "tks_plus_t_py": 966,
+      "tks_plus_t_c_and_py": 894,
+      "modular_hh_orbit_corollary_c_and_py": 1318,
+      "max_n_verified": 373
+    },
+    "n2_double_s2k": {
+      "verified_py": 1597,
+      "verified_c_and_py": 1596,
+      "max_n_verified": 412
+    },
+    "n3_theorem_l3_modular_lobster": {
+      "lobsters_verified_py": 480,
+      "lobsters_verified_c_and_py": 293,
+      "depth3_verified_py": 120,
+      "depth3_verified_c_and_py": 76,
+      "max_simultaneous_modules_k": 25,
+      "max_n_verified": 462
+    },
+    "elapsed_sec": 0.45
+  },
+  "n4_exhaustive_scale_audit_n7_n15": {
+    "by_n": {
+      "7": {
+        "total_trees": 11,
+        "caterpillars": 10,
+        "noncat_total": 1,
+        "lobster_total": 1,
+        "diam_ge_6_lobster_total": 0,
+        "nonlobster_total": 0,
+        "oriented_caterpillar_seqs": 56,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 11,
+          "total": 11,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 4,
+        "elapsed_sec": 0.75
+      },
+      "8": {
+        "total_trees": 23,
+        "caterpillars": 20,
+        "noncat_total": 3,
+        "lobster_total": 3,
+        "diam_ge_6_lobster_total": 0,
+        "nonlobster_total": 0,
+        "oriented_caterpillar_seqs": 119,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k2": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 23,
+          "total": 23,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 16,
+        "elapsed_sec": 0.8
+      },
+      "9": {
+        "total_trees": 47,
+        "caterpillars": 36,
+        "noncat_total": 11,
+        "lobster_total": 11,
+        "diam_ge_6_lobster_total": 2,
+        "nonlobster_total": 0,
+        "oriented_caterpillar_seqs": 246,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_L2_k2": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 2,
+            "total": 2,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 2,
+            "total": 2,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 2,
+            "total": 2,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 0,
+            "total": 0,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 47,
+          "total": 47,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 52,
+        "elapsed_sec": 0.83
+      },
+      "10": {
+        "total_trees": 106,
+        "caterpillars": 72,
+        "noncat_total": 34,
+        "lobster_total": 33,
+        "diam_ge_6_lobster_total": 11,
+        "nonlobster_total": 1,
+        "oriented_caterpillar_seqs": 501,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 29,
+            "total": 33,
+            "pct": 87.879
+          },
+          "L1_L2_k2": {
+            "covered": 31,
+            "total": 33,
+            "pct": 93.939
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 106,
+          "total": 106,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 150,
+        "elapsed_sec": 1.02
+      },
+      "11": {
+        "total_trees": 235,
+        "caterpillars": 136,
+        "noncat_total": 99,
+        "lobster_total": 95,
+        "diam_ge_6_lobster_total": 49,
+        "nonlobster_total": 4,
+        "oriented_caterpillar_seqs": 1012,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 82,
+            "total": 95,
+            "pct": 86.316
+          },
+          "L1_L2_k2": {
+            "covered": 90,
+            "total": 95,
+            "pct": 94.737
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 94,
+            "total": 95,
+            "pct": 98.947
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 95,
+            "total": 95,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 95,
+            "total": 95,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 95,
+            "total": 95,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 49,
+            "total": 49,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 49,
+            "total": 49,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 49,
+            "total": 49,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 4,
+            "total": 4,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 4,
+            "total": 4,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 235,
+          "total": 235,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 421,
+        "elapsed_sec": 1.1
+      },
+      "12": {
+        "total_trees": 551,
+        "caterpillars": 272,
+        "noncat_total": 279,
+        "lobster_total": 260,
+        "diam_ge_6_lobster_total": 169,
+        "nonlobster_total": 19,
+        "oriented_caterpillar_seqs": 2035,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 220,
+            "total": 260,
+            "pct": 84.615
+          },
+          "L1_L2_k2": {
+            "covered": 246,
+            "total": 260,
+            "pct": 94.615
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 259,
+            "total": 260,
+            "pct": 99.615
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 260,
+            "total": 260,
+            "pct": 100.0
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 260,
+            "total": 260,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 260,
+            "total": 260,
+            "pct": 100.0
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 169,
+            "total": 169,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 169,
+            "total": 169,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 169,
+            "total": 169,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 19,
+            "total": 19,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 19,
+            "total": 19,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 551,
+          "total": 551,
+          "pct": 100.0
+        },
+        "remaining_misses": 0,
+        "verified_witnesses_c_and_py": 1139,
+        "elapsed_sec": 1.74
+      },
+      "13": {
+        "total_trees": 1301,
+        "caterpillars": 528,
+        "noncat_total": 773,
+        "lobster_total": 696,
+        "diam_ge_6_lobster_total": 529,
+        "nonlobster_total": 77,
+        "oriented_caterpillar_seqs": 4082,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 575,
+            "total": 696,
+            "pct": 82.615
+          },
+          "L1_L2_k2": {
+            "covered": 660,
+            "total": 696,
+            "pct": 94.828
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 691,
+            "total": 696,
+            "pct": 99.282
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 695,
+            "total": 696,
+            "pct": 99.856
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 695,
+            "total": 696,
+            "pct": 99.856
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 695,
+            "total": 696,
+            "pct": 99.856
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 523,
+            "total": 529,
+            "pct": 98.866
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 529,
+            "total": 529,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 529,
+            "total": 529,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 77,
+            "total": 77,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 77,
+            "total": 77,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 1300,
+          "total": 1301,
+          "pct": 99.923
+        },
+        "remaining_misses": 1,
+        "verified_witnesses_c_and_py": 3088,
+        "elapsed_sec": 3.68
+      },
+      "14": {
+        "total_trees": 3159,
+        "caterpillars": 1056,
+        "noncat_total": 2103,
+        "lobster_total": 1816,
+        "diam_ge_6_lobster_total": 1521,
+        "nonlobster_total": 287,
+        "oriented_caterpillar_seqs": 8177,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 1438,
+            "total": 1816,
+            "pct": 79.185
+          },
+          "L1_L2_k2": {
+            "covered": 1724,
+            "total": 1816,
+            "pct": 94.934
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 1804,
+            "total": 1816,
+            "pct": 99.339
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 1809,
+            "total": 1816,
+            "pct": 99.615
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 1811,
+            "total": 1816,
+            "pct": 99.725
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 1813,
+            "total": 1816,
+            "pct": 99.835
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 1490,
+            "total": 1521,
+            "pct": 97.962
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 1521,
+            "total": 1521,
+            "pct": 100.0
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 1521,
+            "total": 1521,
+            "pct": 100.0
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 287,
+            "total": 287,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 287,
+            "total": 287,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 3156,
+          "total": 3159,
+          "pct": 99.905
+        },
+        "remaining_misses": 3,
+        "verified_witnesses_c_and_py": 8228,
+        "elapsed_sec": 10.63
+      },
+      "15": {
+        "total_trees": 7741,
+        "caterpillars": 2080,
+        "noncat_total": 5661,
+        "lobster_total": 4659,
+        "diam_ge_6_lobster_total": 4165,
+        "nonlobster_total": 1002,
+        "oriented_caterpillar_seqs": 16368,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 3520,
+            "total": 4659,
+            "pct": 75.553
+          },
+          "L1_L2_k2": {
+            "covered": 4389,
+            "total": 4659,
+            "pct": 94.205
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 4623,
+            "total": 4659,
+            "pct": 99.227
+          },
+          "plus_N1_Tks_and_HH": {
+            "covered": 4629,
+            "total": 4659,
+            "pct": 99.356
+          },
+          "plus_N2_DoubleS2k_and_HH": {
+            "covered": 4632,
+            "total": 4659,
+            "pct": 99.42
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 4648,
+            "total": 4659,
+            "pct": 99.764
+          }
+        },
+        "diam_ge_6_lobsters": {
+          "L1_L2_k2": {
+            "covered": 4031,
+            "total": 4165,
+            "pct": 96.783
+          },
+          "L1_L2_k2_plus_1HH": {
+            "covered": 4157,
+            "total": 4165,
+            "pct": 99.808
+          },
+          "FULL_plus_RuleD1_Cat_N1N2": {
+            "covered": 4164,
+            "total": 4165,
+            "pct": 99.976
+          }
+        },
+        "nonlobsters": {
+          "L1_L2_k2_plus_1HH": {
+            "covered": 1002,
+            "total": 1002,
+            "pct": 100.0
+          },
+          "FULL": {
+            "covered": 1002,
+            "total": 1002,
+            "pct": 100.0
+          }
+        },
+        "all_trees_zero_search": {
+          "covered": 7730,
+          "total": 7741,
+          "pct": 99.858
+        },
+        "remaining_misses": 11,
+        "verified_witnesses_c_and_py": 21742,
+        "elapsed_sec": 26.17
+      }
+    },
+    "summary": {
+      "orders": "7..15",
+      "all_trees_n7_to_max": {
+        "covered": 13159,
+        "total": 13174,
+        "pct": 99.886
+      },
+      "all_trees_n1_to_max": {
+        "covered": 13173,
+        "total": 13188,
+        "pct": 99.886
+      },
+      "noncat_lobsters": {
+        "total": 7574,
+        "L1_L2_k2": {
+          "covered": 7154,
+          "pct": 94.455
+        },
+        "L1_L2_k2_plus_1HH": {
+          "covered": 7519,
+          "pct": 99.274
+        },
+        "FULL_zero_search": {
+          "covered": 7559,
+          "pct": 99.802
+        }
+      },
+      "diam_ge_6_lobsters": {
+        "total": 6446,
+        "L1_L2_k2": {
+          "covered": 6275,
+          "pct": 97.347
+        },
+        "L1_L2_k2_plus_1HH": {
+          "covered": 6438,
+          "pct": 99.876
+        },
+        "FULL_zero_search": {
+          "covered": 6445,
+          "pct": 99.984
+        }
+      },
+      "nonlobsters_all_n7_to_max": {
+        "covered_by_L1_L2_k2_plus_1HH": 1390,
+        "total": 1390,
+        "pct": 100.0
+      },
+      "total_remaining_misses": 15,
+      "remaining_misses_by_diameter": {
+        "4": 10,
+        "5": 4,
+        "6": 1
+      },
+      "total_verified_witnesses_c_and_py": 34840,
+      "elapsed_sec": 46.76
+    },
+    "all_remaining_misses": [
+      {
+        "n": 13,
+        "tidx": 1266,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[2, 2, 1, 1, 1])"
+      },
+      {
+        "n": 14,
+        "tidx": 1798,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[3, 2, 1, 1, 1])"
+      },
+      {
+        "n": 14,
+        "tidx": 1937,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[2, 2, 2, 1, 1])"
+      },
+      {
+        "n": 14,
+        "tidx": 2131,
+        "diameter": 5,
+        "core_len": 2,
+        "spine_desc": "(dl=0,legs=[1, 1, 1]) - (dl=0,legs=[2, 2])"
+      },
+      {
+        "n": 15,
+        "tidx": 342,
+        "diameter": 6,
+        "core_len": 3,
+        "spine_desc": "(dl=0,legs=[1, 1, 1]) - (dl=0,legs=[]) - (dl=0,legs=[1, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 425,
+        "diameter": 5,
+        "core_len": 2,
+        "spine_desc": "(dl=0,legs=[3, 2]) - (dl=0,legs=[1, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 441,
+        "diameter": 5,
+        "core_len": 2,
+        "spine_desc": "(dl=1,legs=[2, 2]) - (dl=0,legs=[1, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 4474,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[5, 3, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 6598,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[4, 2, 1, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 7434,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[3, 3, 2, 2])"
+      },
+      {
+        "n": 15,
+        "tidx": 7441,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[3, 3, 1, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 7458,
+        "diameter": 5,
+        "core_len": 2,
+        "spine_desc": "(dl=0,legs=[3, 1, 1, 1]) - (dl=1,legs=[1])"
+      },
+      {
+        "n": 15,
+        "tidx": 7492,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[3, 2, 2, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 7688,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=1,legs=[2, 2, 2, 1, 1])"
+      },
+      {
+        "n": 15,
+        "tidx": 7696,
+        "diameter": 4,
+        "core_len": 1,
+        "spine_desc": "(dl=0,legs=[2, 2, 1, 1, 1, 1])"
+      }
+    ]
+  },
+  "total_elapsed_sec": 47.25
+}

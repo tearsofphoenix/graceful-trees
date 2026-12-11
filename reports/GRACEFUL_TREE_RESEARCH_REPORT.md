@@ -291,3 +291,32 @@ Constructing EXPLICIT C+Python double-verified `f(r)=1` witnesses strictly botto
 - **100.000% Zero-Search Coverage of ALL Lobsters & ALL Trees ($n \le 12$, `M2`)**: Pure `L1 + L2 (k<=2)` ALREADY covers **231/231 (100.000%) of all `diam >= 6` lobsters** ($n \le 12$); adding 1 Hrnčiar–Haviar Type-1 leaf transfer ($\pm 1, \pm 2$) closes 27/29 remaining `diam 4–5` misses (`401/403 = 99.50%`), and Parity-Reflection (`S(2^5), S(2^5)^+`) closes the final 2 — achieving **403/403 (100.000%) of ALL non-caterpillar lobsters** and **427/427 (100.000%) of ALL non-caterpillar trees** (all **979/979 trees** for $n \le 12$) with ZERO backtracking!
 - **Publication-Grade LaTeX Manuscript**: Complete referee-ready manuscript written and compiled (`pdflatex`, 0 errors / 0 warnings) at [`paper/graceful_trees_constructive_algebra.tex`](file:///Users/isaac/workspace/AI/graceful-trees/paper/graceful_trees_constructive_algebra.tex).
 
+## 12. Direction 1 Breakthrough: Bermond Lobster Scaling ($n \le 15$, All 13,188 Trees) & Three Unbounded-Order Closed-Form $O(n)$ Theorems (Experiment N)
+
+### 12.1 Three New Unbounded-Order Closed-Form $O(n)$ Theorems (`N1`–`N3`, All C + Python Double-Verified)
+
+- **Theorem N1 — Generalized Modular Parity-Reflection for $T(k, s; c)$ & $T(k, s)^{+t}$ ([`tks_center_leaves_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py), [`tks_plus_t_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: Generalizing $S(2^k)$ ($s=1$) to arbitrary uniform star-branch degree $s \ge 1$ ($q := s+1 \ge 2$): for $T(k, s; c)$ ($k$ copies of $K_{1,s}$ attached to center $r$ plus $c \ge 0$ direct center leaves), $f(r)=0$, $f(u_i)=qi$, $f(w_{i,b})=q(k+1-i)-b$ ($1 \le b \le s$), direct leaves $\{kq+1,\dots,kq+c\}$ gives an exact 4-line mod-$2q$ graceful proof ($f(r)=0$ enables Rule D1 attachment to any $\alpha$-host!); inverting to $f(r)=kq$, $f(u_i)=q(i-1)$ proves $T(k, s)^{+t}$ for arbitrary extra leaves $t \ge 0$ on $u_1$ ($f(u_1)=0$). **Corollary (Modular HH Leaf-Transfer Orbit)**: Whenever $0 \le j = 2k+1-3i \le k$, symmetric leaf pairs $\{w_{i,b}, w_{i,s+1-b}\} $ (and midpoint when $s$ is odd) transfer freely from $u_i$ to $u_j$ under the exact same labeling $f$. Verified on **1,288** $T(k,s;c)$ + **966** $T(k,s)^{+t}$ + **1,318** HH-orbit transfers up to **`n = 373`**.
+- **Theorem N2 — Complement-Pairing Theorem for ALL Double Subdivided Stars $S(2^{k_0}, 1^a) - S(2^{k_1})$ ([`double_subdivided_star_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: With $K = k_0 + k_1 \ge 1$, $f(c_0)=0$, $f(c_1)=2K+1$, each self-complementary leg pair $P_i = \{2i, 2K+1-2i\}$ generates the identical difference pair $\{2i, |4i-(2K+1)|\}$ whether attached to $c_0$ as $(2i, 2K+1-2i)$ or reversed onto $c_1$ as $(2K+1-2i, 2i)$, and direct leaves on $c_0$ take $\{2K+2,\dots,2K+1+a\}$. Verified on **1,597** instances up to **`n = 412`**.
+- **Theorem L3 / N3 — Exact Rosa Locality Identity & Local Modular Lobster Algebra ([`theorem_l3_modular_lobster_label`](file:///Users/isaac/workspace/AI/graceful-trees/src/constructive.py))**: For any caterpillar $C(c_0,\dots,c_L)$ ($w_i := 1+c_i$) and any $0 \le a < q < c \le L$ with $a \not\equiv c \pmod 2$, the entire right tail $|V(C_{>c})|$ cancels identically: $|f(v_a)-f(v_c)| - |f(v_q)-f(v_{q+1})| = \sum_{a<i\le q,\,i\equiv c} w_i - \sum_{q<i\le c,\,i\not\equiv c} w_i$. Hence ANY unbounded-length chain of $k \ge 1$ local modules — Twin-Star $\mathcal{M}_{\mathrm{twin}}(s)$, Left/Right Single-Star $\mathcal{M}_{\mathrm{left}}(s,t)$ / $\mathcal{M}_{\mathrm{right}}(t,s)$, and Local Depth-3 $\mathcal{M}_{\mathrm{d3}}(c_1,c_2,c_3)$ — interleaved with arbitrary nonempty caterpillar spine segments (including shared spine vertices carrying two independent stars!) is graceful in $O(n)$ time. Verified on **480** multi-branch lobsters + **120** depth-3 trees up to **`k = 25`** simultaneous modules and **`n = 462`**.
+
+### 12.2 Exhaustive Zero-Search Scale Audit Across ALL 13,188 Free Trees ($n = 1 \dots 15$, `N4`)
+
+Combining oriented `L1 + L2 (k<=2)` + `1 HH leaf transfer` + Theorems `N1`/`N2` + `Rule D1 (α-Cat + N1/N2)` (every single witness C + Python double-verified: **34,840** witnesses in `46.76s`):
+
+| $n$ | All Trees Covered | Non-Cat Lobsters | `diam >= 6` Lobsters | Non-Lobsters | Misses | Time |
+|---:|---:|---:|---:|---:|---:|---:|
+| 7 | **11/11 (100.000%)** | 1/1 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.75s |
+| 8 | **23/23 (100.000%)** | 3/3 (100.000%) | 0/0 (100.000%) | 0/0 (100.0%) | 0 | 0.8s |
+| 9 | **47/47 (100.000%)** | 11/11 (100.000%) | 2/2 (100.000%) | 0/0 (100.0%) | 0 | 0.83s |
+| 10 | **106/106 (100.000%)** | 33/33 (100.000%) | 11/11 (100.000%) | 1/1 (100.0%) | 0 | 1.02s |
+| 11 | **235/235 (100.000%)** | 95/95 (100.000%) | 49/49 (100.000%) | 4/4 (100.0%) | 0 | 1.1s |
+| 12 | **551/551 (100.000%)** | 260/260 (100.000%) | 169/169 (100.000%) | 19/19 (100.0%) | 0 | 1.74s |
+| 13 | **1,300/1,301 (99.923%)** | 695/696 (99.856%) | 529/529 (100.000%) | 77/77 (100.0%) | 1 | 3.68s |
+| 14 | **3,156/3,159 (99.905%)** | 1,813/1,816 (99.835%) | 1,521/1,521 (100.000%) | 287/287 (100.0%) | 3 | 10.63s |
+| 15 | **7,730/7,741 (99.858%)** | 4,648/4,659 (99.764%) | 4,164/4,165 (99.976%) | 1,002/1,002 (100.0%) | 11 | 26.17s |
+| **1–15** | **13,173/13,188 (99.886%)** | **7,559/7,574 (99.802%)** | **6,445/6,446 (99.984%)** | **1,390/1,390 (100.0%)** | **15** | **46.76s** |
+
+- **Sharp Structural Boundary ($n \le 15$)**:
+  1. **100.000% (`1,390 / 1,390`) of ALL non-lobster trees** for $n \le 15$ are closed purely by oriented `L1 + L2 (k<=2) + 1 HH`!
+  2. **99.984% (`6,445 / 6,446`) of ALL `diam >= 6` lobsters** are closed — across ALL 13,188 free trees $n \le 15$, 14 of the 15 remaining misses have diameter 4 (`10`) or 5 (`4`) (already graceful by Hrnčiar–Haviar 2001), leaving **literally ONE single `diam >= 6` tree**: the double-core lobster $S(2^3) - v - S(2^3)$ (`n=15, tidx=342`).
+

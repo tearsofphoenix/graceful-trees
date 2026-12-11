@@ -12,10 +12,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from constructive import (
+    apply_type1_leaf_transfer,
     caterpillar_alpha_label,
     constructive_prove_graceful,
     detect_rooted_product_decomposition,
     double_star_even_f1_label,
+    double_subdivided_star_label,
     enumerate_hrnciar_haviar_neighbors,
     krt_rooted_product_label,
     s2k_center_leaves_label,
@@ -26,6 +28,9 @@ from constructive import (
     subdivided_star_s2k_label,
     theorem_l1_spine_fold_label,
     theorem_l2_simultaneous_k_fold_label,
+    theorem_l3_modular_lobster_label,
+    tks_center_leaves_label,
+    tks_plus_t_label,
 )
 from core import (
     OEIS_A000055,
@@ -322,6 +327,83 @@ def test_s2k_plus_t_and_s2k_plus_u1_f1_theorems():
     print(f"[PASS] Theorems 3c+ ({cnt_3c} S(2^k)^{{+t}}/S(2^k,1^c) instances) & 3f (S(2^k)^+ f(u1)=1, k=2..160) verified (C+Py)")
 
 
+def test_direction1_bermond_lobster_theorems():
+    """Verify Theorems N1 (T(k,s;c), T(k,s)^{+t}, HH-Orbit), N2 (Double S(2^k)), and L3 (Modular Lobster Algebra)."""
+    # 1) Theorem N1: T(k, s; c) & T(k, s)^{+t} + Modular HH-Orbit Corollary
+    cnt_n1 = cnt_hh = 0
+    for s in range(1, 7):
+        q = s + 1
+        for k in range(2, 12):
+            for c in (0, 2, 5):
+                n, e, lab = tks_center_leaves_label(k, s, c)
+                assert lab[0] == 0 and verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+                cnt_n1 += 1
+                if c == 0 and k >= 3:
+                    for i in range(1, k + 1):
+                        j = 2 * k + 1 - 3 * i
+                        if 0 <= j <= k and j != i:
+                            ui = 1 + (i - 1) * q
+                            uj = 0 if j == 0 else 1 + (j - 1) * q
+                            lvs = [ui + b for b in range(1, s + 1)]
+                            moved = [lvs[0], lvs[-1]] if s >= 2 else [lvs[0]]
+                            ne = apply_type1_leaf_transfer(n, e, lab, ui, uj, moved)
+                            assert ne is not None and verify_graceful_c(n, ne, lab)
+                            cnt_hh += 1
+            for t in (1, 3):
+                n, e, lab = tks_plus_t_label(k, s, t)
+                assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+                cnt_n1 += 1
+
+    # 2) Theorem N2: Double Subdivided-Star S(2^{k0}, 1^a) - S(2^{k1})
+    cnt_n2 = 0
+    for k0 in range(0, 10):
+        for k1 in range(0, 10):
+            if k0 + k1 == 0:
+                continue
+            for a in (0, 1, 4):
+                n, e, lab = double_subdivided_star_label(k0, k1, a)
+                assert lab[0] == 0 and verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+                cnt_n2 += 1
+
+    # 3) Theorem L3: Local Modular Lobster Algebra (arbitrary spine, arbitrary k up to 18, + depth-3)
+    rng = random.Random(2026)
+    cnt_l3 = 0
+    max_n_l3 = 0
+    for trial in range(120):
+        k = rng.randint(1, 18)
+        segs = [[rng.randint(0, 3) for _ in range(rng.randint(1, 3))] for _ in range(k + 1)]
+        if trial < 100:
+            mods = []
+            for _ in range(k):
+                ch = rng.choice(["twin", "left", "right"])
+                if ch == "twin":
+                    mods.append(("twin", rng.randint(1, 5)))
+                elif ch == "left":
+                    s = rng.randint(1, 4)
+                    mods.append(("left", s, s + rng.randint(1, 4)))
+                else:
+                    s = rng.randint(1, 4)
+                    mods.append(("right", s + rng.randint(1, 4), s))
+        else:
+            mods = [
+                ("depth3", rng.randint(0, 2), rng.randint(0, 2), rng.randint(0, 2))
+                if rng.random() < 0.5
+                else ("twin", rng.randint(1, 4))
+                for _ in range(k)
+            ]
+        n, e, lab = theorem_l3_modular_lobster_label(segs, mods)
+        assert verify_graceful_py(n, e, lab)
+        if n <= 256:
+            assert verify_graceful_c(n, e, lab)
+        cnt_l3 += 1
+        max_n_l3 = max(max_n_l3, n)
+
+    print(
+        f"[PASS] Direction 1 Bermond Lobster Theorems verified (C+Py): "
+        f"N1 T(k,s)={cnt_n1} (+{cnt_hh} HH-orbit), N2 DoubleS2k={cnt_n2}, L3 Modular={cnt_l3} (max_n={max_n_l3})"
+    )
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -333,4 +415,5 @@ if __name__ == "__main__":
     test_closed_form_l1_l2_and_even_n_f1()
     test_even_double_star_f1_theorem()
     test_s2k_plus_t_and_s2k_plus_u1_f1_theorems()
+    test_direction1_bermond_lobster_theorems()
     print("\nALL TESTS PASSED!")

@@ -970,6 +970,225 @@ def s2k_plus_u1_f1_label(k: int) -> Tuple[int, List[Tuple[int, int]], List[int]]
 
 
 # =========================================================================
+# Theorem 3g (N1): Generalized Modular Parity-Reflection Theorem for ALL
+#   Uniform Stars-of-Stars T(k, s; c) and Heavy-Leg Extensions T(k, s)^{+t}
+#   For ANY k >= 1, s >= 1 (q := s + 1 >= 2), c >= 0, t >= 1:
+#     - T(k, s; c) on n = 1 + k*q + c vertices (center 0 with k stars K_{1,s}
+#       and c direct leaves):
+#         f(0) = 0,  f(u_i) = q*i,  f(w_{i,b}) = q*(k+1-i) - b  (i=1..k, b=1..s),
+#         direct leaves = {k*q+1, ..., k*q+c}.
+#       Proof (mod 2q): central diffs cover all multiples {q, 2q, ..., kq};
+#       leaf diffs |2qi - q(k+1) + b| are non-zero mod q and distinct because an
+#       opposite-sign collision forces b + b' == 0 (mod 2q), impossible for
+#       2 <= b + b' <= 2q - 2!
+#     - T(k, s)^{+t} on n = 1 + k*q + t vertices (center 0 with K_{1,s+t} and
+#       k-1 copies of K_{1,s}):
+#         f(0) = k*q,  f(u_i) = q*(i-1),  f(w_{i,b}) = q*(k+1-i) - b,
+#         extra t leaves on u_1 (f(u_1) = 0) = {k*q+1, ..., k*q+t}.
+# =========================================================================
+def tks_center_leaves_label(
+    k: int, s: int, c: int = 0
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """O(n) Generalized Modular Parity-Reflection labeling for T(k, s; c) with f(center)=0."""
+    if k < 1 or s < 1 or c < 0:
+        raise ValueError("Require k >= 1, s >= 1, c >= 0")
+    q = s + 1
+    n = 1 + k * q + c
+    edges: List[Tuple[int, int]] = []
+    labels = [-1] * n
+    labels[0] = 0
+    nxt = 1
+    for i in range(1, k + 1):
+        u = nxt
+        nxt += 1
+        edges.append((0, u))
+        labels[u] = q * i
+        for b in range(1, s + 1):
+            w = nxt
+            nxt += 1
+            edges.append((u, w))
+            labels[w] = q * (k + 1 - i) - b
+    for j in range(1, c + 1):
+        dl = nxt
+        nxt += 1
+        edges.append((0, dl))
+        labels[dl] = k * q + j
+    assert verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+def tks_plus_t_label(
+    k: int, s: int, t: int = 1
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """O(n) Inverted Generalized Modular Parity-Reflection labeling for T(k, s)^{+t} with f(u_1)=0."""
+    if k < 1 or s < 1 or t < 1:
+        raise ValueError("Require k >= 1, s >= 1, t >= 1")
+    q = s + 1
+    n = 1 + k * q + t
+    edges: List[Tuple[int, int]] = []
+    labels = [-1] * n
+    labels[0] = k * q
+    nxt = 1
+    u1 = -1
+    for i in range(1, k + 1):
+        u = nxt
+        nxt += 1
+        if i == 1:
+            u1 = u
+        edges.append((0, u))
+        labels[u] = q * (i - 1)
+        for b in range(1, s + 1):
+            w = nxt
+            nxt += 1
+            edges.append((u, w))
+            labels[w] = q * (k + 1 - i) - b
+    for j in range(1, t + 1):
+        el = nxt
+        nxt += 1
+        edges.append((u1, el))
+        labels[el] = k * q + j
+    assert labels[u1] == 0 and verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+# =========================================================================
+# Theorem 3h (N2): Complement-Pairing Theorem for ALL Double Subdivided
+#   Stars S(2^{k_0}, 1^a) - S(2^{k_1}) (k_0, k_1, a >= 0, K = k_0 + k_1 >= 1)
+#   Set f(c_0) = 0, f(c_1) = 2K + 1. Each self-complementary pair
+#   P_i = {2i, 2K + 1 - 2i} (i = 1..K) realizes the IDENTICAL difference pair
+#   {2i, |4i - (2K+1)|} whether attached to c_0 as (2i, 2K+1-2i) or reversed
+#   onto c_1 as (2K+1-2i, 2i)! Direct leaves on c_0 = 0 get {2K+2..2K+1+a}.
+# =========================================================================
+def double_subdivided_star_label(
+    k0: int, k1: int, a: int = 0
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """O(n) Complement-Pairing labeling for S(2^{k0}, 1^a) - S(2^{k1}) with f(c0)=0, f(c1)=2K+1."""
+    K = k0 + k1
+    if k0 < 0 or k1 < 0 or a < 0 or K < 1:
+        raise ValueError("Require k0, k1, a >= 0 and k0 + k1 >= 1")
+    n = 2 + 2 * K + a
+    edges: List[Tuple[int, int]] = [(0, 1)]
+    labels = [-1] * n
+    labels[0] = 0
+    labels[1] = 2 * K + 1
+    nxt = 2
+    for i in range(1, k0 + 1):
+        u, w = nxt, nxt + 1
+        nxt += 2
+        edges.append((0, u))
+        edges.append((u, w))
+        labels[u] = 2 * i
+        labels[w] = 2 * K + 1 - 2 * i
+    for i in range(k0 + 1, K + 1):
+        u, w = nxt, nxt + 1
+        nxt += 2
+        edges.append((1, u))
+        edges.append((u, w))
+        labels[u] = 2 * K + 1 - 2 * i
+        labels[w] = 2 * i
+    for j in range(1, a + 1):
+        dl = nxt
+        nxt += 1
+        edges.append((0, dl))
+        labels[dl] = 2 * K + 1 + j
+    assert verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+# =========================================================================
+# Theorem 3i (L3 / N3): Exact Rosa Locality Identity & Local Modular Lobster
+#   Algebra (Unbounded Spine Length, Unbounded Branch Count k >= 1!)
+#   In Rosa's alpha-labeling of C(c_0..c_L) with w_i := 1 + c_i:
+#     f(v_{2r}) = sum_{j<r} w_{2j+1},  f(v_{2r+1}) = n - sum_{j<=r} w_{2j}.
+#   For ANY 0 <= a < q < c <= L with a != c (mod 2), |V(C_{>c})| cancels:
+#     |f(v_a) - f(v_c)| - d_q = sum_{a<i<=q, i==c} w_i - sum_{q<i<=c, i!=c} w_i.
+#   Hence ANY chain of k >= 1 local modules separated by arbitrary caterpillar
+#   spine segments (length >= 1, arbitrary direct leaf counts; length 1 shares
+#   a spine vertex giving 2 independent stars on the same spine vertex!) is
+#   graceful in O(n) time:
+#     - ("twin", s):           attaches K_{1,s} to u and K_{1,s} to u'
+#     - ("left", s, t)  (s<t): attaches K_{1,s} to u, inserts 0-leaf y, u' gets t-1 leaves
+#     - ("right", t, s) (s<t): u gets t-1 leaves, inserts 0-leaf x, attaches K_{1,s} to u'
+#     - ("depth3", c1, c2, c3): local 5-step depth-3 sub-caterpillar fold
+# =========================================================================
+def theorem_l3_modular_lobster_label(
+    free_segments: Sequence[Sequence[int]],
+    modules: Sequence[Tuple],
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """O(n) Local Modular Lobster Algebra (Theorem L3) for arbitrary spine & arbitrary k modules."""
+    k = len(modules)
+    if len(free_segments) != k + 1 or any(len(seg) < 1 for seg in free_segments):
+        raise ValueError("Require len(free_segments) == len(modules) + 1 and each segment non-empty")
+
+    lc: List[int] = []
+    cut_specs: List[Tuple[int, str, Tuple]] = []
+    for j in range(k):
+        lc.extend(free_segments[j])
+        a_idx = len(lc) - 1
+        mod = modules[j]
+        kind = mod[0]
+        if kind == "twin":
+            s = mod[1]
+            if s < 1:
+                raise ValueError("twin module requires s >= 1")
+            q = len(lc)
+            lc.extend([s, s])
+            cut_specs.append((q, "twin", (a_idx, q + 2)))
+        elif kind == "left":
+            s, t = mod[1], mod[2]
+            if not (1 <= s < t):
+                raise ValueError("left module requires 1 <= s < t")
+            q = len(lc)
+            lc.extend([s, t])
+            cut_specs.append((q, "left", (a_idx, t - s)))
+        elif kind == "right":
+            t, s = mod[1], mod[2]
+            if not (1 <= s < t):
+                raise ValueError("right module requires 1 <= s < t")
+            q = len(lc)
+            lc.extend([t, s])
+            cut_specs.append((q, "right", (q + 2, t - s)))
+        elif kind == "depth3":
+            c_m2, c_m1, c_q = mod[1], mod[2], mod[3]
+            c_qp1 = c_m2 + c_q + 1
+            q = len(lc) + 2
+            lc.extend([c_m2, c_m1, c_q, c_qp1])
+            cut_specs.append((q, "depth3", (a_idx, q + 2)))
+        else:
+            raise ValueError(f"Unknown Theorem L3 module: {mod}")
+    lc.extend(free_segments[-1])
+
+    n, edges, labels, _, spine_leaf_ids = build_rosa_caterpillar_exact(lc, parity_flip=0)
+    val_to_v = {labels[v]: v for v in range(n)}
+    removed = set()
+    added: List[Tuple[int, int]] = []
+    for q, kind, param in cut_specs:
+        removed.add((q, q + 1))
+        d_q = abs(labels[q] - labels[q + 1])
+        if kind in ("twin", "depth3"):
+            u, w = param
+            assert abs(labels[u] - labels[w]) == d_q
+            added.append((u, w))
+        elif kind == "left":
+            u, beta = param
+            target_fy = (labels[q + 2] + beta) if (q % 2 == 1) else (labels[q + 2] - beta)
+            y = val_to_v[target_fy]
+            assert y in spine_leaf_ids[q + 1] and abs(labels[u] - labels[y]) == d_q
+            added.append((u, y))
+        elif kind == "right":
+            w, alpha = param
+            target_fx = (labels[q - 1] + alpha) if (q % 2 == 1) else (labels[q - 1] - alpha)
+            x = val_to_v[target_fx]
+            assert x in spine_leaf_ids[q] and abs(labels[x] - labels[w]) == d_q
+            added.append((x, w))
+
+    new_edges = [e for e in edges if e not in removed and (e[1], e[0]) not in removed]
+    new_edges.extend(added)
+    assert verify_graceful_py(n, new_edges, labels)
+    return n, new_edges, labels
+
+
+# =========================================================================
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling
