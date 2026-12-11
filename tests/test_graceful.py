@@ -137,10 +137,54 @@ def test_hrnciar_haviar_transfers():
     print(f"[PASS] Hrnčiar-Haviar transfer engine generated {len(nbrs)} 100%-verified exact graceful transfers")
 
 
+def test_parity_obstruction_and_defect_tolerant_d1():
+    """Verify (1) 3-line Unique-Even-Degree Parity Theorem & (2) Defect-Tolerant Rule D1 gluing."""
+    from constructive import subdivided_star_s2k_label
+    from core import solve_graceful_c
+    # 1) Unique-even-degree parity theorem: on any tree where r is the sole even-deg vertex,
+    #    every graceful labeling MUST satisfy f(r) % 2 == 0.
+    parity_trees = [
+        (5, [(0, 1), (1, 2), (0, 3), (0, 4)], 1),
+        (7, [(0, 1), (1, 2), (1, 3), (0, 4), (4, 5), (4, 6)], 0),
+        (7, [(0, 1), (1, 2), (1, 3), (0, 4), (4, 5), (0, 6)], 4),
+    ]
+    for n, edges, r in parity_trees:
+        for seed in range(1, 6):
+            stage, lab, _ = solve_graceful_c(n, edges, bt_budget=5000, tabu_budget=50000, seed=seed)
+            assert stage > 0 and verify_graceful_py(n, edges, lab)
+            assert lab[r] % 2 == 0, f"Parity theorem violated on n={n}, r={r}: f(r)={lab[r]}"
+
+    # 2) Defect-Tolerant Rule D1 (k = d0 matched-size non-alpha host gluing):
+    #    S(2,2,2) (n=7, delta_alpha=1, cut L=4, defect diff d0=2) + K_2 (k=2) -> n=9 graceful!
+    e_s222 = [(0, 1), (1, 2), (0, 3), (3, 4), (0, 5), (5, 6)]
+    h = subdivided_star_s2k_label(7, e_s222)
+    assert h is not None and verify_graceful_py(7, e_s222, h)
+    # Find cut L with exactly 1 defect edge of diff d0
+    L_found, d0 = None, None
+    for L in range(1, 7):
+        bad = [abs(h[u] - h[v]) for u, v in e_s222 if (h[u] < L) == (h[v] < L)]
+        if len(bad) == 1:
+            L_found, d0 = L, bad[0]
+            break
+    assert L_found is not None and d0 >= 2
+    k = d0
+    b_edges = [(i, i + 1) for i in range(k - 1)]
+    g = [i // 2 if i % 2 == 0 else (k - 1 - i // 2) for i in range(k)]
+    h_dil = [x + k if x >= L_found else x for x in h]
+    g_shift = [L_found + y for y in g]
+    bridge = next((a, b) for a in range(7) for b in range(k) if abs(h_dil[a] - g_shift[b]) == 2 * k)
+    comb_e = list(e_s222) + [(u + 7, v + 7) for u, v in b_edges] + [(bridge[0], bridge[1] + 7)]
+    comb_lab = h_dil + g_shift
+    assert verify_graceful_py(7 + k, comb_e, comb_lab)
+    assert verify_graceful_c(7 + k, comb_e, comb_lab)
+    print("[PASS] Unique-Even-Degree Parity Theorem & Defect-Tolerant Rule D1 verified (C+Py)")
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
     test_krt_rooted_product_theorem()
     test_spider_one_cut_and_s2k_theorems()
     test_hrnciar_haviar_transfers()
+    test_parity_obstruction_and_defect_tolerant_d1()
     print("\nALL TESTS PASSED!")
