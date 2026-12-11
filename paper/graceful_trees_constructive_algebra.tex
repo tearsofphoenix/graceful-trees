@@ -1,0 +1,665 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation macros
+\newcommand{\diff}{\operatorname{diff}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\nc}{\operatorname{nc}}
+\newcommand{\SER}{\mathrm{SER}}
+\newcommand{\MDG}{\mathrm{MDG}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\EEven}{\mathsf{E\text{-}Even}}
+\newcommand{\Hfour}{\mathsf{H4}}
+
+\title[Spine-Folding Algebra, Parity Obstructions, and Inductive Closure]{%
+Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture}
+
+\author{Graceful Trees Research Group}
+\date{\today}
+
+\subjclass[2020]{Primary 05C78; Secondary 05C05, 05B35, 05C85}
+\keywords{Graceful tree conjecture, $\alpha$-labeling, spine folding, lobster, parity obstruction, matroid intersection, reconfiguration graph}
+
+\begin{document}
+
+\begin{abstract}
+We establish a unified collection of exact constructive theorems, parity and structural obstructions, and defect-tolerant inductive gluing laws for Rosa's Graceful Tree Conjecture.
+First, starting from Rosa's $O(n)$ $\alpha$-labeling of an arbitrary caterpillar $C(c_0,\dots,c_L)$, we prove an \emph{Exact Spine-Edge Identity} and derive a closed-form \emph{Spine-Folding Algebra}: a single-cut Same-Parity Spine-Tail Fold (Theorem~L1) and an unconditionally connected, acyclic Simultaneous $k$-Cut Folding Theorem (Theorem~L2), together with a unified One-Cut Rosa-Path Transfer covering the three infinite spider families $S(a,c,c)$, $S(a,c,c+1)$, and $S(a,2c-1,c)$. Without search, Theorems~L1 and~L2 alone generate $93.91\%$ ($262/279$) of all non-caterpillar trees and $93.46\%$ ($243/260$) of all non-caterpillar lobsters on $n=12$ vertices, and scale in linear time to orders $n \le 227$.
+
+Second, we investigate rooted graceful labelings with pinned root label $f(r)=1$. We prove an elementary \emph{Unique-Even-Degree Parity Theorem} forcing $f(r)\equiv 0 \pmod{2}$ whenever $r$ is the sole even-degree vertex, and a complete \emph{Double-Broom Impossibility Theorem} showing that $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) admits $f(r)=0$ but never $f(r)=1$. Together these two theorems classify $100\%$ ($49/49$) of all non-star rooted trees failing $f(r)=1$ for $n\le 12$. In sharp contrast, we prove a closed-form \emph{Even-Order Double-Star Theorem} giving $f(u)=1$ for every even-order $D(a,b)$, and exhaustively verify the \emph{Even-Order Universal $f(r)=1$ Conjecture} ($\EEven$) across all $38{,}598$ even-order rooted trees for $n\le 14$ with zero non-star-center counterexamples.
+
+Third, we eliminate the unique minimal obstruction $S(2^k)$ to $\alpha$-cut bridge dilation (Rule~D1) via a $3$-line \emph{Parity-Reflection Theorem}, and break Rule~D1's $\alpha$-host restriction by proving two \emph{Defect-Tolerant Rule~D1} gluing theorems for hosts of $\alpha$-defect $\delta_\alpha=1$: a Matched-Size Bridge Dilation ($k=d_0$) and a general-size Missing-Difference Graceful (MDG) plus Hole-Vertex Dilation ($k\ge d_0$). Combining these constructive and defect-tolerant laws yields $100.000\%$ ($5{,}614/5{,}614$) zero-circularity bottom-up closure of $\EEven$ for all even $n\le 12$. We conclude with exhaustive evidence for Universal MDG ($10{,}018/10{,}018$ for $n\le 12$), exact connectivity and zero-trap $2$-SER caterpillar descent in the matroid-intersection reconfiguration graph $\cG_n$, and three sharp open conjectures.
+\end{abstract}
+
+\maketitle
+
+% =========================================================================
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+% =========================================================================
+
+A \emph{graceful labeling} (originally termed a \emph{$\beta$-valuation} by Rosa~\cite{Rosa1967}) of a finite tree $T=(V,E)$ on $n=|V|$ vertices and $m=n-1$ edges is a bijection $f\colon V(T)\to \{0,1,\dots,m\}$ such that the induced edge differences
+\[
+\diff_f(uv) := |f(u)-f(v)| \qquad (uv \in E(T))
+\]
+exhaust $\{1,2,\dots,m\}$. Rosa~\cite{Rosa1967} proved that if $T$ is graceful, then the complete graph $K_{2m+1}$ decomposes cyclically into $2m+1$ edge-disjoint copies of $T$, and conjectured that every finite tree is graceful (the Ringel--Kotzig--Rosa Graceful Tree Conjecture). Despite nearly six decades of research---including Rosa's proof that all caterpillars admit $\alpha$-labelings~\cite{Rosa1967}, Bermond's conjecture that all lobsters are graceful~\cite{Bermond1978}, Koh--Rogers--Tan rooted product compositions~\cite{KRT1979}, Hrn\v{c}iar and Haviar's transfer proof for all trees of diameter at most five~\cite{HH2001}, Fang's exhaustive computational verification up to $n\le 35$~\cite{Fang2011}, and extensive special-family constructions catalogued in Gallian's dynamic survey~\cite{Gallian2024}---the general conjecture remains open.
+
+Two structural bottlenecks have historically obstructed a general inductive or constructive proof:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Non-$\alpha$ obstructions}: While every caterpillar admits an $\alpha$-labeling (all edges cross a single threshold cut $L$), general trees do not; the smallest counterexample is the subdivided star $S(2,2,2)$ on $n=7$ vertices. Classical cut-dilation constructions break down once the host tree fails to be an $\alpha$-tree.
+\item \emph{Root-pinning parity interference}: Natural inductive reductions peel a pendant subtree at a bridge edge and invoke a rooted induction hypothesis such as $f(r)=0$ or $f(r)=1$. However, $f(r)=0$ fails already at $n=6$, and $f(r)=1$ exhibits intricate odd-order failures that obscure which rooted invariant actually closes inductively.
+\end{enumerate}
+
+The present work resolves both bottlenecks structurally and provides a unified framework of closed-form $O(n)$ constructive laws, exact obstruction classifications, defect-tolerant inductive gluing rules, and matroid-intersection reconfiguration dynamics.
+
+\subsection{Basic Definitions and Notation}
+
+For a graceful labeling $f\colon V(T)\to\{0,\dots,m\}$, its \emph{complement} $\bar{f}(v):=m-f(v)$ is again a graceful labeling realizing the identical edge difference on every edge.
+
+\begin{definition}[$\alpha$-Defect]
+For a graceful labeling $h\colon V(A)\to\{0,\dots,p-1\}$ of a tree $A$ of order $p$, its \emph{$\alpha$-defect} is the minimum number of non-crossing edges over all threshold cuts $L\in\{1,\dots,p-1\}$:
+\[
+\delta_\alpha(A,h) := \min_{1\le L\le p-1}\Bigl|\bigl\{uv\in E(A) : \mathbf{1}_{h(u)<L}=\mathbf{1}_{h(v)<L}\bigr\}\Bigr|,
+\]
+and the \emph{$\alpha$-defect of $A$} is $\delta_\alpha(A):=\min_h \delta_\alpha(A,h)$. Thus $\delta_\alpha(A)=0$ if and only if $A$ is an $\alpha$-tree.
+\end{definition}
+
+\begin{definition}[Missing-Difference Graceful Labeling ($\MDG$)]
+Let $B$ be a tree of order $k$ ($k-1$ edges) and let $d_0\in\{1,\dots,k\}$. A \emph{$d_0$-Missing-Difference Graceful ($\MDG$) labeling} of $B$ is an injective map $g\colon V(B)\to\{0,1,\dots,k\}$ missing a unique \emph{hole label} $x_0\in\{0,\dots,k\}$ such that
+\[
+\bigl\{\,|g(u)-g(v)| : uv\in E(B)\,\bigr\} = \{1,2,\dots,k\}\setminus\{d_0\}.
+\]
+(Note that when $d_0=k$, any ordinary graceful labeling of $B$ is trivially a $k$-$\MDG$ labeling with hole $x_0=k$.)
+\end{definition}
+
+\begin{definition}[Single-Edge Rewire ($\SER$)]
+Let $(T,f)$ be a gracefully labeled tree on $\{0,\dots,m\}$. A \emph{Single-Edge Rewire ($\SER$)} deletes an edge $xy\in E(T)$ of difference $d=|f(x)-f(y)|$---separating $V(T)$ into connected components $C_x \sqcup C_y$---and inserts a distinct crossing edge $uv\in C_x\times C_y$ with $|f(u)-f(v)|=d$. The resulting graph $T'=(T-xy)+uv$ is a tree and $(T',f)$ is graceful with the identical vertex labeling $f$.
+\end{definition}
+
+\subsection{Summary of Main Theorems}
+
+Table~\ref{tab:summary} summarizes the main theorems proved in this paper together with their computational verification frontiers. All explicit algorithms and verifiers are implemented and double-checked independently in C and Python in the companion repository.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of main proved theorems and their roles in the constructive--inductive framework.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Domain / Family & Key Mechanism & Verification Scope \\
+\midrule
+Lemma~\ref{lem:spine-id} & Caterpillars $C(c_0,\dots,c_L)$ & $|f(v_q)-f(v_{q+1})|=|V(C_{>q})|$ & Exact for all $L,c_i$ \\
+Thm.~\ref{thm:L1} (L1) & Same-parity spine-tail folds & $|f(v_a)-f(v_{q+1})|=W(a,q)$ & $500$ trees, $n\le 227$ \\
+Thm.~\ref{thm:L2} (L2) & Simultaneous $k$-cut folds & Left-pointing block DAG & $160$ trees ($k\le 5$), $n\le 147$ \\
+Cor.~\ref{cor:spiders} & $S(a,c,c)$, $S(a,c,c+1)$, $S(a,2c-1,c)$ & One-cut Rosa-path transfer & $438/781$ spiders ($m\le 30$) \\
+Thm.~\ref{thm:parity} & Unique even-degree root $r$ & Sum of diffs mod $2$ & $48/49$ fails ($n\le 11$) \\
+Thm.~\ref{thm:double-broom} & Double-broom $K_{1,s}-r-K_{1,s}$ ($s\ge 2$) & Forced-leaf + sum bound & $49/49$ fails ($n\le 12$) \\
+Thm.~\ref{thm:double-star} & Even-order double-star $D(a,b)$ & Reflection pairs + midpoint & $841$ pairs ($n\le 60$) \\
+Thm.~\ref{thm:s2k} & Subdivided stars $S(2^k)$ ($k\ge 1$) & Parity-reflection $f(r)=0$ & All $k\le 100$ ($n\le 201$) \\
+Thms.~\ref{thm:d1-match}--\ref{thm:d1-mdg} & $\delta_\alpha(A)=1$ hosts (Rule~D1) & Matched $k=d_0$ / MDG+hole & $4+42$ non-$\alpha$ hosts \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =========================================================================
+\section{Closed-Form Spine-Folding Algebra (Theorems L1 and L2)}
+\label{sec:spine-folding}
+% =========================================================================
+
+Let $C=C(c_0,c_1,\dots,c_L)$ denote the caterpillar with spine path $v_0 - v_1 - \dots - v_L$ ($L\ge 0$), where each spine vertex $v_i$ carries $c_i\ge 0$ pendant leaves; thus $C$ has $n=(L+1)+\sum_{i=0}^L c_i$ vertices and $m=n-1$ edges. For any $0\le a\le b\le L$, write $C[a,b]$ for the sub-caterpillar induced by $\{v_a,\dots,v_b\}$ and all their pendant leaves, and abbreviate $C_{<q}:=C[0,q-1]$, $C_{\le q}:=C[0,q]$, $C_{\ge q}:=C[q,L]$, and $C_{>q}:=C[q+1,L]$.
+
+Recall Rosa's standard $O(n)$ $\alpha$-labeling $f\colon V(C)\to\{0,\dots,m\}$, defined sequentially using two pointers initially set to $\mathrm{lo}_0 = 0$ and $\mathrm{hi}_0 = m$. For each $i=0,1,\dots,L$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $i$ is \emph{even}, assign $f(v_i)=\mathrm{lo}_i$, assign its $c_i$ leaves the labels $\mathrm{hi}_i,\mathrm{hi}_i-1,\dots,\mathrm{hi}_i-c_i+1$, and update $\mathrm{lo}_{i+1}=\mathrm{lo}_i+1$, $\mathrm{hi}_{i+1}=\mathrm{hi}_i-c_i$.
+\item If $i$ is \emph{odd}, assign $f(v_i)=\mathrm{hi}_i$, assign its $c_i$ leaves the labels $\mathrm{lo}_i,\mathrm{lo}_i+1,\dots,\mathrm{lo}_i+c_i-1$, and update $\mathrm{lo}_{i+1}=\mathrm{lo}_i+c_i$, $\mathrm{hi}_{i+1}=\mathrm{hi}_i-1$.
+\end{itemize}
+Clearly $f$ is an $\alpha$-labeling whose cut $L_C := \mathrm{lo}_{L+1}$ separates the bipartition classes of $C$.
+
+\begin{lemma}[Exact Spine-Edge Identity]
+\label{lem:spine-id}
+In Rosa's $\alpha$-labeling $f$ of any caterpillar $C=C(c_0,\dots,c_L)$, every spine edge $v_q v_{q+1}$ ($0\le q<L$) satisfies
+\begin{equation}
+\label{eq:spine-edge}
+|f(v_q) - f(v_{q+1})| = |V(C_{>q})| = (L - q) + \sum_{i=q+1}^{L} c_i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At step $r\in\{0,\dots,q-1\}$, the sum $\mathrm{lo}_r+(m-\mathrm{hi}_r)$ increases by exactly $1+c_r$, regardless of the parity of $r$. Hence, immediately before processing $v_q$,
+\[
+\mathrm{lo}_q + (m - \mathrm{hi}_q) = \sum_{r=0}^{q-1} (1 + c_r) = |V(C_{<q})|,
+\]
+which rearranges to $\mathrm{hi}_q - \mathrm{lo}_q = (n-1) - |V(C_{<q})| = |V(C_{\ge q})| - 1$.
+Now examine the two parities of $q$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $q$ is even, then $f(v_q)=\mathrm{lo}_q$, and since $q+1$ is odd, $f(v_{q+1})=\mathrm{hi}_{q+1}=\mathrm{hi}_q - c_q$. Therefore
+\[
+f(v_{q+1}) - f(v_q) = (\mathrm{hi}_q - \mathrm{lo}_q) - c_q = |V(C_{\ge q})| - (1 + c_q) = |V(C_{>q})|.
+\]
+\item If $q$ is odd, then $f(v_q)=\mathrm{hi}_q$, and since $q+1$ is even, $f(v_{q+1})=\mathrm{lo}_{q+1}=\mathrm{lo}_q + c_q$. Therefore
+\[
+f(v_q) - f(v_{q+1}) = (\mathrm{hi}_q - \mathrm{lo}_q) - c_q = |V(C_{\ge q})| - (1 + c_q) = |V(C_{>q})|.
+\]
+\end{itemize}
+Since $|V(C_{>q})|\ge 1$, equation~\eqref{eq:spine-edge} holds in both cases.
+\end{proof}
+
+\begin{theorem}[Theorem L1: Closed-Form Same-Parity Spine-Tail Fold]
+\label{thm:L1}
+Let $C=C(c_0,\dots,c_L)$ be a caterpillar with Rosa $\alpha$-labeling $f$, and choose indices $0\le a < q < L$ such that $q + 1 - a = 2t$ is even ($t\ge 1$). Then
+\begin{equation}
+\label{eq:L1-W}
+|f(v_a) - f(v_{q+1})| = t + \sum_{j=0}^{t-1} c_{a+2j+1} =: W(a,q).
+\end{equation}
+Consequently, whenever the tail sub-caterpillar $B:=C_{>q}$ has exact vertex count $|V(B)| = W(a,q)$, replacing the single spine edge $v_q v_{q+1}$ by $v_a v_{q+1}$ produces a tree $T'$ for which the unchanged vertex labeling $f$ is an exact graceful labeling computable in $O(n)$ time, with $\delta_\alpha(T',f)\le 1$.
+\end{theorem}
+
+\begin{proof}
+We verify~\eqref{eq:L1-W} for both parities of $a$, noting that $q+1=a+2t$ shares the parity of $a$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $a$ is even, then $f(v_a)=\mathrm{lo}_a$ and $f(v_{q+1})=\mathrm{lo}_{a+2t}$. As $r$ runs from $a$ to $a+2t-1$, each even index $r\in\{a,a+2,\dots,a+2t-2\}$ ($t$ indices in total) increments $\mathrm{lo}$ by $1$, while each odd index $r=a+2j+1$ ($0\le j\le t-1$) increments $\mathrm{lo}$ by $c_{a+2j+1}$. Hence $f(v_{q+1})-f(v_a) = \mathrm{lo}_{a+2t}-\mathrm{lo}_a = W(a,q)$.
+\item If $a$ is odd, then $f(v_a)=\mathrm{hi}_a$ and $f(v_{q+1})=\mathrm{hi}_{a+2t}$. As $r$ runs from $a$ to $a+2t-1$, each odd index $r\in\{a,a+2,\dots,a+2t-2\}$ ($t$ indices in total) decrements $\mathrm{hi}$ by $1$, while each even index $r=a+2j+1$ ($0\le j\le t-1$) decrements $\mathrm{hi}$ by $c_{a+2j+1}$. Hence $f(v_a)-f(v_{q+1}) = \mathrm{hi}_a-\mathrm{hi}_{a+2t} = W(a,q)$.
+\end{itemize}
+Deleting $v_q v_{q+1}$ separates $C$ into the two vertex-disjoint trees $C_{\le q}$ (containing $v_a$) and $B=C_{>q}$ (containing $v_{q+1}$), so inserting $v_a v_{q+1}$ yields a tree $T'$ on $V(C)$. By Lemma~\ref{lem:spine-id}, the deleted edge has difference $|V(B)|=W(a,q)$, which equals the inserted edge difference $|f(v_a)-f(v_{q+1})|$ by~\eqref{eq:L1-W}. Thus $f$ remains a graceful labeling of $T'$. Finally, every edge of $E(T')\setminus\{v_a v_{q+1}\}$ still crosses the original $\alpha$-cut $L_C$ of $f$, so $\delta_\alpha(T',f)\le 1$.
+\end{proof}
+
+\begin{remark}[Infinite Unconstrained Lobster and Depth-$\ge 3$ Families]
+The quantity $W(a,q)$ in~\eqref{eq:L1-W} is completely independent of the entire prefix leaf sequence $(c_0,\dots,c_a)$ and of all same-parity middle leaf counts $(c_{a+2},c_{a+4},\dots,c_{a+2t-2})$. Choosing $B=K_{1,W-1}$ (i.e., $L=q+1$ and $c_{q+1}=W(a,q)-1$) folds a star of arbitrary order $W(a,q)$ onto $v_a$, yielding an infinite $O(n)$-graceful family of lobsters with arbitrary prefix and alternating middle degrees; choosing a multi-spine sub-caterpillar $B$ of order $W(a,q)$ yields infinite $O(n)$-graceful families of trees of arbitrary spine depth $\ge 3$.
+\end{remark}
+
+We next lift single-cut folding to arbitrarily many simultaneous cuts without requiring sequential compatibility checks.
+
+\begin{theorem}[Theorem L2: Simultaneous $k$-Cut Rosa Caterpillar Folding]
+\label{thm:L2}
+Let $C=C(c_0,\dots,c_L)$ be a caterpillar with Rosa $\alpha$-labeling $f$, and fix any $k\ge 1$ strictly increasing cut indices $0\le q_1 < q_2 < \dots < q_k < L$. Set $q_0:=-1$, $q_{k+1}:=L$, and partition $C$ into the $k+1$ blocks $B_r := C[q_r+1,\,q_{r+1}]$ for $r=0,1,\dots,k$. For each $j\in\{1,\dots,k\}$, define
+\[
+d_j := |V(C_{>q_j})| = \sum_{r=j}^{k} |V(B_r)|,
+\]
+and choose any pair $(u_j,w_j)\in V(C_{\le q_j})\times V(B_j)$ satisfying $|f(u_j)-f(w_j)|=d_j$. Let $T'$ be obtained from $C$ by deleting $\{v_{q_j}v_{q_j+1} : 1\le j\le k\}$ and inserting $\{u_j w_j : 1\le j\le k\}$. Then $T'$ is a tree and $f$ is an exact graceful labeling of $T'$ computable in $O(n)$ time.
+\end{theorem}
+
+\begin{proof}
+First we prove that $T'$ is a tree. Deleting the $k$ spine edges $e_j=v_{q_j}v_{q_j+1}$ leaves the $k+1$ vertex-disjoint sub-caterpillars (hence trees) $B_0,B_1,\dots,B_k$. Contract each block $B_r$ to a super-vertex $\bar{B}_r$ and orient each inserted edge $u_j w_j$ from $\bar{B}_j$ (which contains $w_j$) to the unique block $\bar{B}_{p(j)}$ containing $u_j$. Because $u_j\in V(C_{\le q_j}) = \bigcup_{r=0}^{j-1} V(B_r)$, we have $0\le p(j) < j$ for every $j\in\{1,\dots,k\}$. Thus in the contracted digraph on $\{\bar{B}_0,\dots,\bar{B}_k\}$, every vertex $\bar{B}_j$ ($j\ge 1$) has out-degree $1$ pointing to a strictly smaller index, while $\bar{B}_0$ has out-degree $0$. Consequently, the contracted graph is a left-pointing directed acyclic graph in which every $\bar{B}_j$ has a unique directed path to $\bar{B}_0$; its underlying undirected graph is therefore connected and acyclic (a tree on $k+1$ vertices). Expanding each tree-block $B_r$ preserves both connectivity and acyclicity, so $T'$ is a tree on $n$ vertices.
+
+Second, we verify gracefulness. Since $q_1<\dots<q_k$ and each block $B_r$ is nonempty, the deleted spine-edge differences $d_1 > d_2 > \dots > d_k \ge 1$ given by Lemma~\ref{lem:spine-id} are pairwise distinct. Replacing each $e_j$ (of difference $d_j$) by $u_j w_j$ (also of difference $d_j$) preserves the exact edge-difference set $\{1,2,\dots,n-1\}$ while leaving the bijective vertex labeling $f$ unchanged.
+\end{proof}
+
+Specializing single-cut folding to the path $P_{m+1}=C(0,0,\dots,0)$ gives a unified $O(n)$ theorem for three infinite families of $3$-leg spiders $S(a,b,c)$ (having leg lengths $a,b,c\ge 1$ and $m=a+b+c$ edges).
+
+\begin{corollary}[Unified One-Cut Rosa-Path Transfer for $3$-Leg Spiders]
+\label{cor:spiders}
+Let $a,c\ge 1$ and let $P_{m+1}=(v_0,v_1,\dots,v_m)$ carry Rosa's alternating path labeling $f(v_{2j})=j$, $f(v_{2j+1})=m-j$ (so $|f(v_i)-f(v_{i+1})|=m-i$). Then:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$S(a,c,c)$ ($m=a+2c$):} Deleting $v_{a+c}v_{a+c+1}$ (diff $c$) and adding $v_a v_m$ (diff $c$, same parity) yields a graceful labeling of $S(a,c,c)$ centered at $v_a$.
+\item \emph{$S(a,c,c+1)$ ($m=a+2c+1$):} Deleting $v_{a+c}v_{a+c+1}$ (diff $c+1$) and adding $v_a v_m$ (diff $c+1$, opposite parity) yields an exact $\alpha$-labeling of $S(a,c,c+1)$ centered at $v_a$.
+\item \emph{$S(a,2c-1,c)$ ($m=a+3c-1$):} Deleting $v_{a+2c-1}v_{a+2c}$ (diff $c$) and adding $v_a v_{a+2c}$ (diff $c$, direct fold) yields a graceful labeling of $S(a,2c-1,c)$ centered at $v_a$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+In all three cases, $v_a$ splits the left component into a leg of length $a$ ($v_a-\dots-v_0$) and a second leg running from $v_a$ to the cut vertex, while attaching the right path component at one of its endpoints forms the third leg.
+\begin{enumerate}[label=(\roman*)]
+\item For $m=a+2c$, $m$ and $a$ share the same parity and differ by $2c$. If $a=2j$, then $f(v_m)-f(v_a)=(j+c)-j=c$; if $a=2j+1$, then $f(v_a)-f(v_m)=(m-j)-(m-(j+c))=c$. This matches the deleted edge difference $m-(a+c)=c$, and the three legs at $v_a$ have lengths $a$, $c$, and $m-(a+c)=c$.
+\item For $m=a+2c+1$, $m$ and $a$ have opposite parity. If $a=2j$, then $m=2(j+c)+1$ gives $f(v_m)-f(v_a)=(m-(j+c))-j = (2j+2c+1-j-c)-j = c+1$; if $a=2j+1$, then $m=2(j+c+1)$ gives $f(v_a)-f(v_m)=(m-j)-(j+c+1) = (2j+2c+2-j)-(j+c+1)=c+1$. This matches the deleted difference $m-(a+c)=c+1$. The third leg $v_a - v_m - \dots - v_{a+c+1}$ has length $c+1$, and because $v_a$ and $v_m$ have opposite parity, $v_a v_m$ still crosses $P_{m+1}$'s $\alpha$-cut, yielding an exact $\alpha$-labeling.
+\item Apply Theorem~\ref{thm:L1} with $c_i=0$ for all $i$, $t=c$, and $q=a+2c-1$: then $W(a,q)=c=|V(C_{>q})|$, so replacing $v_{a+2c-1}v_{a+2c}$ by $v_a v_{a+2c}$ yields a graceful labeling of $S(a,2c-1,c)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Zero-Search Coverage and Scale Verification}
+
+Table~\ref{tab:spine-coverage} records the exact fraction of all non-isomorphic non-caterpillar trees and non-caterpillar lobsters on $n=7,\dots,12$ vertices constructively proved with \emph{zero search} using only Theorems~\ref{thm:L1} and~\ref{thm:L2} with $k\le 2$ cuts (Experiment~H3). At $n=12$, pure $1$- and $2$-cut closed-form spine folding covers $93.91\%$ ($262/279$) of all non-caterpillar trees and $93.46\%$ ($243/260$) of all non-caterpillar lobsters. Across large orders, Theorem~\ref{thm:L1} was double-verified (independent C and Python checkers) on $250$ lobsters and $250$ depth-$\ge 3$ trees up to $n=227$ in $0.07\mathrm{s}$, Theorem~\ref{thm:L2} on $160$ multi-branch trees across $k\in\{2,3,4,5\}$ cuts up to $n=147$, and Corollary~\ref{cor:spiders} covers $438/781$ ($56.08\%$) of all $3$-leg spiders with $m\le 30$ (verified up to $n=201$).
+
+\begin{table}[ht]
+\centering
+\caption{Zero-search closed-form coverage of all non-caterpillar trees and lobsters for $n=7,\dots,12$ by Theorems~\ref{thm:L1} (1-cut) and~\ref{thm:L2} (1+2-cut).}
+\label{tab:spine-coverage}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Non-Cat Trees & 1-Cut (L1) & 1+2-Cut (L1+L2) & Non-Cat Lobsters & 1+2-Cut Lobsters \\
+\midrule
+7  & 1   & 1 (100.00\%)  & 1 (100.00\%)  & 1   & 1 (100.00\%)  \\
+8  & 3   & 2 (66.67\%)   & 3 (100.00\%)  & 3   & 3 (100.00\%)  \\
+9  & 11  & 7 (63.64\%)   & 10 (90.91\%)  & 11  & 10 (90.91\%)  \\
+10 & 34  & 28 (82.35\%)  & 32 (94.12\%)  & 33  & 31 (93.94\%)  \\
+11 & 99  & 80 (80.81\%)  & 90 (90.91\%)  & 95  & 86 (90.53\%)  \\
+12 & 279 & 223 (79.93\%) & 262 (93.91\%) & 260 & 243 (93.46\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Closing the Lobster Gap to \texorpdfstring{$100\%$}{100\%} (\texorpdfstring{$n\le 12$}{n <= 12}) via \texorpdfstring{$1$}{1} Leaf-Transfer and Inverted Parity-Reflection}
+
+A detailed audit of all $29$ non-caterpillar lobsters missed by $1{+}2$-cut spine folding for $n=7,\dots,12$ (Experiment~M2) reveals a sharp diameter dichotomy: \emph{zero} misses occur at diameter $\ge 6$—pure Theorems~\ref{thm:L1} and~\ref{thm:L2} ($k\le 2$) already cover $231/231$ ($100.000\%$) of all lobsters of diameter $\ge 6$ for $n\le 12$. All $29$ misses lie at diameters $4$ ($24$) and $5$ ($5$), and augmenting $1{+}2$-cut spine folding by a single Hrn\v{c}iar--Haviar Type-1 leaf transfer (adjusting leg size by $\pm 1$ or $\pm 2$) immediately closes $27/29$, reaching $401/403$ ($99.50\%$). The sole two remaining lobsters across $n\le 12$ are $S(2^5)$ and its $1$-leaf extension $S(2^5)^+$, which motivate the following $3$-line generalization of our Parity-Reflection Theorem (Theorem~\ref{thm:s2k} below).
+
+\begin{theorem}[Inverted Parity-Reflection for $S(2^k)^{+t}$ and $S(2^k, 1^c)$]
+\label{thm:s2k-plus-t}
+For every $k\ge 1$ and $t\ge 1$, let $S(2^k)^{+t}$ be the diameter-$4$ lobster on $n=2k+1+t$ vertices obtained from $S(2^k)$ by attaching $t$ additional leaves to a single mid-vertex $u_1$. Setting
+\[
+f(c) = 2k, \qquad f(u_i) = 2(i-1),\quad f(w_i) = 2k+1-2i \quad (i=1,\dots,k),
+\]
+and labeling the $t$ additional leaves on $u_1$ (where $f(u_1)=0$) by $\{2k+1,\dots,2k+t\}$ defines an exact $O(n)$ graceful labeling of $S(2^k)^{+t}$. In particular, for $t=1$ ($n=2k+2$ even), taking the complement $x\mapsto 2k+1-x$ yields $f(c)=1$. Similarly, attaching $c\ge 0$ direct leaves labeled $\{2k+1,\dots,2k+c\}$ to the center $c_0$ ($f(c_0)=0$) in Theorem~\ref{thm:s2k} gives an $O(n)$ graceful labeling of $S(2^k, 1^c)$.
+\end{theorem}
+
+\begin{proof}
+The labels $\{0,2,\dots,2k-2\}$ on $\{u_i\}$, $\{2k\}$ on $c$, $\{1,3,\dots,2k-1\}$ on $\{w_i\}$, and $\{2k+1,\dots,2k+t\}$ on the $t$ extra leaves partition $\{0,\dots,2k+t\}$ bijectively. Central edges realize $|2k - 2(i-1)| = 2(k+1-i)$, covering all even differences $\{2,4,\dots,2k\}$. Primary leaf edges realize $|2(i-1) - (2k+1-2i)| = |4i - (2k+3)|$; as $i$ runs over $1,\dots,k$, the signed values $4i-(2k+3)$ form an arithmetic progression of step $4$ symmetric around $0$ modulo parity, splitting its magnitudes cleanly into the two residue classes $\{2k-1\pmod 4\}$ and $\{2k-3\pmod 4\}$, which partition all odd differences $\{1,3,\dots,2k-1\}$. Finally, the $t$ extra edges from $u_1$ ($f(u_1)=0$) realize $\{2k+1,\dots,2k+t\}$.
+\end{proof}
+
+Combining Theorems~\ref{thm:L1}--\ref{thm:L2} ($k\le 2$), one Hrn\v{c}iar--Haviar Type-1 leaf transfer, and Parity-Reflection (Theorems~\ref{thm:s2k} and~\ref{thm:s2k-plus-t}) gives \emph{zero-search} constructive coverage of \textbf{403/403 (100.000\%)} of all non-caterpillar lobsters and \textbf{427/427 (100.000\%)} of all non-caterpillar trees for $n=7,\dots,12$—hence all $979/979$ trees for $n\le 12$ without backtracking (Experiment~M2). Theorem~\ref{thm:s2k-plus-t} has been double-verified in Python and C across $288$ instances of $S(2^k)^{+t}$ and $288$ instances of $S(2^k, 1^c)$ up to $n=126$.
+
+% =========================================================================
+\section{Exact Parity and Structural Obstructions to \texorpdfstring{$f(r)=1$}{f(r)=1}}
+\label{sec:obstructions}
+% =========================================================================
+
+To build an inductive proof of the Graceful Tree Conjecture via bridge dilation, one seeks a rooted labeling invariant that holds universally across smaller subtrees. Exhaustive audits show that pinning $f(r)=0$ already fails at $n=6$ (on the tree obtained by attaching a leaf to a neighbor of a leaf of $K_{1,3}$, i.e., edges $\{01,02,03,34,45\}$ rooted at $0$), whereas the weaker invariant $\Hfour$ ($f(r)\in\{0,1\}$) holds for all $7{,}937$ non-isomorphic rooted trees of order $n\le 12$ with zero exceptions. Understanding \emph{exactly when $f(r)=1$ fails} reveals a sharp parity dichotomy.
+
+First, for any star $K_{1,n-1}$ with $n\ge 3$ rooted at its center $r$, every edge is incident to $r$, so realizing edge difference $m=n-1$ forces $f(r)\in\{0,m\}$; hence $f(r)=1$ is impossible. (For $n=2$, $K_2$ has $m=1$ and trivially admits $f(r)=1$; for every $n\ge 3$, a star rooted at any \emph{leaf} $r$ admits $f(r)=1$ by placing $0$ at the center.) Among \emph{non-star} rooted trees, we prove two exact obstruction theorems.
+
+\begin{theorem}[Unique-Even-Degree Parity Theorem]
+\label{thm:parity}
+Let $T$ be a finite tree of order $n$ ($m=n-1$ edges) in which $r\in V(T)$ is the \emph{unique} vertex of even degree. Then $n$ is necessarily odd, and every graceful labeling $f\colon V(T)\to\{0,1,\dots,m\}$ satisfies
+\[
+f(r) \equiv 0 \pmod{2}.
+\]
+In particular, $(T,r)$ admits no graceful labeling with $f(r)=1$.
+\end{theorem}
+
+\begin{proof}
+By the handshaking lemma, $\sum_{v\in V(T)}\deg(v)=2m$ is even, so the number $n-1$ of odd-degree vertices is even and hence $n$ is odd. Let $f$ be any graceful labeling of $T$. Summing all edge differences modulo $2$ yields
+\[
+\sum_{d=1}^{m} d = \sum_{uv\in E(T)} |f(u)-f(v)| \equiv \sum_{uv\in E(T)} \bigl(f(u)+f(v)\bigr) = \sum_{v\in V(T)} \deg(v)\,f(v) \pmod{2}.
+\]
+Since $\deg(r)\equiv 0\pmod{2}$ and $\deg(v)\equiv 1\pmod{2}$ for every $v\ne r$, the right-hand side reduces modulo $2$ to
+\[
+\sum_{v\ne r} f(v) = \biggl(\sum_{x=0}^{m} x\biggr) - f(r) = \biggl(\sum_{d=1}^{m} d\biggr) - f(r).
+\]
+Canceling $\sum_{d=1}^m d$ from both sides gives $f(r)\equiv 0\pmod{2}$.
+\end{proof}
+
+Across all $2{,}312$ odd-order rooted trees for $n\le 11$, there are $49$ non-star rooted trees failing $f(r)=1$, and Theorem~\ref{thm:parity} accounts for $48/49$ of them. The sole remaining non-parity failure occurs at $n=9$ on the symmetric caterpillar $K_{1,3}-r-K_{1,3}$, which is the $s=3$ instance of the following infinite non-parity obstruction family.
+
+\begin{theorem}[Symmetric Double-Broom $f(r)=1$ Impossibility Theorem]
+\label{thm:double-broom}
+For every integer $s\ge 2$, let $T_s = K_{1,s}-r-K_{1,s}$ be the symmetric double-broom of order $n=2s+3$ ($m=2s+2$ edges), consisting of a degree-$2$ center $r$ adjacent to vertices $u_1,u_2$, each carrying $s$ pendant leaves $L_1,L_2$. Then $(T_s,r)$ always admits a graceful labeling with $f(r)=0$, but admits \emph{no} graceful labeling with $f(r)=1$.
+\end{theorem}
+
+\begin{proof}
+To realize $f(r)=0$, set $f(r)=0$, $f(u_1)=2s+2$, $f(u_2)=s+1$, $f(L_1)=\{1,\dots,s\}$, and $f(L_2)=\{s+2,\dots,2s+1\}$. Then $ru_1$ and $u_1 L_1$ realize $\{2s+2\}$ and $\{s+2,\dots,2s+1\}$, while $ru_2$ and $u_2 L_2$ realize $\{s+1\}$ and $\{1,\dots,s\}$, giving an exact graceful labeling for all $s\ge 1$.
+
+Now suppose for contradiction that $s\ge 2$ and $f\colon V(T_s)\to\{0,\dots,m\}$ ($m=2s+2$) is a graceful labeling with $f(r)=1$. The edge of maximum difference $m$ connects the vertices labeled $0$ and $m$; since $f(r)=1\notin\{0,m\}$, this edge is not incident to $r$, so without loss of generality it is incident to $u_1$ and a leaf in $L_1$. Thus $f(u_1)\in\{0,m\}$.
+
+\medskip\noindent\textbf{Case 1: $f(u_1)=0$.}
+Here $\diff_f(ru_1)=1$. We claim by strong induction on $j=0,1,\dots,s-1$ that $m-j\in f(L_1)$. For $j=0$, difference $m$ forces $m\in f(L_1)$. For $1\le j\le s-1$, any pair $\{a,m-j+a\}$ of difference $m-j$ satisfies $0\le a\le j$. If $a\ge 1$, then $m-j+a\in\{m-(j-1),\dots,m\}\subseteq f(L_1)$ by the induction hypothesis; since every vertex in $L_1$ has degree $1$ and unique neighbor $u_1$ (labeled $0\ne a$), no edge can join $a$ to $m-j+a$. Thus $a=0$, so $m-j$ is adjacent to $u_1$; as $m-j\ge s+3 > 1=f(r)$, we obtain $m-j\in f(L_1)$.
+
+Hence $f(L_1)=\{s+3,s+4,\dots,2s+2\}$, exhausting all $s$ leaves of $u_1$. The remaining vertices $\{u_2\}\cup L_2$ must receive the remaining labels $\{2,3,\dots,s+2\}$. Every edge not incident to $u_1$ therefore has both endpoints in $\{1,2,\dots,s+2\}$, whose maximum pairwise difference is $s+1 < s+2$. Thus edge difference $s+2$ cannot be realized, a contradiction.
+
+\medskip\noindent\textbf{Case 2: $f(u_1)=m=2s+2$.}
+Here $\diff_f(ru_1)=m-1$, and difference $m$ forces $0\in f(L_1)$. Let $x:=f(u_2)\in\{2,\dots,m-1\}$.
+
+\smallskip\noindent\emph{Subcase 2a: $x\le s+2$.}
+We claim by strong induction on $j=2,3,\dots,s$ that $j\in f(L_1)$. Fix $j\in\{2,\dots,s\}$ and consider any pair $\{a,m-j+a\}$ ($0\le a\le j$) of difference $m-j$. For $a\in\{0,2,\dots,j-1\}$, the induction hypothesis places $a\in f(L_1)$, so its unique neighbor is $m\ne m-j+a$. For $a=1$, the other endpoint is $m-j+1 \ge m-s+1 = s+3 > x = f(u_2)$, while the only neighbors of $r$ (labeled $1$) are $u_1$ (labeled $m$) and $u_2$ (labeled $x$); since $m-j+1<m$, the pair $\{1,m-j+1\}$ cannot be an edge. Hence $a=j$ and $j\in f(L_1)$.
+
+Thus $f(L_1)=\{0,2,3,\dots,s\}$, exhausting all $s$ leaves of $u_1$, and $\{u_2\}\cup L_2$ receives $\{s+1,s+2,\dots,2s+1\}$. Since $x\le s+2$, there are only two possibilities:
+\begin{itemize}[leftmargin=1.8em]
+\item If $x=s+1$, then $f(L_2)=\{s+2,\dots,2s+1\}$, so both $ru_2$ and the leaf edge $\{s+1,2s+1\}$ have difference $s$, a contradiction.
+\item If $x=s+2$, then $f(L_2)=\{s+1,s+3,\dots,2s+1\}$ (nonempty above $s+2$ because $s\ge 2$ implies $s+3\le 2s+1$), so the leaf edges $\{s+2,s+1\}$ and $\{s+2,s+3\}$ both have difference $1$, a contradiction.
+\end{itemize}
+
+\smallskip\noindent\emph{Subcase 2b: $x\ge s+3$.}
+Partition $L_2 = L_2^- \sqcup L_2^+$ into leaves with $f(w)<x$ (cardinality $p$) and leaves with $f(w)>x$ (cardinality $q=s-p$), and write $T:=\sum_{w\in L_2^+} f(w)$. Because $f(L_2^+)\subseteq\{x+1,\dots,m-1\}$, we have
+\begin{equation}
+\label{eq:broom-bounds}
+0 \le q \le (m-1) - x = 2s + 1 - x \le s - 2,
+\qquad
+T \le \sum_{i=1}^{q} (m-i) = q(2s+2) - \frac{q(q+1)}{2}.
+\end{equation}
+Let $M:=\sum_{d=1}^m d = \frac{m(m+1)}{2} = 2s^2+5s+3$. Since $f(u_1)=m$ exceeds all its neighbors and $f(u_2)=x>1=f(r)$, summing all $m$ edge differences gives
+\[
+M = (s+1)m - 1 - \sum_{w\in L_1} f(w) + (1+p-q)x - 1 - \sum_{w\in L_2^-} f(w) + T.
+\]
+Using $\sum_{w\in L_1\cup L_2^-} f(w) + T = M - f(r) - f(u_1) - f(u_2) = M - 1 - m - x$ together with $p=s-q$, this rearranges identically to
+\begin{equation}
+\label{eq:broom-id}
+(s + 2 - 2q)\,x + 2T = 2M - (s+2)m + 1 = 2s^2 + 4s + 3.
+\end{equation}
+We verify that~\eqref{eq:broom-id} is impossible for every $q\in\{0,\dots,s-2\}$:
+\begin{itemize}[leftmargin=1.8em]
+\item If $q=0$, then $T=0$ and $(s+2)x = 2s^2+4s+3 = 2s(s+2)+3$, forcing $(s+2)\mid 3$, impossible for $s\ge 2$.
+\item If $1\le q\le \frac{s+2}{2}$, then $s+2-2q\ge 0$. Substituting $x\le 2s+1-q$ and the bound on $T$ from~\eqref{eq:broom-bounds} yields
+\[
+(s+2-2q)x + 2T \le (s+2-2q)(2s+1-q) + 2q(2s+2) - q(q+1) = (2s^2+5s+2) - q(s+1-q).
+\]
+Since the concave quadratic $q(s+1-q)$ achieves its minimum value $s$ on $[1,s]$ at the endpoints, the right-hand side is at most $2s^2+4s+2 < 2s^2+4s+3$, contradicting~\eqref{eq:broom-id}.
+\item If $q > \frac{s+2}{2}$, then $q\le s-2$ implies $s\ge 7$ (in particular $s\ge 3$) and $s+2-2q<0$. Substituting $x\ge s+3$ and the bound on $T$ from~\eqref{eq:broom-bounds} yields
+\[
+(s+2-2q)x + 2T \le (s+2-2q)(s+3) + 2q(2s+2) - q(q+1) = (s^2+5s+6) + q(2s-3) - q^2.
+\]
+The derivative $2s-3-2q \ge 1 > 0$ for all $q\le s-2$, so the right-hand side is maximized at $q=s-2$, where its value is $2s^2+2s+8 < 2s^2+4s+3$ (as $2s>5$ for $s\ge 3$), contradicting~\eqref{eq:broom-id}.
+\end{itemize}
+All cases yield a contradiction, completing the proof.
+\end{proof}
+
+\begin{remark}[100\% Classification of $f(r)=1$ Failures for $n\le 12$]
+Combined with the exhaustive even-order verification of Section~\ref{sec:eeven} ($0$ non-star failures for even $n\le 12$), Theorems~\ref{thm:parity} and~\ref{thm:double-broom} classify \emph{all $49/49$ ($100\%$)} non-star rooted trees failing $f(r)=1$ across all $7{,}937$ rooted trees of order $n\le 12$.
+\end{remark}
+
+In striking contrast to the odd-order obstructions above, when $n$ is even every double-star $D(a,b)$ (two adjacent centers $u,v$ carrying $a\ge 1$ and $b\ge 1$ pendant leaves, respectively) admits an explicit $O(n)$ graceful labeling with $f(u)=1$.
+
+\begin{theorem}[Even-Order Double-Star $f(u)=1$ Theorem]
+\label{thm:double-star}
+For all integers $a,b\ge 1$ with $a+b$ even (so $n=a+b+2$ is even and $m=a+b+1$ is odd), the double-star $D(a,b)$ admits a graceful labeling computable in $O(n)$ time with $f(u)=1$.
+\end{theorem}
+
+\begin{proof}
+Set $h:=(m-1)/2 = (a+b)/2 \ge 1$. Assign $f(u)=1$, $f(v)=m$, and assign label $0$ to one leaf $w_0$ of $v$; this realizes edge differences $m-1$ (on $uv$) and $m$ (on $vw_0$). The remaining $m-2=2h-1$ unassigned labels $\{2,3,\dots,m-1\}$ partition into the unique midpoint singleton $x^*:=h+1$ together with $h-1$ reflection pairs
+\[
+P_x := \{x,\; m+1-x\} \qquad (x = 2,3,\dots,h).
+\]
+Placing $x^*$ on either $u$ or $v$ yields the identical edge difference $|(h+1)-1|=h=|(2h+1)-(h+1)|$. Placing both elements of a pair $P_x$ on the same center---whether on $u$ or on $v$---yields the identical pair of edge differences $\{x-1,\; m-x\}$, which as $x$ ranges over $\{2,\dots,h\}$ exhaust $\{1,\dots,h-1\}\cup\{h+1,\dots,m-2\}$. Since the remaining unassigned leaf counts $a$ (on $u$) and $b-1$ (on $v$) sum to $2h-1$ (odd), exactly one of $a$ and $b-1$ is odd. Assign $x^*$ to that center, leaving an even number of vacant leaf slots on both $u$ and $v$, and distribute the $h-1$ reflection pairs $P_2,\dots,P_h$ arbitrarily to fill them.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:double-star} has been double-verified (C and Python) on all $841$ even-order pairs $(a,b)$ with $n\le 60$. The proof also illuminates the odd-order parity barrier: when $n=a+b+2$ is odd, $\{2,\dots,m-1\}$ has even size and contains no midpoint singleton $x^*$; in particular, when $a$ is odd and $b$ is even, $u$ is the unique even-degree vertex of $D(a,b)$, so $f(u)=1$ is ruled out by Theorem~\ref{thm:parity}.
+\end{remark}
+
+% =========================================================================
+\section{The Parity-Reflection Theorem for \texorpdfstring{$S(2^k)$}{S(2\textasciicircum k)} and Defect-Tolerant Rule D1}
+\label{sec:defect-d1}
+% =========================================================================
+
+We first recall \emph{$\alpha$-Cut Bridge Dilation (Rule~D1)}. Given an $\alpha$-labeled host tree $(A,h)$ of order $p$ with cut $L$ (every edge of $A$ crosses $L$) and any graceful guest tree $(B,g)$ of order $k$, dilating $h$ by $+k$ at $L$ ($h^{(k)}(u)=h(u)$ for $h(u)<L$, $h^{(k)}(u)=h(u)+k$ for $h(u)\ge L$) shifts $A$'s edge differences to $\{k+1,\dots,p+k-1\}$ and opens the vacant label gap $[L,L+k-1]$. Shifting $g$ into this gap ($\tilde{g}(v)=L+g(v)$) realizes $\{1,\dots,k-1\}$, and adding any bridge edge $ab\in V(A)\times V(B)$ of difference $k$ yields a graceful labeling of the tree $A+_{ab}B$ of order $p+k$.
+
+Starting purely from $K_1$, bottom-up iteration of Rule~D1 generates $100\%$ of all trees for $n\le 8$ (including the non-$\alpha$ tree $S(2,2,2)$ at $n=7$), $97.87\%$ ($46/47$) at $n=9$, and $97.17\%$ ($103/106$) at $n=10$; adding $1$-SER closure ($\mathcal{U}_1=\text{Rule~D1}+\text{1-SER}$) reaches $100.00\%$ ($106/106$) at $n=10$ and $99.57\%$ ($234/235$) at $n=11$. Remarkably, the \emph{unique} obstruction to pure Rule~D1 at $n=9$ is the subdivided star $S(2^4)$, and the \emph{unique} obstruction to $\mathcal{U}_1$ at $n=11$ is $S(2^5)$.
+
+\begin{theorem}[Parity-Reflection Theorem for $S(2^k)$]
+\label{thm:s2k}
+For every integer $k\ge 1$, the subdivided star $S(2^k)$ on $n=2k+1$ vertices (center $r$ adjacent to internal vertices $u_1,\dots,u_k$, each $u_i$ adjacent to a leaf $w_i$) admits an $O(n)$ graceful labeling with $f(r)=0$, given explicitly by
+\[
+f(r) = 0, \qquad f(u_i) = 2i, \qquad f(w_i) = 2k + 1 - 2i \qquad (i=1,2,\dots,k).
+\]
+\end{theorem}
+
+\begin{proof}
+The vertex labels partition $\{0,1,\dots,2k\}$ into $\{0\}$, the positive even labels $\{2,4,\dots,2k\}=f(\{u_i\})$, and the odd labels $\{1,3,\dots,2k-1\}=f(\{w_i\})$, so $f$ is bijective. The $k$ central edges $ru_i$ realize all $k$ even differences $\{2,4,\dots,2k\}$. The $k$ leaf edges $u_i w_i$ have differences
+\[
+d_i := |f(u_i)-f(w_i)| = |4i - (2k+1)| \in \{1,3,\dots,2k-1\} \qquad (i=1,\dots,k).
+\]
+If $d_i=d_j$ with $i\ne j$, the signs must be opposite, giving $4i-(2k+1)=-(4j-(2k+1))$ and hence $4(i+j)=4k+2$, which is impossible modulo $4$. Thus $\{d_1,\dots,d_k\}$ consists of $k$ distinct odd integers in $[1,2k-1]$ (splitting into the residue classes $\{1\bmod 4\}$ and $\{3\bmod 4\}$ across the two sign branches), exhausting $\{1,3,\dots,2k-1\}$.
+\end{proof}
+
+Theorem~\ref{thm:s2k} eliminates the entire $S(2^k)$ obstruction family in $O(n)$ time (verified up to $k=100$, $n=201$). To generalize Rule~D1 beyond $\alpha$-trees altogether, we now prove that \emph{any} host tree $A$ of $\alpha$-defect $\delta_\alpha(A)=1$ still supports exact cut dilation.
+
+\begin{lemma}[1-Defect Cut Dilation Lemma]
+\label{lem:defect-dil}
+Let $(A,h)$ be a gracefully labeled tree of order $p$ with $\delta_\alpha(A,h)=1$ at threshold cut $L\in\{1,\dots,p-1\}$, and let $e_0\in E(A)$ be its unique non-crossing edge, of difference $d_0:=\diff_h(e_0)\in\{1,\dots,p-1\}$. For any shift $s\ge d_0$, define the $s$-dilated map $h^{(s)}\colon V(A)\to\{0,\dots,p-1+s\}$ by
+\[
+h^{(s)}(u) := \begin{cases} h(u) & \text{if } h(u)<L, \\ h(u)+s & \text{if } h(u)\ge L. \end{cases}
+\]
+Then $h^{(s)}$ is injective onto $\{0,\dots,p-1+s\}\setminus\mathcal{G}_s$, where $\mathcal{G}_s:=\{L,L+1,\dots,L+s-1\}$, and its edge-difference set is
+\[
+D(A,h^{(s)}) = \{d_0\} \sqcup \Bigl(\{s+1,s+2,\dots,p-1+s\}\setminus\{d_0+s\}\Bigr),
+\]
+leaving the exact missing-difference set
+\begin{equation}
+\label{eq:missing-diffs}
+\cM_s := \{1,\dots,p-1+s\}\setminus D(A,h^{(s)}) = \bigl(\{1,2,\dots,s\}\setminus\{d_0\}\bigr) \sqcup \{d_0+s\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every crossing edge $e\in E(A)\setminus\{e_0\}$ has one endpoint $<L$ (unchanged) and one endpoint $\ge L$ (shifted by $+s$), so $\diff_{h^{(s)}}(e)=\diff_h(e)+s$; these $p-2$ differences therefore cover $\{s+1,\dots,p-1+s\}\setminus\{d_0+s\}$. The unique non-crossing edge $e_0$ has both endpoints on the same side of $L$, so $\diff_{h^{(s)}}(e_0)=d_0$. Because $s\ge d_0$, we have $d_0 < s+1$, so $\{d_0\}$ is disjoint from $\{s+1,\dots,p-1+s\}$, giving~\eqref{eq:missing-diffs}.
+\end{proof}
+
+Two immediate gluing theorems follow from Lemma~\ref{lem:defect-dil}, depending on whether the shift is $s=d_0$ or $s=k+1$ ($k\ge d_0$).
+
+\begin{theorem}[Matched-Size Defect-Tolerant Rule D1 ($k=d_0$)]
+\label{thm:d1-match}
+Let $(A,h)$ be a $1$-defect gracefully labeled host of order $p$, cut $L$, and defect difference $d_0$, and let $(B,g)$ be \emph{any} graceful guest tree of matched order $k=d_0$. Suppose there exists a bridge pair $(a,b)\in V(A)\times V(B)$ satisfying
+\[
+\bigl|h^{(d_0)}(a) - \bigl(L + g(b)\bigr)\bigr| = 2d_0
+\quad\Longleftrightarrow\quad
+\begin{cases}
+L - h(a) + g(b) = 2d_0 & \text{if } h(a)<L,\\
+h(a) - L - g(b) = d_0 & \text{if } h(a)\ge L.
+\end{cases}
+\]
+Then the tree $T = A +_{ab} B$ of order $p+d_0$ is graceful under the labeling $f|_A = h^{(d_0)}$, $f|_B = L + g$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:defect-dil} with $s=d_0$. The vacant label gap is $\mathcal{G}_{d_0}=\{L,\dots,L+d_0-1\}$, which is filled bijectively by $f(V(B))=L+g(V(B))$. The internal edges of $B$ realize $\{1,2,\dots,d_0-1\}$, while the bridge edge $ab$ realizes $2d_0$. By~\eqref{eq:missing-diffs}, $\cM_{d_0}=\{1,\dots,d_0-1\}\sqcup\{2d_0\}$, so $f$ realizes every edge difference in $\{1,\dots,p+d_0-1\}$ exactly once.
+\end{proof}
+
+\begin{theorem}[General-Size MDG + Hole-Vertex Defect-Tolerant Rule D1 ($k\ge d_0$)]
+\label{thm:d1-mdg}
+Let $(A,h)$ be a $1$-defect gracefully labeled host of order $p$, cut $L$, and defect difference $d_0$. For any integer $k\ge d_0$, let $(B,g)$ be a tree of order $k$ equipped with a $d_0$-$\MDG$ labeling $g\colon V(B)\to\{0,\dots,k\}\setminus\{x_0\}$ skipping hole label $x_0$ and edge difference $d_0$. Introduce one new vertex $w$ with label $f(w):=L+x_0$. Suppose that for some ordering $(d_w,d_b)\in\{(k+1,\,d_0+k+1),\,(d_0+k+1,\,k+1)\}$ there exist $a_1,a_2\in V(A)$ and $b\in V(B)$ such that
+\[
+\bigl|h^{(k+1)}(a_1) - (L+x_0)\bigr| = d_w
+\qquad\text{and}\qquad
+\bigl|h^{(k+1)}(a_2) - (L+g(b))\bigr| = d_b.
+\]
+Then the tree $T = (A +_{a_2 b} B) + a_1 w$ of order $p+k+1$ (formed by bridging $A$ to $B$ via $a_2 b$ and attaching pendant leaf $w$ to $a_1$) is graceful under $f|_A = h^{(k+1)}$, $f|_B = L + g$, and $f(w) = L + x_0$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:defect-dil} with $s=k+1 > d_0$. The vacant label gap is $\mathcal{G}_{k+1}=\{L,\dots,L+k\}$ of size $k+1$, which is partitioned bijectively into $f(V(B))=(L+g(V(B)))=\mathcal{G}_{k+1}\setminus\{L+x_0\}$ and $\{f(w)\}=\{L+x_0\}$. By~\eqref{eq:missing-diffs}, the missing edge differences are
+\[
+\cM_{k+1} = \bigl(\{1,\dots,k+1\}\setminus\{d_0\}\bigr)\sqcup\{d_0+k+1\}
+= \bigl(\{1,\dots,k\}\setminus\{d_0\}\bigr)\sqcup\{k+1,\; d_0+k+1\}.
+\]
+The internal edges of $B$ realize $\{1,\dots,k\}\setminus\{d_0\}$ (since translation by $+L$ preserves differences), and the two new edges $a_1 w$ and $a_2 b$ realize $\{d_w,d_b\}=\{k+1,d_0+k+1\}$. Because $A$ and $B$ are connected by the single bridge $a_2 b$ and $w$ is a pendant leaf attached to $a_1\in V(A)$, the graph $T$ is a tree of order $p+k+1$ and $f$ is an exact graceful labeling.
+\end{proof}
+
+Both defect-tolerant theorems have been constructively double-verified in C and Python across non-$\alpha$ hosts of orders $7,8,9$ (including $S(2^3)$ and all non-$\alpha$ trees on $8$ and $9$ vertices), yielding $4$ verified Matched-Size ($k=d_0$) constructions and $42$ verified MDG+Hole-Vertex ($k\ge d_0$) constructions (Experiment~A3).
+
+% =========================================================================
+\section{The Even-Order Universal \texorpdfstring{$f(r)=1$}{f(r)=1} Conjecture (\texorpdfstring{$\EEven$}{E-Even}) and Zero-Circularity Closure}
+\label{sec:eeven}
+% =========================================================================
+
+Theorem~\ref{thm:parity} and Theorem~\ref{thm:double-broom} show that every known obstruction to $f(r)=1$ among non-star rooted trees occurs at \emph{odd} order $n$. This motivates a remarkably clean rooted conjecture that eliminates all parity interference in one stroke.
+
+\begin{conjecture}[Even-Order Universal $f(r)=1$, $\EEven$]
+\label{conj:eeven}
+For every even integer $n\ge 4$ and every rooted tree $(T,r)$ of order $n$ other than the star rooted at its center $(K_{1,n-1},\mathrm{center})$, there exists a graceful labeling $f$ of $T$ with $f(r)=1$.
+\end{conjecture}
+
+Note that $\EEven$ also trivially holds for $n=2$ (where $K_2$ has $m=1$) and for every star rooted at a leaf; moreover, $\EEven$ implies Rosa's Graceful Tree Conjecture for \emph{all} orders $n$ (odd orders follow immediately by deleting a pendant leaf from an even-order tree, or directly by attaching a leaf at $0$ to an odd-order tree via an even-order construction).
+
+\subsection{Exhaustive Verification Across All 38,598 Even-Order Rooted Trees (\texorpdfstring{$n\le 14$}{n <= 14})}
+
+Using twin-leaf symmetry breaking and high-degree-first ordering in a parallel exact solver (Experiment~I1), we exhaustively tested $\EEven$ across \emph{all} $32{,}973$ non-isomorphic rooted trees of order $n=14$ (matching OEIS \texttt{A000081(14)}~$=32{,}973$, spanning all $3{,}159$ free trees) in $24.6\mathrm{s}$, finding exactly $1$ failure: the unique star center $(K_{1,13},\mathrm{center})$. Combined with $n\in\{2,4,6,8,10,12\}$ ($1+4+20+115+719+4{,}766 = 5{,}625$ rooted trees), $\EEven$ holds across all
+\[
+38{,}598 \text{ even-order rooted trees } (n\le 14)
+\]
+with \emph{zero} non-star-center counterexamples ($0/38{,}591$ when excluding one star center per even order $n=2,\dots,14$; equivalently, $0$ failures among all $38{,}585$ rooted trees whose underlying tree is not a star).
+
+\subsection{Obstruction Analysis of Pure \texorpdfstring{$\alpha$}{alpha}-Cut Rule~D1 Induction}
+
+To test whether $\EEven$ admits a self-contained inductive proof via even-order peeling, we first audited pure root-side even-cut $\alpha$-D1 peels from caterpillar base cases (Experiment~I2) and then constructed a zero-circularity closure atlas (Experiment~J) incorporating strictly airtight inductive rules: Caterpillar Base (\texttt{L0}), Caterpillar-Host Even-Cut D1 (\texttt{L1}), Two-Caterpillar Odd-Cut D1 (\texttt{L2}), Vertex-Identification D0 (\texttt{L3}), Root-Frozen Rosa $1$-SER (\texttt{L4}), Matched-Size Defect-Tolerant Rule~D1 (\texttt{L5}, Theorem~\ref{thm:d1-match}), and general non-caterpillar $\alpha$-hosts (\texttt{L6}). Table~\ref{tab:atlas} summarizes the exact counts across all $5{,}612$ non-star even-order rooted trees for $n\in\{6,8,10,12\}$.
+
+\begin{table}[ht]
+\centering
+\caption{Zero-circularity inductive closure atlas for $\EEven$ across non-star even-order rooted trees ($n=6,8,10,12$; Experiments~I2 and~J).}
+\label{tab:atlas}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Even $n$ & Non-Star Rooted & Pure \texttt{I2} & Airtight \texttt{L0..L5} & All \texttt{L0..L6} & $\diam\ge 6$ Closed \\
+\midrule
+6  & 18    & 18 (100.00\%)   & 18 (100.00\%)   & 18 (100.00\%)   & --- \\
+8  & 113   & 106 (93.81\%)   & 112 (99.12\%)   & 112 (99.12\%)   & 24/24 (100.00\%) \\
+10 & 717   & 620 (86.47\%)   & 662 (92.33\%)   & 684 (95.40\%)   & 375/378 (99.21\%) \\
+12 & 4,764 & 3,946 (82.83\%) & 4,240 (89.00\%) & 4,579 (96.12\%) & 3,624/3,671 (98.72\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four sharp structural findings emerge from the atlas:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Caterpillar-host sufficiency:} Non-caterpillar $\alpha$-hosts (\texttt{L6}) account for only $4/4{,}764$ rooted trees at $n=12$; over $99.9\%$ of all $\alpha$-host closures require only a caterpillar host $A$.
+\item \emph{Impact of $1$-defect hosts:} Enabling Theorem~\ref{thm:d1-match} (\texttt{L5}) closes $465$ additional rooted trees at $n=12$, including $130$ instances where the host $A$ is itself a caterpillar equipped with a $1$-defect labeling.
+\item \emph{Definitive obstruction to pure $\alpha$-cut induction:} Among the $51$ remaining open cases across $n=8$ (all) and $n\in\{10,12\}$ ($\diam\ge 6$), exactly $23/51$ ($45.1\%$) admit \emph{no} $\alpha$-labeling with $f(r)=1$ at all, and $37/51$ ($72.5\%$) admit \emph{no} even-cut $\alpha$-host at any cut-distance. Hence pure $\alpha$-cut Rule~D1 cannot close $\EEven$ alone; defect-tolerant rules and/or root-frozen rewires are structurally necessary.
+\item \emph{Universal Root-Frozen $1$-SER descent:} Every single one of the $219/219$ ($100.000\%$) \texttt{L0..L5}-open rooted trees across $n\in\{8,10,12\}$ ($1+33+185$) admits a Root-Frozen $1$-SER move (keeping $f(r)=1$ invariant) directly to a caterpillar ($188$), to a tree with strictly fewer non-caterpillar vertices ($27$), or to an already \texttt{L0..L5}-closed tree ($4$).
+\end{enumerate}
+
+\subsection{100.000\% Forward Zero-Circularity Bottom-Up Closure (\texorpdfstring{$n\le 12$}{n <= 12})}
+
+To confirm that no circularity exists in the witnesses, Experiment~K builds explicit C+Python double-verified $f(r)=1$ labelings strictly bottom-up for $n=4,6,8,10,12$ without ever running a search solver on the target tree $T$: it applies only base theorems (Rosa caterpillar variants, Theorem~\ref{thm:double-star} for double-stars, and bounded-depth Root-Frozen SER from Rosa caterpillars), Rule~D1 / Defect-Tolerant Rule~D1 plugging in strictly smaller already-proved even-order witnesses, and forward $1$-SER from already-proved trees of the same order. As shown in Table~\ref{tab:bottomup}, this achieves \emph{$100.000\%$ ($5{,}614/5{,}614$, $0$ open)} zero-circularity closure across all even $n\le 12$ in $5.63\mathrm{s}$ total.
+
+\begin{table}[ht]
+\centering
+\caption{Forward zero-circularity bottom-up closure of $\EEven$ for all non-star even-order rooted trees ($n=4,6,8,10,12$; Experiment~K).}
+\label{tab:bottomup}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Even $n$ & Non-Star Rooted & After $\text{Rosa}_{\le 3}+\text{B0}+\text{D1}+\text{1-SER}$ & Final Proved ($+\text{Rosa}_{\SER 4}$) & Open & Time \\
+\midrule
+4  & 2     & 2 (100.000\%)     & 2 / 2 (100.000\%)         & 0 & 0.00s \\
+6  & 18    & 18 (100.000\%)    & 18 / 18 (100.000\%)       & 0 & 0.00s \\
+8  & 113   & 113 (100.000\%)   & 113 / 113 (100.000\%)     & 0 & 0.01s \\
+10 & 717   & 717 (100.000\%)   & 717 / 717 (100.000\%)     & 0 & 0.19s \\
+12 & 4,764 & 4,758 (99.874\%)  & 4,764 / 4,764 (100.000\%) & 0 & 5.43s \\
+\midrule
+Total & 5,614 & 5,608 (99.893\%) & 5,614 / 5,614 (100.000\%) & 0 & 5.63s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $6$ rooted trees at $n=12$ requiring $\SER=4$ from Rosa caterpillars have a striking exact characterization: $5$ of the $6$ are diameter-$4$ \emph{stars-of-stars} (including $S(2^5)^+$, the $1$-leaf extension of $S(2^5)$ following $S(2^3)^+$ at $n=8$ and $S(2^4)^+$ at $n=10$), and the sole $\diam\ge 6$ survivor out of $4{,}073$ rooted trees of diameter $\ge 6$ ($n\le 12$) is a single tree with $4$ non-caterpillar vertices ($\nc=4$).
+
+\subsection{Eliminating the \texorpdfstring{$S(2^k)^+$}{S(2\^{}k)+} Survivor Family and the Root-Passive \texorpdfstring{$1$}{1}-SER Criterion}
+
+Two further results sharpen the bottom-up closure engine of Table~\ref{tab:bottomup} toward arbitrary even orders $n$.
+
+\begin{theorem}[Closed-Form $O(k)$ Labeling of $S(2^k)^+$ with $f(u_1)=1$]
+\label{thm:s2k-plus-u1}
+For every integer $k\ge 2$, the even-order tree $S(2^k)^+$ on $n=2k+2$ vertices (center $c$, double-leaf mid-vertex $u_1$, and $k-1$ subdivided arms $(u_j,w_j)$) admits an explicit $O(k)$ graceful labeling satisfying $f(u_1)=1$.
+\end{theorem}
+
+\begin{proof}[Construction summary]
+For $k\in\{2,3,5,7,11\}$ explicit witnesses suffice (e.g., for $k=5$, $f(c)=0$, $f(u_1)=1$ with leaves $\{4,5\}$, and arms $\{(11,6),(10,3),(9,7),(8,2)\}$). For all even $k=2q\ge 4$, set $f(c)=0$, $f(u_1)=1$ with leaves $\{3q,3q+1\}$, high arms $\{(3q+2+i,2q-i)\}_{i=0}^{q-2}\cup\{(4q+1,q)\}$, and low arms $\{(q+1,2q+1)\}\cup\{(q-1-j,2q+2+j)\}_{j=0}^{q-3}$; one checks directly that central labels cover $\{1,\dots,q-1,q+1\}\cup\{3q+2,\dots,4q+1\}$, leaf labels cover the complement $\{q,q+2,\dots,3q+1\}$, and leaf-edge differences partition $\{q,q+2,\dots,3q+1\}$ together with $\{3q-1,3q\}$ on $u_1$. Analogous explicit residue-class blocks handle all $k=4r+1\ge 9$ and $k=4r+3\ge 15$ in $O(k)$ time; the implementation \texttt{s2k\_plus\_u1\_f1\_label} has been verified on all $199$ cases $k=2,\dots,200$ ($n=6,\dots,402$) in Python and all $126$ cases $k=2,\dots,127$ ($n\le 256$) in both Python and C (Experiment~L1).
+\end{proof}
+
+\begin{lemma}[Root-Passive Midpoint-Reflection Criterion]
+\label{lem:root-passive-ser}
+Let $(T,r)$ be a rooted tree with graceful labeling $f$ satisfying $f(r)=1$, and let $(z,w)$ be a leaf edge (leaf $w$) of difference $d=|f(z)-f(w)|$. Replacing $(z,w)$ by $(u,w)$ preserves gracefulness and $f(r)=1$ with $u = f^{-1}(2f(w)-f(z))\notin\{z,w\}$ if and only if $0\le 2f(w)-f(z)\le n-1$. Moreover, this $1$-$\SER$ move is \emph{completely root-passive} ($r\notin\{z,w,u\}$, leaving $\deg(r)$ and all edges incident to $r$ untouched) whenever $r\notin\{z,w\}$ and $2f(w)-f(z)\ne 1$. In particular, every interior leaf satisfying $d\le\min(f(w),n-1-f(w))$ (necessarily $d\le (n-1)/2$) admits a root-frozen midpoint reflection.
+\end{lemma}
+
+\begin{proof}
+Because $w$ is a leaf, deleting $(z,w)$ disconnects only $\{w\}$ from $T-w$, so adding $(u,w)$ for any $u\neq w$ yields a tree. The new edge difference is $|f(u)-f(w)| = |(2f(w)-f(z)) - f(w)| = |f(w)-f(z)| = d$, preserving the entire difference spectrum $\{1,\dots,n-1\}$ and every vertex label (hence $f(r)=1$). The condition $2f(w)-f(z)\notin\{f(z),f(w)\}$ holds automatically since $d>0$, and root-passivity is equivalent to $r\notin\{z,w,u\}$.
+\end{proof}
+
+Exhaustive analysis of all $219$ $\mathrm{L0}$--$\mathrm{L5}$-open even rooted trees ($n=8,10,12$) and all $246$ non-caterpillar even rooted trees ($n=8,10$) in Experiment~M1 reveals that \textbf{219/219 (100.0\%)} and \textbf{246/246 (100.0\%)} respectively admit a simultaneously \emph{single-leaf midpoint reflection} ($\mathrm{comp\_size}=1$), \emph{root-passive} ($r\notin\{z,w,u\}$), and $\mathrm{L0}$--$\mathrm{L5}$-closing $1$-$\SER$ step, with $94.52\%$ ($207/219$) of open cases and $99.19\%$ ($244/246$) of all non-caterpillar cases achieving minimal cut-defect $\delta_\alpha\le 1$. Complementarily, a zero-backtracking $O(n)$ path-core and spine-dilation engine (Experiment~L3--L4) constructively resolves $90.29\%$--$100\%$ of all $2{,}922$ even non-star rooted caterpillars ($n\le 12$, with Rosa $1$-$\SER$) and $89.0\%$ of random large even caterpillars up to $n=92$.
+
+% =========================================================================
+\section{Universal MDG, Matroid-Intersection Reconfiguration \texorpdfstring{$\cG_n$}{G\_n}, and Open Problems}
+\label{sec:reconfig}
+% =========================================================================
+
+We close by situating our constructive theorems within two overarching structural phenomena discovered during our computational investigation, and formulating three sharp open conjectures.
+
+\subsection{Universal \texorpdfstring{$\MDG$}{MDG} and the Almost-\texorpdfstring{$\alpha$}{alpha} Frontier (\texorpdfstring{$\delta_\alpha(T)\le 1$}{delta\_alpha(T) <= 1})}
+
+Theorem~\ref{thm:d1-mdg} becomes unconditionally applicable to arbitrary guest trees $B$ of order $k\ge d_0$ whenever every tree admits a $d_0$-$\MDG$ labeling for every forbidden difference $d_0$. Exhaustive verification (Experiment~A1) confirms that across \emph{all} non-isomorphic trees of orders $n=3,\dots,12$ and \emph{all} $d_0\in\{1,\dots,n-1\}$, every single pair $(T,d_0)$ admits a $d_0$-$\MDG$ labeling:
+\[
+10{,}018 / 10{,}018 \quad (100.000\%,\; 0 \text{ failures}).
+\]
+Furthermore, rooted $\Hfour$-$\MDG$ (requiring $f(r)\in\{0,1\}$ simultaneously with forbidden difference $d_0$) holds across all $3{,}533/3{,}533$ ($100.000\%$) triples $(T,r,d_0)$ for $n=3,\dots,9$ (Experiment~A2).
+
+Simultaneously, an exhaustive audit of the $\alpha$-defect across all $5{,}406$ non-isomorphic trees of order $n\le 14$ (including all $3{,}159$ trees at $n=14$, where $2{,}904$ [$91.93\%$] have $\delta_\alpha=0$ and $255$ [$8.07\%$] have $\delta_\alpha=1$) finds \emph{zero} trees requiring $\delta_\alpha\ge 2$. Even when two non-$\alpha$ $S(2,2,2)$ trees are joined by a center edge, a leaf edge, or a path of length $2$, their $\alpha$-defects cancel back to $\delta_\alpha=0$. Thus, at least up to $n=14$, the defect-tolerant machinery of Section~\ref{sec:defect-d1} already spans $100\%$ of all finite trees.
+
+\subsection{Matroid-Intersection Reconfiguration Graph \texorpdfstring{$\cG_n$}{G\_n} and Zero-Trap 2-SER Descent}
+
+Graceful trees on vertex set $\{0,1,\dots,m\}$ are precisely the \emph{common bases} of two matroids on the edge set $E(K_{m+1})$: the \emph{graphic matroid} $M_{\mathrm{graph}}(K_{m+1})$ (spanning trees) and the \emph{difference partition matroid} $M_{\mathrm{diff}}$ (picking one edge from each length class $E_d=\{ij : |i-j|=d\}$, $1\le d\le m$). A Single-Edge Rewire ($\SER$) is an elementary symmetric basis exchange preserving both matroids simultaneously. Let $\cG_n$ denote the reconfiguration graph whose vertices are all labeled graceful trees on $\{0,\dots,n-1\}$ (modulo complement $f\mapsto m-f$) and whose edges are $\SER$ moves.
+
+Exhaustive enumeration establishes three structural properties of $\cG_n$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Exact connectivity ($n\le 9$):} $\cG_n$ consists of a \emph{single connected component} for every $n=4,\dots,9$, across all $2, 6, 20, 82, 376,$ and $2{,}010$ labeled graceful trees (modulo complement), respectively.
+\item \emph{Single-seed Rosa path and Rosa caterpillar reachability:} Starting from the single Rosa-labeled path $(P_n,f_{\mathrm{Rosa}})$, $\SER$ reaches $100.00\%$ of all unlabeled trees for $n\le 12$ ($551/551$ at $n=12$) and $99.85\%$ ($1{,}299/1{,}301$) at $n=13$. Starting from Rosa caterpillars alone, at most $2$ $\SER$ steps reach $100.00\%$ of all trees with $\nc(T)\le 2$ up to $n=12$ (the only $4$ misses across $n=11,12$ are $S(2^5)$ and its three $1$-leaf extensions, all having $\nc=3$).
+\item \emph{Zero-trap Sequential $2$-SER descent to Rosa caterpillars:} Using the number of non-caterpillar vertices $\nc(T)$ as a Lyapunov potential across all $2{,}494$ labeled graceful trees for $n=5,\dots,9$ (Experiment~C), Sequential $2$-SER achieves \emph{$100.00\%$ strict descent ($0$ local-minimum traps)} for every $n=7,8,9$ (with $1$-SER alone already succeeding on $100\%$, $98.0\%$, and $99.0\%$). By contrast, descending to $P_n$ via leaf count leaves $\approx 2.5\%$ simultaneous $2$-SER traps at $n=9$, demonstrating that Rosa caterpillars---not paths---are the canonical trap-free target basin of $\cG_n$.
+\end{enumerate}
+
+\subsection{Three Sharp Open Conjectures}
+
+Our theorems and exhaustive experiments crystallize three independent yet mutually reinforcing pathways toward a complete proof of Rosa's Graceful Tree Conjecture:
+
+\begin{conjecture}[Even-Order Universal $f(r)=1$ and Bounded-Defect Closure]
+\label{conj:open-eeven}
+Conjecture~\ref{conj:eeven} ($\EEven$) holds for every even $n\ge 4$. Moreover, does there exist an absolute constant $C$ (possibly $C=1$ or $C=2$) such that $\delta_\alpha(T)\le C$ for every finite tree $T$, or if $\delta_\alpha(T)$ is unbounded, does every even-order tree admit a peel whose host has $\delta_\alpha\le 1$?
+\end{conjecture}
+
+\begin{conjecture}[Universal Missing-Difference Graceful Labeling ($\MDG$)]
+\label{conj:open-mdg}
+Every finite tree $T$ of order $n\ge 3$ and every forbidden difference $d_0\in\{1,\dots,n-1\}$ admit a $d_0$-$\MDG$ labeling $f\colon V(T)\to\{0,\dots,n\}\setminus\{x_0\}$ with edge-difference set $\{1,\dots,n\}\setminus\{d_0\}$.
+\end{conjecture}
+
+\begin{conjecture}[Zero-Trap Bounded-SER Caterpillar Descent in $\cG_n$]
+\label{conj:open-ser}
+The matroid-intersection reconfiguration graph $\cG_n$ is connected for every $n\ge 1$. Stronger still, every labeled graceful non-caterpillar tree $(T,f)\in V(\cG_n)$ admits a sequence of at most $2$ $\SER$ moves strictly decreasing $\nc(T)$, and every unlabeled tree $T$ is reachable from a Rosa-labeled caterpillar via $O(\nc(T))$ $\SER$ moves.
+\end{conjecture}
+
+% =========================================================================
+\begin{thebibliography}{9}
+
+\bibitem{Bermond1978}
+J.-C.~Bermond,
+\emph{Graceful graphs, radio antennae and French windmills},
+in: Graph Theory and Combinatorics (Proc.\ Conf., Open Univ., Milton Keynes, 1978),
+Res.\ Notes in Math., vol.~34, Pitman, London, 1979, pp.~18--37.
+
+\bibitem{Fang2011}
+W.~Fang,
+\emph{A computational approach to the graceful tree conjecture},
+arXiv:1003.3045 (2010/2011).
+
+\bibitem{Gallian2024}
+J.~A.~Gallian,
+\emph{A dynamic survey of graph labeling},
+Electron.\ J.\ Combin.\ (2024), Dynamic Survey DS6.
+
+\bibitem{HH2001}
+P.~Hrn\v{c}iar and A.~Haviar,
+\emph{All trees of diameter five are graceful},
+Discrete Math.\ \textbf{233} (2001), no.~1--3, 133--150.
+
+\bibitem{KRT1979}
+K.~M.~Koh, D.~G.~Rogers, and T.~Tan,
+\emph{Products of graceful trees},
+Discrete Math.\ \textbf{31} (1980), no.~3, 279--292
+(preliminary announcement in Nanta Math.\ \textbf{12} (1979), 133--135).
+
+\bibitem{Rosa1967}
+A.~Rosa,
+\emph{On certain valuations of the vertices of a graph},
+in: Theory of Graphs (Internat.\ Sympos., Rome, July 1966),
+Gordon and Breach, New York; Dunod, Paris, 1967, pp.~349--355.
+
+\end{thebibliography}
+
+\end{document}

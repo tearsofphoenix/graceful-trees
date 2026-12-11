@@ -776,6 +776,200 @@ def double_star_even_f1_label(a: int, b: int) -> Tuple[int, List[Tuple[int, int]
 
 
 # =========================================================================
+# Theorem 3c+: Exact 3-Line Inverted Parity-Reflection Theorem for ALL
+#   S(2^k)^{+t} (k >= 1, t >= 1, n = 2k + 1 + t) and S(2^k, 1^c) (c >= 0)
+#   - S(2^k, 1^c): f(c)=0, f(u_i)=2i, f(w_i)=2k+1-2i (i=1..k), plus c direct
+#     center leaves {2k+1..2k+c}.
+#   - S(2^k)^{+t}: f(c)=2k, f(u_i)=2(i-1), f(w_i)=2k+1-2i (i=1..k), plus t
+#     extra leaves on u_1=0 labeled {2k+1..2k+t}.
+#     Bonus E-Even Corollary: for t=1 (n=2k+2 even), complementing yields f(c)=1!
+# =========================================================================
+def s2k_center_leaves_label(k: int, c: int = 0) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """O(n) Parity-Reflection labeling for S(2^k, 1^c) (n = 2k + 1 + c) with f(center) = 0."""
+    if k < 1 or c < 0:
+        raise ValueError("Require k >= 1 and c >= 0")
+    n = 2 * k + 1 + c
+    edges: List[Tuple[int, int]] = []
+    labels = [-1] * n
+    labels[0] = 0
+    for i in range(1, k + 1):
+        u, w = 2 * i - 1, 2 * i
+        edges.append((0, u))
+        edges.append((u, w))
+        labels[u] = 2 * i
+        labels[w] = 2 * k + 1 - 2 * i
+    for j in range(c):
+        lf = 2 * k + 1 + j
+        edges.append((0, lf))
+        labels[lf] = 2 * k + 1 + j
+    assert verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+def s2k_plus_t_label(k: int, t: int = 1, complement_for_c1: bool = False) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """
+    O(n) Inverted Parity-Reflection labeling for S(2^k)^{+t} (k >= 1, t >= 1, n = 2k + 1 + t):
+    center=0, u_1=1 has 1+t leaves, arms 2..k are subdivided length-2 legs.
+    If t == 1 and complement_for_c1=True, returns the complement with f(center) == 1!
+    """
+    if k < 1 or t < 1:
+        raise ValueError("Require k >= 1 and t >= 1")
+    n = 2 * k + 1 + t
+    edges: List[Tuple[int, int]] = []
+    labels = [-1] * n
+    labels[0] = 2 * k
+    for i in range(1, k + 1):
+        u, w = 2 * i - 1, 2 * i
+        edges.append((0, u))
+        edges.append((u, w))
+        labels[u] = 2 * (i - 1)
+        labels[w] = 2 * k + 1 - 2 * i
+    for j in range(t):
+        lf = 2 * k + 1 + j
+        edges.append((1, lf))
+        labels[lf] = 2 * k + 1 + j
+    if complement_for_c1:
+        labels = [n - 1 - x for x in labels]
+    assert verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+# =========================================================================
+# Theorem 3f: Closed-Form O(k) Theorem for ALL Even-Order S(2^k)^+ (k >= 2,
+#   n = 2k + 2) Rooted at Double-Leaf Mid-Vertex u_1 with f(u_1) = 1
+#   (Eliminates the exact SER=4 survivor family in bottom-up `E-Even` closure!)
+# =========================================================================
+def _s2k_even_block_perm(m: int) -> List[int]:
+    p = [0] * m
+    p[0], p[1] = m - 3, m - 1
+    if m % 2 == 0:
+        for s in range(1, m // 2 - 1):
+            p[2 * s], p[2 * s + 1] = m - 3 - 2 * s, m - 2 * s
+        p[m - 2], p[m - 1] = 0, 2
+    else:
+        for s in range(1, (m - 1) // 2):
+            p[2 * s], p[2 * s + 1] = m - 3 - 2 * s, m - 2 * s
+        p[m - 1] = 1
+    return p
+
+
+def _s2k_odd_r_even_m_perm(m: int) -> List[int]:
+    p = [0] * m
+    p[0] = m - 2
+    for s in range(m // 2 - 1):
+        p[2 * s + 1], p[2 * s + 2] = m - 4 - 2 * s, m - 1 - 2 * s
+    p[m - 1] = 1
+    return p
+
+
+def s2k_plus_u1_f1_label(k: int) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """
+    Closed-form O(k) graceful labeling of S(2^k)^+ (n = 2k + 2 even, k >= 2)
+    with f(u_1) = 1 (vertex 0=center, 1=u_1, 2..3=u_1's leaves, 2j..2j+1=arms 2..k).
+    """
+    if k < 2:
+        raise ValueError(f"S(2^k)^+ requires k >= 2, got {k}")
+    n = 2 * k + 2
+    edges: List[Tuple[int, int]] = [(0, 1), (1, 2), (1, 3)]
+    for j in range(2, k + 1):
+        edges.append((0, 2 * j))
+        edges.append((2 * j, 2 * j + 1))
+
+    if k == 2:
+        labels = [4, 1, 2, 3, 0, 5]
+    elif k == 3:
+        labels = [7, 1, 3, 4, 6, 2, 0, 5]
+    elif k == 5:
+        labels = [0, 1, 4, 5, 11, 6, 10, 3, 9, 7, 8, 2]
+    elif k == 7:
+        labels = [15, 1, 14, 4, 13, 2, 5, 10, 3, 12, 8, 9, 7, 11, 0, 6]
+    elif k == 11:
+        raw_arms = [(2 * i + 1, 22 - 2 * i) for i in range(1, 11) if i != 7] + [(23, 0)]
+        labels = [0] * n
+        labels[0], labels[1], labels[2], labels[3] = n - 2, 1, n - 16, n - 9
+        for idx, (u, w) in enumerate(raw_arms, start=2):
+            labels[2 * idx], labels[2 * idx + 1] = n - 1 - u, n - 1 - w
+    elif k % 2 == 0:
+        q = k // 2
+        w1 = (3 * q, 3 * q + 1)
+        arms = (
+            [(3 * q + 2 + i, 2 * q - i) for i in range(q - 1)]
+            + [(4 * q + 1, q)]
+            + [(q + 1, 2 * q + 1)]
+            + [(q - 1 - j, 2 * q + 2 + j) for j in range(q - 2)]
+        )
+        labels = [0] * n
+        labels[0], labels[1], labels[2], labels[3] = 0, 1, w1[0], w1[1]
+        for idx, (u, w) in enumerate(arms, start=2):
+            labels[2 * idx], labels[2 * idx + 1] = u, w
+    elif k % 4 == 1:
+        r = (k - 1) // 4
+        w1 = (6 * r, 6 * r + 2)
+        arms = (
+            [(6 * r + 3 + i, 4 * r + 2 - i) for i in range(r)]
+            + [(7 * r + 3 + i, 3 * r + 1 - i) for i in range(r + 1)]
+            + [(r, 3 * r + 2)]
+            + [(2 * r - 1 - j, 4 * r + 3 + j) for j in range(r - 1)]
+            + [(2 * r, 6 * r + 1)]
+            + [(r - 1 - j, 5 * r + 2 + j) for j in range(r - 2)]
+        )
+        labels = [0] * n
+        labels[0], labels[1], labels[2], labels[3] = 0, 1, w1[0], w1[1]
+        for idx, (u, w) in enumerate(arms, start=2):
+            labels[2 * idx], labels[2 * idx + 1] = u, w
+    else:
+        r = (k - 3) // 4
+        ul = list(range(1, 2 * r + 1)) + [2 * r + 2]
+        uh = list(range(6 * r + 6, 8 * r + 8))
+        u_set = set(ul) | set(uh)
+        W = [x for x in range(1, n) if x not in u_set]
+        w_high = sorted([x for x in W if x <= 4 * r + 3 and x != 3 * r + 4] + [4 * r + 5])
+        wh_pair = list(reversed(w_high))
+        wh_pair[-2], wh_pair[-1] = wh_pair[-1], wh_pair[-2]
+        arms_high = list(zip(uh, wh_pair))
+        if r == 3:
+            w1 = (19, 22)
+            arms_low = [(2, 18), (3, 23), (4, 13), (5, 16), (6, 20), (8, 21)]
+        elif r == 4:
+            w1 = (25, 28)
+            arms_low = [(5, 16), (7, 20), (8, 23), (10, 27), (6, 24), (2, 22), (4, 26), (3, 29)]
+        else:
+            arms_odd: List[Tuple[int, int]] = [(r + 1, 3 * r + 4), (2 * r + 2, 4 * r + 7), (2 * r - 1, 4 * r + 6)]
+            pairs = (r - 3) // 2
+            for t in range(pairs):
+                arms_odd.append((2 * r - 2 * t, 4 * r + 9 + 2 * t))
+                arms_odd.append((2 * r - 3 - 2 * t, 4 * r + 8 + 2 * t))
+            if (r - 3) % 2 == 1:
+                arms_odd.append((2 * r - 2 * pairs, 4 * r + 9 + 2 * pairs))
+            anchor = (2, 4 * r + 4)
+            w1 = (6 * r + 1, 6 * r + 4)
+            used_u = {1, anchor[0]} | {u for u, _ in arms_odd}
+            used_w = set(w_high) | set(w1) | {anchor[1]} | {w for _, w in arms_odd}
+            rem_u = sorted(x for x in ul if x not in used_u)
+            rem_w = sorted(x for x in W if x not in used_w)
+            ou = [x for x in rem_u if x % 2 == 1]
+            eu = [x for x in rem_u if x % 2 == 0]
+            ow = [x for x in rem_w if x % 2 == 1]
+            ew = [x for x in rem_w if x % 2 == 0]
+            arms_rem_odd = list(zip(reversed(ou), ow))
+            m = len(eu)
+            if r % 2 == 0 or m % 2 == 1:
+                perm = _s2k_even_block_perm(m)
+            elif m == 2:
+                perm = [0, 1]
+            else:
+                perm = _s2k_odd_r_even_m_perm(m)
+            arms_low = arms_odd + [anchor] + arms_rem_odd + [(eu[i], ew[perm[i]]) for i in range(m)]
+        arms = arms_high + arms_low
+        labels = [0] * n
+        labels[0], labels[1], labels[2], labels[3] = 0, 1, w1[0], w1[1]
+        for idx, (u, w) in enumerate(arms, start=2):
+            labels[2 * idx], labels[2 * idx + 1] = u, w
+    assert labels[1] == 1 and verify_graceful_py(n, edges, labels)
+    return n, edges, labels
+
+
+# =========================================================================
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling

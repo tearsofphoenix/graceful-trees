@@ -1,0 +1,4063 @@
+{
+  "m1_root_frozen_1ser_anatomy": {
+    "open_219_by_n": {
+      "8": {
+        "total_rooted_trees": 1,
+        "tree_level_capabilities": {
+          "has_comp_ge2": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_descent": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_general_cross": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_leaf1": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_leaf1_and_passive": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_closed": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_ncv_drop": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_ncv_drop": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_root_passive": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_subbranch_ref": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_to_cat": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "has_to_closed": {
+            "count": 1,
+            "pct": 100.0
+          }
+        },
+        "canonical_min_da_witness_tree_level": {
+          "canon_has_leaf1": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "canon_has_passive": {
+            "count": 1,
+            "pct": 100.0
+          },
+          "canon_has_leaf1_passive": {
+            "count": 0,
+            "pct": 0.0
+          }
+        },
+        "move_level_anatomy_on_min_da_witnesses": {
+          "total_descent_moves": 5,
+          "avg_descent_moves_per_tree": 5.0,
+          "single_leaf_midpoint_reflection": {
+            "count": 2,
+            "pct": 40.0
+          },
+          "comp_size_ge_2_total": {
+            "count": 3,
+            "pct": 60.0
+          },
+          "subbranch_midpoint_reflection": {
+            "count": 1,
+            "pct": 20.0
+          },
+          "general_crossing_spine_fold": {
+            "count": 2,
+            "pct": 40.0
+          },
+          "root_passive_moves": {
+            "count": 2,
+            "pct": 40.0
+          },
+          "root_roles_breakdown": {
+            "passive": {
+              "count": 2,
+              "pct": 40.0
+            },
+            "deleted_only": {
+              "count": 2,
+              "pct": 40.0
+            },
+            "added_only": {
+              "count": 1,
+              "pct": 20.0
+            },
+            "pivoted": {
+              "count": 0,
+              "pct": 0.0
+            }
+          },
+          "targets_breakdown": {
+            "to_cat": {
+              "count": 3,
+              "pct": 60.0
+            },
+            "ncv_drop": {
+              "count": 3,
+              "pct": 60.0
+            },
+            "to_closed": {
+              "count": 5,
+              "pct": 100.0
+            },
+            "diam_increase": {
+              "count": 4,
+              "pct": 80.0
+            }
+          },
+          "single_leaf_mean_diff_ratio": 0.3571,
+          "single_leaf_le_half_m_pct": 100.0
+        },
+        "min_delta_alpha_any_r1": {
+          "1": 1
+        },
+        "min_delta_alpha_descent": {
+          "1": 1
+        },
+        "delta_alpha_ge_2_count": 0,
+        "delta_alpha_ge_2_samples": [],
+        "elapsed_sec": 0.02
+      },
+      "10": {
+        "total_rooted_trees": 33,
+        "tree_level_capabilities": {
+          "has_comp_ge2": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_descent": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_general_cross": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_leaf1": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_leaf1_and_passive": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_closed": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_ncv_drop": {
+            "count": 27,
+            "pct": 81.818
+          },
+          "has_ncv_drop": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_root_passive": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "has_subbranch_ref": {
+            "count": 31,
+            "pct": 93.939
+          },
+          "has_to_cat": {
+            "count": 32,
+            "pct": 96.97
+          },
+          "has_to_closed": {
+            "count": 33,
+            "pct": 100.0
+          }
+        },
+        "canonical_min_da_witness_tree_level": {
+          "canon_has_leaf1": {
+            "count": 31,
+            "pct": 93.939
+          },
+          "canon_has_passive": {
+            "count": 33,
+            "pct": 100.0
+          },
+          "canon_has_leaf1_passive": {
+            "count": 29,
+            "pct": 87.879
+          }
+        },
+        "move_level_anatomy_on_min_da_witnesses": {
+          "total_descent_moves": 290,
+          "avg_descent_moves_per_tree": 8.79,
+          "single_leaf_midpoint_reflection": {
+            "count": 73,
+            "pct": 25.172
+          },
+          "comp_size_ge_2_total": {
+            "count": 217,
+            "pct": 74.828
+          },
+          "subbranch_midpoint_reflection": {
+            "count": 31,
+            "pct": 10.69
+          },
+          "general_crossing_spine_fold": {
+            "count": 186,
+            "pct": 64.138
+          },
+          "root_passive_moves": {
+            "count": 156,
+            "pct": 53.793
+          },
+          "root_roles_breakdown": {
+            "passive": {
+              "count": 156,
+              "pct": 53.793
+            },
+            "deleted_only": {
+              "count": 63,
+              "pct": 21.724
+            },
+            "added_only": {
+              "count": 67,
+              "pct": 23.103
+            },
+            "pivoted": {
+              "count": 4,
+              "pct": 1.379
+            }
+          },
+          "targets_breakdown": {
+            "to_cat": {
+              "count": 202,
+              "pct": 69.655
+            },
+            "ncv_drop": {
+              "count": 218,
+              "pct": 75.172
+            },
+            "to_closed": {
+              "count": 287,
+              "pct": 98.966
+            },
+            "diam_increase": {
+              "count": 219,
+              "pct": 75.517
+            }
+          },
+          "single_leaf_mean_diff_ratio": 0.2435,
+          "single_leaf_le_half_m_pct": 100.0
+        },
+        "min_delta_alpha_any_r1": {
+          "0": 4,
+          "1": 27,
+          "2": 2
+        },
+        "min_delta_alpha_descent": {
+          "0": 4,
+          "1": 27,
+          "2": 2
+        },
+        "delta_alpha_ge_2_count": 2,
+        "delta_alpha_ge_2_samples": [
+          {
+            "n": 10,
+            "tidx": 45,
+            "root": 1,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 2,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 10,
+            "tidx": 63,
+            "root": 5,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          }
+        ],
+        "elapsed_sec": 1.23
+      },
+      "12": {
+        "total_rooted_trees": 185,
+        "tree_level_capabilities": {
+          "has_comp_ge2": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_descent": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_general_cross": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_leaf1": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_leaf1_and_passive": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_closed": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_ncv_drop": {
+            "count": 156,
+            "pct": 84.324
+          },
+          "has_ncv_drop": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_root_passive": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "has_subbranch_ref": {
+            "count": 170,
+            "pct": 91.892
+          },
+          "has_to_cat": {
+            "count": 164,
+            "pct": 88.649
+          },
+          "has_to_closed": {
+            "count": 185,
+            "pct": 100.0
+          }
+        },
+        "canonical_min_da_witness_tree_level": {
+          "canon_has_leaf1": {
+            "count": 179,
+            "pct": 96.757
+          },
+          "canon_has_passive": {
+            "count": 185,
+            "pct": 100.0
+          },
+          "canon_has_leaf1_passive": {
+            "count": 166,
+            "pct": 89.73
+          }
+        },
+        "move_level_anatomy_on_min_da_witnesses": {
+          "total_descent_moves": 2150,
+          "avg_descent_moves_per_tree": 11.62,
+          "single_leaf_midpoint_reflection": {
+            "count": 459,
+            "pct": 21.349
+          },
+          "comp_size_ge_2_total": {
+            "count": 1691,
+            "pct": 78.651
+          },
+          "subbranch_midpoint_reflection": {
+            "count": 239,
+            "pct": 11.116
+          },
+          "general_crossing_spine_fold": {
+            "count": 1452,
+            "pct": 67.535
+          },
+          "root_passive_moves": {
+            "count": 1356,
+            "pct": 63.07
+          },
+          "root_roles_breakdown": {
+            "passive": {
+              "count": 1356,
+              "pct": 63.07
+            },
+            "deleted_only": {
+              "count": 427,
+              "pct": 19.86
+            },
+            "added_only": {
+              "count": 346,
+              "pct": 16.093
+            },
+            "pivoted": {
+              "count": 21,
+              "pct": 0.977
+            }
+          },
+          "targets_breakdown": {
+            "to_cat": {
+              "count": 1171,
+              "pct": 54.465
+            },
+            "ncv_drop": {
+              "count": 1488,
+              "pct": 69.209
+            },
+            "to_closed": {
+              "count": 2105,
+              "pct": 97.907
+            },
+            "diam_increase": {
+              "count": 1700,
+              "pct": 79.07
+            }
+          },
+          "single_leaf_mean_diff_ratio": 0.2406,
+          "single_leaf_le_half_m_pct": 100.0
+        },
+        "min_delta_alpha_any_r1": {
+          "0": 55,
+          "1": 120,
+          "2": 10
+        },
+        "min_delta_alpha_descent": {
+          "0": 55,
+          "1": 120,
+          "2": 10
+        },
+        "delta_alpha_ge_2_count": 10,
+        "delta_alpha_ge_2_samples": [
+          {
+            "n": 12,
+            "tidx": 2,
+            "root": 1,
+            "deg_r": 5,
+            "diam": 5,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 24,
+            "root": 1,
+            "deg_r": 5,
+            "diam": 4,
+            "ncv": 2,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 25,
+            "root": 1,
+            "deg_r": 5,
+            "diam": 4,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 63,
+            "root": 6,
+            "deg_r": 4,
+            "diam": 5,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 80,
+            "root": 1,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 6,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 216,
+            "root": 9,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 2,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 235,
+            "root": 1,
+            "deg_r": 4,
+            "diam": 4,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 241,
+            "root": 1,
+            "deg_r": 4,
+            "diam": 4,
+            "ncv": 2,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 242,
+            "root": 1,
+            "deg_r": 4,
+            "diam": 4,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 12,
+            "tidx": 308,
+            "root": 11,
+            "deg_r": 1,
+            "diam": 4,
+            "ncv": 3,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          }
+        ],
+        "elapsed_sec": 47.66
+      }
+    },
+    "open_219_combined": {
+      "total_rooted_trees": 219,
+      "tree_level_capabilities": {
+        "has_comp_ge2": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_descent": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_general_cross": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_leaf1": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_leaf1_and_passive": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_leaf1_passive_closed": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_leaf1_passive_ncv_drop": {
+          "count": 184,
+          "pct": 84.018
+        },
+        "has_ncv_drop": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_root_passive": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "has_subbranch_ref": {
+          "count": 202,
+          "pct": 92.237
+        },
+        "has_to_cat": {
+          "count": 197,
+          "pct": 89.954
+        },
+        "has_to_closed": {
+          "count": 219,
+          "pct": 100.0
+        }
+      },
+      "canonical_min_da_witness_tree_level": {
+        "canon_has_leaf1": {
+          "count": 211,
+          "pct": 96.347
+        },
+        "canon_has_passive": {
+          "count": 219,
+          "pct": 100.0
+        },
+        "canon_has_leaf1_passive": {
+          "count": 195,
+          "pct": 89.041
+        }
+      },
+      "move_level_anatomy_on_min_da_witnesses": {
+        "total_descent_moves": 2445,
+        "avg_descent_moves_per_tree": 11.16,
+        "single_leaf_midpoint_reflection": {
+          "count": 534,
+          "pct": 21.84
+        },
+        "comp_size_ge_2_total": {
+          "count": 1911,
+          "pct": 78.16
+        },
+        "subbranch_midpoint_reflection": {
+          "count": 271,
+          "pct": 11.084
+        },
+        "general_crossing_spine_fold": {
+          "count": 1640,
+          "pct": 67.076
+        },
+        "root_passive_moves": {
+          "count": 1514,
+          "pct": 61.922
+        },
+        "root_roles_breakdown": {
+          "passive": {
+            "count": 1514,
+            "pct": 61.922
+          },
+          "deleted_only": {
+            "count": 492,
+            "pct": 20.123
+          },
+          "added_only": {
+            "count": 414,
+            "pct": 16.933
+          },
+          "pivoted": {
+            "count": 25,
+            "pct": 1.022
+          }
+        },
+        "targets_breakdown": {
+          "to_cat": {
+            "count": 1376,
+            "pct": 56.278
+          },
+          "ncv_drop": {
+            "count": 1709,
+            "pct": 69.898
+          },
+          "to_closed": {
+            "count": 2397,
+            "pct": 98.037
+          },
+          "diam_increase": {
+            "count": 1923,
+            "pct": 78.65
+          }
+        },
+        "single_leaf_mean_diff_ratio": 0.2415,
+        "single_leaf_le_half_m_pct": 100.0
+      },
+      "min_delta_alpha_any_r1": {
+        "0": 59,
+        "1": 148,
+        "2": 12
+      },
+      "min_delta_alpha_descent": {
+        "0": 59,
+        "1": 148,
+        "2": 12
+      },
+      "delta_alpha_ge_2_count": 12,
+      "delta_alpha_ge_2_samples": [
+        {
+          "n": 10,
+          "tidx": 45,
+          "root": 1,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 2,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 10,
+          "tidx": 63,
+          "root": 5,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 2,
+          "root": 1,
+          "deg_r": 5,
+          "diam": 5,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 24,
+          "root": 1,
+          "deg_r": 5,
+          "diam": 4,
+          "ncv": 2,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 25,
+          "root": 1,
+          "deg_r": 5,
+          "diam": 4,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 63,
+          "root": 6,
+          "deg_r": 4,
+          "diam": 5,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 80,
+          "root": 1,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 6,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 216,
+          "root": 9,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 2,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 235,
+          "root": 1,
+          "deg_r": 4,
+          "diam": 4,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 241,
+          "root": 1,
+          "deg_r": 4,
+          "diam": 4,
+          "ncv": 2,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 242,
+          "root": 1,
+          "deg_r": 4,
+          "diam": 4,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 12,
+          "tidx": 308,
+          "root": 11,
+          "deg_r": 1,
+          "diam": 4,
+          "ncv": 3,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        }
+      ]
+    },
+    "all_noncat_n8_n10_by_n": {
+      "8": {
+        "total_rooted_trees": 15,
+        "tree_level_capabilities": {
+          "has_comp_ge2": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_descent": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_general_cross": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_leaf1": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_leaf1_and_passive": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_closed": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_ncv_drop": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_ncv_drop": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_root_passive": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_subbranch_ref": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_to_cat": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "has_to_closed": {
+            "count": 15,
+            "pct": 100.0
+          }
+        },
+        "canonical_min_da_witness_tree_level": {
+          "canon_has_leaf1": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "canon_has_passive": {
+            "count": 15,
+            "pct": 100.0
+          },
+          "canon_has_leaf1_passive": {
+            "count": 13,
+            "pct": 86.667
+          }
+        },
+        "move_level_anatomy_on_min_da_witnesses": {
+          "total_descent_moves": 106,
+          "avg_descent_moves_per_tree": 7.07,
+          "single_leaf_midpoint_reflection": {
+            "count": 21,
+            "pct": 19.811
+          },
+          "comp_size_ge_2_total": {
+            "count": 85,
+            "pct": 80.189
+          },
+          "subbranch_midpoint_reflection": {
+            "count": 19,
+            "pct": 17.925
+          },
+          "general_crossing_spine_fold": {
+            "count": 66,
+            "pct": 62.264
+          },
+          "root_passive_moves": {
+            "count": 55,
+            "pct": 51.887
+          },
+          "root_roles_breakdown": {
+            "passive": {
+              "count": 55,
+              "pct": 51.887
+            },
+            "deleted_only": {
+              "count": 27,
+              "pct": 25.472
+            },
+            "added_only": {
+              "count": 23,
+              "pct": 21.698
+            },
+            "pivoted": {
+              "count": 1,
+              "pct": 0.943
+            }
+          },
+          "targets_breakdown": {
+            "to_cat": {
+              "count": 85,
+              "pct": 80.189
+            },
+            "ncv_drop": {
+              "count": 85,
+              "pct": 80.189
+            },
+            "to_closed": {
+              "count": 106,
+              "pct": 100.0
+            },
+            "diam_increase": {
+              "count": 77,
+              "pct": 72.642
+            }
+          },
+          "single_leaf_mean_diff_ratio": 0.2517,
+          "single_leaf_le_half_m_pct": 100.0
+        },
+        "min_delta_alpha_any_r1": {
+          "0": 4,
+          "1": 11
+        },
+        "min_delta_alpha_descent": {
+          "0": 4,
+          "1": 11
+        },
+        "delta_alpha_ge_2_count": 0,
+        "delta_alpha_ge_2_samples": [],
+        "elapsed_sec": 0.05
+      },
+      "10": {
+        "total_rooted_trees": 231,
+        "tree_level_capabilities": {
+          "has_comp_ge2": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_descent": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_general_cross": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_leaf1": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_leaf1_and_passive": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_closed": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_leaf1_passive_ncv_drop": {
+            "count": 209,
+            "pct": 90.476
+          },
+          "has_ncv_drop": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_root_passive": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "has_subbranch_ref": {
+            "count": 226,
+            "pct": 97.835
+          },
+          "has_to_cat": {
+            "count": 216,
+            "pct": 93.506
+          },
+          "has_to_closed": {
+            "count": 231,
+            "pct": 100.0
+          }
+        },
+        "canonical_min_da_witness_tree_level": {
+          "canon_has_leaf1": {
+            "count": 225,
+            "pct": 97.403
+          },
+          "canon_has_passive": {
+            "count": 231,
+            "pct": 100.0
+          },
+          "canon_has_leaf1_passive": {
+            "count": 210,
+            "pct": 90.909
+          }
+        },
+        "move_level_anatomy_on_min_da_witnesses": {
+          "total_descent_moves": 2568,
+          "avg_descent_moves_per_tree": 11.12,
+          "single_leaf_midpoint_reflection": {
+            "count": 396,
+            "pct": 15.421
+          },
+          "comp_size_ge_2_total": {
+            "count": 2172,
+            "pct": 84.579
+          },
+          "subbranch_midpoint_reflection": {
+            "count": 370,
+            "pct": 14.408
+          },
+          "general_crossing_spine_fold": {
+            "count": 1802,
+            "pct": 70.171
+          },
+          "root_passive_moves": {
+            "count": 1628,
+            "pct": 63.396
+          },
+          "root_roles_breakdown": {
+            "passive": {
+              "count": 1628,
+              "pct": 63.396
+            },
+            "deleted_only": {
+              "count": 457,
+              "pct": 17.796
+            },
+            "added_only": {
+              "count": 478,
+              "pct": 18.614
+            },
+            "pivoted": {
+              "count": 5,
+              "pct": 0.195
+            }
+          },
+          "targets_breakdown": {
+            "to_cat": {
+              "count": 1507,
+              "pct": 58.684
+            },
+            "ncv_drop": {
+              "count": 1690,
+              "pct": 65.81
+            },
+            "to_closed": {
+              "count": 2559,
+              "pct": 99.65
+            },
+            "diam_increase": {
+              "count": 1605,
+              "pct": 62.5
+            }
+          },
+          "single_leaf_mean_diff_ratio": 0.2219,
+          "single_leaf_le_half_m_pct": 100.0
+        },
+        "min_delta_alpha_any_r1": {
+          "0": 141,
+          "1": 88,
+          "2": 2
+        },
+        "min_delta_alpha_descent": {
+          "0": 141,
+          "1": 88,
+          "2": 2
+        },
+        "delta_alpha_ge_2_count": 2,
+        "delta_alpha_ge_2_samples": [
+          {
+            "n": 10,
+            "tidx": 45,
+            "root": 1,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 2,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          },
+          {
+            "n": 10,
+            "tidx": 63,
+            "root": 5,
+            "deg_r": 3,
+            "diam": 4,
+            "ncv": 1,
+            "min_da_any_r1": 2,
+            "min_da_descent": 2
+          }
+        ],
+        "elapsed_sec": 4.09
+      }
+    },
+    "all_noncat_n8_n10_combined": {
+      "total_rooted_trees": 246,
+      "tree_level_capabilities": {
+        "has_comp_ge2": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_descent": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_general_cross": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_leaf1": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_leaf1_and_passive": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_leaf1_passive_closed": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_leaf1_passive_ncv_drop": {
+          "count": 224,
+          "pct": 91.057
+        },
+        "has_ncv_drop": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_root_passive": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "has_subbranch_ref": {
+          "count": 241,
+          "pct": 97.967
+        },
+        "has_to_cat": {
+          "count": 231,
+          "pct": 93.902
+        },
+        "has_to_closed": {
+          "count": 246,
+          "pct": 100.0
+        }
+      },
+      "canonical_min_da_witness_tree_level": {
+        "canon_has_leaf1": {
+          "count": 240,
+          "pct": 97.561
+        },
+        "canon_has_passive": {
+          "count": 246,
+          "pct": 100.0
+        },
+        "canon_has_leaf1_passive": {
+          "count": 223,
+          "pct": 90.65
+        }
+      },
+      "move_level_anatomy_on_min_da_witnesses": {
+        "total_descent_moves": 2674,
+        "avg_descent_moves_per_tree": 10.87,
+        "single_leaf_midpoint_reflection": {
+          "count": 417,
+          "pct": 15.595
+        },
+        "comp_size_ge_2_total": {
+          "count": 2257,
+          "pct": 84.405
+        },
+        "subbranch_midpoint_reflection": {
+          "count": 389,
+          "pct": 14.547
+        },
+        "general_crossing_spine_fold": {
+          "count": 1868,
+          "pct": 69.858
+        },
+        "root_passive_moves": {
+          "count": 1683,
+          "pct": 62.939
+        },
+        "root_roles_breakdown": {
+          "passive": {
+            "count": 1683,
+            "pct": 62.939
+          },
+          "deleted_only": {
+            "count": 484,
+            "pct": 18.1
+          },
+          "added_only": {
+            "count": 501,
+            "pct": 18.736
+          },
+          "pivoted": {
+            "count": 6,
+            "pct": 0.224
+          }
+        },
+        "targets_breakdown": {
+          "to_cat": {
+            "count": 1592,
+            "pct": 59.536
+          },
+          "ncv_drop": {
+            "count": 1775,
+            "pct": 66.38
+          },
+          "to_closed": {
+            "count": 2665,
+            "pct": 99.663
+          },
+          "diam_increase": {
+            "count": 1682,
+            "pct": 62.902
+          }
+        },
+        "single_leaf_mean_diff_ratio": 0.2234,
+        "single_leaf_le_half_m_pct": 100.0
+      },
+      "min_delta_alpha_any_r1": {
+        "0": 145,
+        "1": 99,
+        "2": 2
+      },
+      "min_delta_alpha_descent": {
+        "0": 145,
+        "1": 99,
+        "2": 2
+      },
+      "delta_alpha_ge_2_count": 2,
+      "delta_alpha_ge_2_samples": [
+        {
+          "n": 10,
+          "tidx": 45,
+          "root": 1,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 2,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        },
+        {
+          "n": 10,
+          "tidx": 63,
+          "root": 5,
+          "deg_r": 3,
+          "diam": 4,
+          "ncv": 1,
+          "min_da_any_r1": 2,
+          "min_da_descent": 2
+        }
+      ]
+    },
+    "elapsed_sec": 53.06
+  },
+  "m2_bermond_lobster_gap_closure": {
+    "by_n": {
+      "7": {
+        "lobster_total": 1,
+        "diam_ge_6_lobster_total": 0,
+        "diam_ge_6_lobster_l1_l2_covered": 0,
+        "noncat_total": 1,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k3": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k3": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 1,
+            "total": 1,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 0,
+        "verified_witnesses_c_and_py": 5,
+        "elapsed_sec": 0.01
+      },
+      "8": {
+        "lobster_total": 3,
+        "diam_ge_6_lobster_total": 0,
+        "diam_ge_6_lobster_l1_l2_covered": 0,
+        "noncat_total": 3,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 2,
+            "total": 3,
+            "pct": 66.667
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k3": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k3": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 3,
+            "total": 3,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 0,
+        "verified_witnesses_c_and_py": 15,
+        "elapsed_sec": 0.04
+      },
+      "9": {
+        "lobster_total": 11,
+        "diam_ge_6_lobster_total": 2,
+        "diam_ge_6_lobster_l1_l2_covered": 2,
+        "noncat_total": 11,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 7,
+            "total": 11,
+            "pct": 63.636
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_L2_k3": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_L2_k3": {
+            "covered": 10,
+            "total": 11,
+            "pct": 90.909
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 11,
+            "total": 11,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 1,
+        "verified_witnesses_c_and_py": 60,
+        "elapsed_sec": 0.14
+      },
+      "10": {
+        "lobster_total": 33,
+        "diam_ge_6_lobster_total": 11,
+        "diam_ge_6_lobster_l1_l2_covered": 11,
+        "noncat_total": 34,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 27,
+            "total": 33,
+            "pct": 81.818
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 31,
+            "total": 33,
+            "pct": 93.939
+          },
+          "L1_L2_k3": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 33,
+            "total": 33,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 32,
+            "total": 34,
+            "pct": 94.118
+          },
+          "L1_L2_k3": {
+            "covered": 34,
+            "total": 34,
+            "pct": 100.0
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 34,
+            "total": 34,
+            "pct": 100.0
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 34,
+            "total": 34,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 34,
+            "total": 34,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 2,
+        "verified_witnesses_c_and_py": 201,
+        "elapsed_sec": 0.7
+      },
+      "11": {
+        "lobster_total": 95,
+        "diam_ge_6_lobster_total": 49,
+        "diam_ge_6_lobster_l1_l2_covered": 49,
+        "noncat_total": 99,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 76,
+            "total": 95,
+            "pct": 80.0
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 86,
+            "total": 95,
+            "pct": 90.526
+          },
+          "L1_L2_k3": {
+            "covered": 91,
+            "total": 95,
+            "pct": 95.789
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 90,
+            "total": 95,
+            "pct": 94.737
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 93,
+            "total": 95,
+            "pct": 97.895
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 94,
+            "total": 95,
+            "pct": 98.947
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 95,
+            "total": 95,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 95,
+            "total": 95,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 90,
+            "total": 99,
+            "pct": 90.909
+          },
+          "L1_L2_k3": {
+            "covered": 95,
+            "total": 99,
+            "pct": 95.96
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 98,
+            "total": 99,
+            "pct": 98.99
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 99,
+            "total": 99,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 99,
+            "total": 99,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 9,
+        "verified_witnesses_c_and_py": 587,
+        "elapsed_sec": 2.78
+      },
+      "12": {
+        "lobster_total": 260,
+        "diam_ge_6_lobster_total": 169,
+        "diam_ge_6_lobster_l1_l2_covered": 169,
+        "noncat_total": 279,
+        "lobsters": {
+          "L1_1Cut": {
+            "covered": 205,
+            "total": 260,
+            "pct": 78.846
+          },
+          "L1_L2_k2_baseline": {
+            "covered": 243,
+            "total": 260,
+            "pct": 93.462
+          },
+          "L1_L2_k3": {
+            "covered": 248,
+            "total": 260,
+            "pct": 95.385
+          },
+          "L1_1Cut_plus_HH_Leaf": {
+            "covered": 251,
+            "total": 260,
+            "pct": 96.538
+          },
+          "L1_L2_k2_plus_HH_1Leaf": {
+            "covered": 258,
+            "total": 260,
+            "pct": 99.231
+          },
+          "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+            "covered": 259,
+            "total": 260,
+            "pct": 99.615
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 260,
+            "total": 260,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 260,
+            "total": 260,
+            "pct": 100.0
+          }
+        },
+        "all_noncat_trees": {
+          "L1_L2_k2_baseline": {
+            "covered": 262,
+            "total": 279,
+            "pct": 93.907
+          },
+          "L1_L2_k3": {
+            "covered": 267,
+            "total": 279,
+            "pct": 95.699
+          },
+          "L1_L2_k2_plus_HH_Leaf": {
+            "covered": 278,
+            "total": 279,
+            "pct": 99.642
+          },
+          "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+            "covered": 279,
+            "total": 279,
+            "pct": 100.0
+          },
+          "FULL_with_k3": {
+            "covered": 279,
+            "total": 279,
+            "pct": 100.0
+          }
+        },
+        "missed_k2_lobster_count": 17,
+        "verified_witnesses_c_and_py": 1693,
+        "elapsed_sec": 9.58
+      }
+    },
+    "summary_n7_n12": {
+      "lobsters_n7_n12_total": 403,
+      "diam_ge_6_lobsters_n7_n12_total": 231,
+      "diam_ge_6_lobsters_L1_L2_k2": {
+        "covered": 231,
+        "total": 231,
+        "pct": 100.0
+      },
+      "L1_1Cut": {
+        "covered": 318,
+        "pct": 78.908
+      },
+      "L1_L2_k2_baseline": {
+        "covered": 374,
+        "pct": 92.804
+      },
+      "L1_L2_k3": {
+        "covered": 386,
+        "pct": 95.782
+      },
+      "L1_1Cut_plus_HH_Leaf": {
+        "covered": 389,
+        "pct": 96.526
+      },
+      "L1_L2_k2_plus_HH_1Leaf": {
+        "covered": 399,
+        "pct": 99.007
+      },
+      "L1_L2_k2_plus_HH_1Leaf_and_Pair": {
+        "covered": 401,
+        "pct": 99.504
+      },
+      "FULL_L1_L2_k2_plus_HH_Leaf_plus_ParityS2k": {
+        "covered": 403,
+        "pct": 100.0
+      },
+      "all_noncat_trees_n7_n12_total": 427,
+      "all_noncat_L1_L2_k2": {
+        "covered": 398,
+        "pct": 93.208
+      },
+      "all_noncat_FULL_k2": {
+        "covered": 427,
+        "pct": 100.0
+      },
+      "all_noncat_FULL_k3": {
+        "covered": 427,
+        "pct": 100.0
+      }
+    },
+    "missed_29_anatomy": {
+      "total_missed_by_L1_L2_k2": 29,
+      "by_diameter": {
+        "4": 24,
+        "5": 5
+      },
+      "by_category": {
+        "S(2^k,1^c)": 5,
+        "Diam4_StarOfStars": 15,
+        "S(2^k)^{+t}": 4,
+        "Diam5_Lobster": 5
+      },
+      "closed_by_operation_counts": {
+        "L1_1Cut+HH_Leaf": 19,
+        "L1_L2_k2+HH_1Leaf": 25,
+        "L1_L2_k2+HH_1Leaf_or_Pair": 27,
+        "ParityReflection_S2k_family": 9,
+        "L2_3Cut": 12
+      },
+      "all_29_trees": [
+        {
+          "n": 9,
+          "tidx": 42,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4,1^0)",
+          "category": "S(2^k,1^c)",
+          "legs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4,1^0)"
+          ]
+        },
+        {
+          "n": 10,
+          "tidx": 4,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 2, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            2,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 10,
+          "tidx": 45,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4)^(+1)",
+          "category": "S(2^k)^{+t}",
+          "legs": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4)^(+1)"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 13,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 5,
+          "degs": [
+            5,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[4, 2, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            4,
+            2,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 51,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "diameter": 5,
+          "ncv": 1,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "Diam5_Lobster",
+          "category": "Diam5_Lobster",
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 144,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 4,
+          "degs": [
+            4,
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 3, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            3,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 154,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 4,
+          "degs": [
+            4,
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 2, 1],dl=1)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            2,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 159,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4)^(+2)",
+          "category": "S(2^k)^{+t}",
+          "legs": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4)^(+2)"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 210,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[2, 2, 1, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 217,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 5,
+          "degs": [
+            5,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[2, 1, 1, 1],dl=1)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 229,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 3,
+          "max_deg": 5,
+          "degs": [
+            5,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^5,1^0)",
+          "category": "S(2^k,1^c)",
+          "legs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "ParityReflection_S(2^5,1^0)"
+          ]
+        },
+        {
+          "n": 11,
+          "tidx": 230,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 6,
+          "degs": [
+            6,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4,1^2)",
+          "category": "S(2^k,1^c)",
+          "legs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 2,
+          "closed_by": [
+            "L2_3Cut",
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4,1^2)"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 9,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 5,
+          "degs": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[4, 3, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            4,
+            3,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 19,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 5,
+          "degs": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[4, 2, 1],dl=1)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            4,
+            2,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 24,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 5,
+          "degs": [
+            5,
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4)^(+3)",
+          "category": "S(2^k)^{+t}",
+          "legs": [
+            4,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4)^(+3)"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 70,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "diameter": 5,
+          "ncv": 3,
+          "max_deg": 3,
+          "degs": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "Diam5_Lobster",
+          "category": "Diam5_Lobster",
+          "closed_by": [
+            "L2_3Cut",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 126,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 5,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "Diam5_Lobster",
+          "category": "Diam5_Lobster",
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 234,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            4,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 2, 1, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            2,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 235,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 5,
+          "degs": [
+            5,
+            4,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 2, 1],dl=2)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            2,
+            1
+          ],
+          "direct_leaves": 2,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 241,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 5,
+          "degs": [
+            5,
+            4,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[3, 1, 1, 1],dl=1)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            3,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L2_3Cut",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 259,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 5,
+          "ncv": 2,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "Diam5_Lobster",
+          "category": "Diam5_Lobster",
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L2_2Cut+HH_1Leaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 308,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 3,
+          "max_deg": 4,
+          "degs": [
+            4,
+            3,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[2, 2, 2, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            2,
+            2,
+            2,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 312,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 5,
+          "degs": [
+            5,
+            3,
+            3,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[2, 2, 1, 1],dl=1)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 320,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 3,
+          "max_deg": 5,
+          "degs": [
+            5,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^5)^(+1)",
+          "category": "S(2^k)^{+t}",
+          "legs": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "ParityReflection_S(2^5)^(+1)"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 321,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 6,
+          "degs": [
+            6,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[2, 1, 1, 1],dl=2)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 2,
+          "closed_by": [
+            "L2_3Cut",
+            "L1_1Cut+HH_1Leaf",
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 330,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 5,
+          "ncv": 3,
+          "max_deg": 5,
+          "degs": [
+            5,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "Diam5_Lobster",
+          "category": "Diam5_Lobster",
+          "closed_by": [
+            "L2_2Cut+HH_1Leaf"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 335,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 3,
+          "max_deg": 6,
+          "degs": [
+            6,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^5,1^1)",
+          "category": "S(2^k,1^c)",
+          "legs": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 1,
+          "closed_by": [
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^5,1^1)"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 336,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              10
+            ],
+            [
+              0,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 2,
+          "max_deg": 7,
+          "degs": [
+            7,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "S(2^4,1^3)",
+          "category": "S(2^k,1^c)",
+          "legs": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "direct_leaves": 3,
+          "closed_by": [
+            "L2_3Cut",
+            "L2_2Cut+HH_1Leaf",
+            "ParityReflection_S(2^4,1^3)"
+          ]
+        },
+        {
+          "n": 12,
+          "tidx": 347,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              10,
+              11
+            ]
+          ],
+          "diameter": 4,
+          "ncv": 1,
+          "max_deg": 6,
+          "degs": [
+            6,
+            3,
+            3,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "family": "StarOfStars(legs=[5, 2, 1],dl=0)",
+          "category": "Diam4_StarOfStars",
+          "legs": [
+            5,
+            2,
+            1
+          ],
+          "direct_leaves": 0,
+          "closed_by": [
+            "L1_1Cut+HH_PairLeaf",
+            "L2_2Cut+HH_1Leaf",
+            "L2_2Cut+HH_PairLeaf"
+          ]
+        }
+      ]
+    },
+    "parity_reflection_scale_verification": {
+      "theorem_3c_s2k_1c_verified": 288,
+      "theorem_3c_plus_s2k_plus_t_verified": 288,
+      "even_s2k_plus1_center_f1_verified": 48,
+      "max_n_verified": 126
+    },
+    "elapsed_sec": 13.28
+  },
+  "total_elapsed_sec": 66.34
+}

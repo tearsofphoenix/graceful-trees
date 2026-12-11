@@ -18,6 +18,9 @@ from constructive import (
     double_star_even_f1_label,
     enumerate_hrnciar_haviar_neighbors,
     krt_rooted_product_label,
+    s2k_center_leaves_label,
+    s2k_plus_t_label,
+    s2k_plus_u1_f1_label,
     spider_acc_constructive_label,
     spider_one_cut_constructive_label,
     subdivided_star_s2k_label,
@@ -293,6 +296,32 @@ def test_even_double_star_f1_theorem():
     print(f"[PASS] 4-Line Even Double-Star D(a, b) f(u)=1 Theorem verified on ALL {checked} pairs up to n=60 (C+Py)")
 
 
+def test_s2k_plus_t_and_s2k_plus_u1_f1_theorems():
+    """Verify (1) Theorem 3c+ Inverted Parity-Reflection for S(2^k)^{+t} & S(2^k, 1^c) and (2) Theorem 3f S(2^k)^+ f(u1)=1."""
+    # 1) Theorem 3c+: S(2^k)^{+t} (including complement f(center)=1 for t=1) and S(2^k, 1^c)
+    cnt_3c = 0
+    for k in range(2, 51):
+        for t in (1, 2, 5):
+            n, e, lab = s2k_plus_t_label(k, t, complement_for_c1=(t == 1))
+            if t == 1:
+                assert lab[0] == 1
+            assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+            cnt_3c += 1
+        for c in (1, 4):
+            n, e, lab = s2k_center_leaves_label(k, c)
+            assert lab[0] == 0
+            assert verify_graceful_py(n, e, lab) and verify_graceful_c(n, e, lab)
+            cnt_3c += 1
+
+    # 2) Theorem 3f: Closed-Form O(k) S(2^k)^+ with f(u_1) = 1 for ALL k = 2..127 (n <= 256 C+Py) & k = 128..160 (Py)
+    for k in range(2, 161):
+        n, e, lab = s2k_plus_u1_f1_label(k)
+        assert lab[1] == 1 and verify_graceful_py(n, e, lab)
+        if n <= 256:
+            assert verify_graceful_c(n, e, lab)
+    print(f"[PASS] Theorems 3c+ ({cnt_3c} S(2^k)^{{+t}}/S(2^k,1^c) instances) & 3f (S(2^k)^+ f(u1)=1, k=2..160) verified (C+Py)")
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -303,4 +332,5 @@ if __name__ == "__main__":
     test_double_broom_and_unfold_ser_lobster()
     test_closed_form_l1_l2_and_even_n_f1()
     test_even_double_star_f1_theorem()
+    test_s2k_plus_t_and_s2k_plus_u1_f1_theorems()
     print("\nALL TESTS PASSED!")
