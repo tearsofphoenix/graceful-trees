@@ -1,0 +1,99 @@
+{
+  "h1_h2_scale_verification": {
+    "l1_lobsters_verified": 250,
+    "l1_depth3_verified": 250,
+    "l1_max_n": 227,
+    "l2_verified_by_k": {
+      "2": 40,
+      "3": 40,
+      "4": 40,
+      "5": 40
+    },
+    "l2_lobsters_verified": 16,
+    "l2_max_n": 147,
+    "elapsed_sec": 0.07
+  },
+  "h3_closed_form_coverage_n7_n12": {
+    "by_n": {
+      "7": {
+        "noncat_total": 1,
+        "l1_1cut_noncat": 1,
+        "l1_1cut_noncat_pct": 100.0,
+        "l2_2cut_noncat": 1,
+        "l2_2cut_noncat_pct": 100.0,
+        "lobster_total": 1,
+        "l1_1cut_lobster": 1,
+        "l1_1cut_lobster_pct": 100.0,
+        "l2_2cut_lobster": 1,
+        "l2_2cut_lobster_pct": 100.0,
+        "elapsed_sec": 0.0
+      },
+      "8": {
+        "noncat_total": 3,
+        "l1_1cut_noncat": 2,
+        "l1_1cut_noncat_pct": 66.67,
+        "l2_2cut_noncat": 3,
+        "l2_2cut_noncat_pct": 100.0,
+        "lobster_total": 3,
+        "l1_1cut_lobster": 2,
+        "l1_1cut_lobster_pct": 66.67,
+        "l2_2cut_lobster": 3,
+        "l2_2cut_lobster_pct": 100.0,
+        "elapsed_sec": 0.02
+      },
+      "9": {
+        "noncat_total": 11,
+        "l1_1cut_noncat": 7,
+        "l1_1cut_noncat_pct": 63.64,
+        "l2_2cut_noncat": 10,
+        "l2_2cut_noncat_pct": 90.91,
+        "lobster_total": 11,
+        "l1_1cut_lobster": 7,
+        "l1_1cut_lobster_pct": 63.64,
+        "l2_2cut_lobster": 10,
+        "l2_2cut_lobster_pct": 90.91,
+        "elapsed_sec": 0.05
+      },
+      "10": {
+        "noncat_total": 34,
+        "l1_1cut_noncat": 28,
+        "l1_1cut_noncat_pct": 82.35,
+        "l2_2cut_noncat": 32,
+        "l2_2cut_noncat_pct": 94.12,
+        "lobster_total": 33,
+        "l1_1cut_lobster": 27,
+        "l1_1cut_lobster_pct": 81.82,
+        "l2_2cut_lobster": 31,
+        "l2_2cut_lobster_pct": 93.94,
+        "elapsed_sec": 0.15
+      },
+      "11": {
+        "noncat_total": 99,
+        "l1_1cut_noncat": 80,
+        "l1_1cut_noncat_pct": 80.81,
+        "l2_2cut_noncat": 90,
+        "l2_2cut_noncat_pct": 90.91,
+        "lobster_total": 95,
+        "l1_1cut_lobster": 76,
+        "l1_1cut_lobster_pct": 80.0,
+        "l2_2cut_lobster": 86,
+        "l2_2cut_lobster_pct": 90.53,
+        "elapsed_sec": 0.43
+      },
+      "12": {
+        "noncat_total": 279,
+        "l1_1cut_noncat": 223,
+        "l1_1cut_noncat_pct": 79.93,
+        "l2_2cut_noncat": 262,
+        "l2_2cut_noncat_pct": 93.91,
+        "lobster_total": 260,
+        "l1_1cut_lobster": 205,
+        "l1_1cut_lobster_pct": 78.85,
+        "l2_2cut_lobster": 243,
+        "l2_2cut_lobster_pct": 93.46,
+        "elapsed_sec": 1.43
+      }
+    },
+    "total_sec": 2.07
+  }
+}

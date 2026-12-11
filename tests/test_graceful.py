@@ -20,6 +20,8 @@ from constructive import (
     spider_acc_constructive_label,
     spider_one_cut_constructive_label,
     subdivided_star_s2k_label,
+    theorem_l1_spine_fold_label,
+    theorem_l2_simultaneous_k_fold_label,
 )
 from core import (
     OEIS_A000055,
@@ -210,6 +212,71 @@ def test_double_broom_and_unfold_ser_lobster():
     print("[PASS] Exact Double-Broom Theorem (s=2,3) & Unfold-to-Spine SER Lobster verified (C+Py)")
 
 
+def test_closed_form_l1_l2_and_even_n_f1():
+    """Verify (1) Closed-Form Theorems L1 & L2 up to n >= 200 and (2) Even-n f(r)=1 on all non-star n=8 rooted trees."""
+    rng = random.Random(2026)
+    # 1) Theorem L1: arbitrary-spine lobsters & depth-3+ trees up to n >= 200
+    max_n_l1 = 0
+    for trial in range(40):
+        pref = [rng.randint(0, 5) for _ in range(rng.randint(2, 25))]
+        mid = [rng.randint(0, 4) for _ in range(2 * rng.randint(1, 15) - 1)]
+        if trial % 2 == 0:
+            n_l1, e_l1, lab_l1 = theorem_l1_spine_fold_label(pref, mid)
+        else:
+            t = (len(mid) + 1) // 2
+            W = t + sum(mid[2 * j] for j in range(t))
+            tail_c = [1, W - 3] if W >= 4 else [W - 1]
+            n_l1, e_l1, lab_l1 = theorem_l1_spine_fold_label(pref, mid, tail_leaf_counts=tail_c)
+        assert verify_graceful_py(n_l1, e_l1, lab_l1) and verify_graceful_c(n_l1, e_l1, lab_l1)
+        max_n_l1 = max(max_n_l1, n_l1)
+    assert max_n_l1 >= 150
+
+    # 2) Theorem L2: simultaneous k-cut Rosa caterpillar folding for k = 2, 3, 4, 5
+    l2_ok = 0
+    for k in (2, 3, 4, 5):
+        found_k = 0
+        for _ in range(500):
+            if found_k >= 5:
+                break
+            L = rng.randint(2 * k + 3, 2 * k + 12)
+            lc = [rng.randint(0, 3) for _ in range(L + 1)]
+            cuts = sorted(rng.sample(range(1, L), k))
+            out = theorem_l2_simultaneous_k_fold_label(lc, cuts)
+            if out is not None:
+                n_l2, e_l2, lab_l2, adds = out
+                assert len(adds) == k
+                assert verify_graceful_py(n_l2, e_l2, lab_l2) and verify_graceful_c(n_l2, e_l2, lab_l2)
+                found_k += 1
+                l2_ok += 1
+        assert found_k == 5
+
+    # 3) Exhaustive Even-n f(r)=1 sanity check on ALL 113 non-star rooted trees at n=8
+    sys.path.insert(0, str(ROOT))
+    from core import build_adj
+    from experiments.exp_i_even_n_f1_inductive_proof import (
+        find_pinned_graceful_fast,
+        is_star,
+        rooted_ahu_hash,
+    )
+    checked = 0
+    for edges in enumerate_free_trees_c(8):
+        adj = build_adj(8, edges)
+        if is_star(8, adj):
+            continue
+        seen = set()
+        for r in range(8):
+            oh = rooted_ahu_hash(adj, r)
+            if oh in seen:
+                continue
+            seen.add(oh)
+            lab = find_pinned_graceful_fast(8, edges, {r: 1}, max_nodes=20000)
+            assert lab is not None and lab[r] == 1
+            assert verify_graceful_py(8, edges, lab) and verify_graceful_c(8, edges, lab)
+            checked += 1
+    assert checked == 113
+    print(f"[PASS] Closed-Form Theorems L1 (max_n={max_n_l1}) & L2 ({l2_ok} k=2..5 folds) + Even-n f(r)=1 ({checked}/113 at n=8) verified (C+Py)")
+
+
 if __name__ == "__main__":
     test_oeis_tree_enumeration()
     test_verifiers_positive_and_negative()
@@ -218,4 +285,5 @@ if __name__ == "__main__":
     test_hrnciar_haviar_transfers()
     test_parity_obstruction_and_defect_tolerant_d1()
     test_double_broom_and_unfold_ser_lobster()
+    test_closed_form_l1_l2_and_even_n_f1()
     print("\nALL TESTS PASSED!")

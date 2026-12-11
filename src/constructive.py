@@ -583,6 +583,146 @@ def subdivided_star_s2k_label(n: int, edges: Sequence[Tuple[int, int]]) -> Optio
 
 
 # =========================================================================
+# Theorem 3d: Closed-Form O(n) Rosa Caterpillar Spine-Folding Algebra
+#   (Theorems L1 & L2 — Infinite Lobster & Multi-Branch Depth >= 3 Families)
+#
+#   In Rosa's alpha-labeling f of ANY caterpillar C with spine v_0..v_L and
+#   leaf counts c_0..c_L:
+#     (Identity) |f(v_q) - f(v_{q+1})| = |V(C_{>q})| = (L - q) + sum_{i=q+1}^L c_i.
+#     (Theorem L1) For ANY prefix c_0..c_a and ANY odd-length middle c_{a+1}..c_q
+#       (q + 1 - a = 2t even), |f(v_a) - f(v_{q+1})| = t + sum_{j=0}^{t-1} c_{a+2j+1} =: W(a, q).
+#       Folding ANY sub-caterpillar B = C_{>q} of size W(a, q) onto v_a via
+#       (v_q, v_{q+1}) -> (v_a, v_{q+1}) yields an EXACT O(n) graceful tree!
+#     (Theorem L2) For ANY k spine cuts 0 <= q_1 < ... < q_k < L, independently
+#       replacing each (v_{q_j}, v_{q_j+1}) by (u_j, w_j) with u_j in C_{<=q_j},
+#       w_j in block B_j, and |f(u_j) - f(w_j)| = |V(C_{>q_j})| is ALWAYS
+#       connected, acyclic (left-pointing block DAG), and strictly graceful!
+# =========================================================================
+def build_rosa_caterpillar_exact(
+    leaf_counts: Sequence[int], parity_flip: int = 0
+) -> Tuple[int, List[Tuple[int, int]], List[int], List[int], List[List[int]]]:
+    """Build caterpillar C(c_0..c_L) and its exact O(n) Rosa alpha-labeling."""
+    L = len(leaf_counts) - 1
+    spine_ids = list(range(L + 1))
+    edges: List[Tuple[int, int]] = [(i, i + 1) for i in range(L)]
+    spine_leaf_ids: List[List[int]] = [[] for _ in range(L + 1)]
+    nxt = L + 1
+    for i, c in enumerate(leaf_counts):
+        for _ in range(c):
+            edges.append((i, nxt))
+            spine_leaf_ids[i].append(nxt)
+            nxt += 1
+    n = nxt
+    labels = [-1] * n
+    lo, hi = 0, n - 1
+    for i in range(L + 1):
+        if (i + parity_flip) % 2 == 0:
+            labels[i] = lo
+            lo += 1
+            for w in spine_leaf_ids[i]:
+                labels[w] = hi
+                hi -= 1
+        else:
+            labels[i] = hi
+            hi -= 1
+            for w in spine_leaf_ids[i]:
+                labels[w] = lo
+                lo += 1
+    return n, edges, labels, spine_ids, spine_leaf_ids
+
+
+def theorem_l1_spine_fold_label(
+    prefix_leaves: Sequence[int],
+    middle_leaves: Sequence[int],
+    tail_leaf_counts: Optional[Sequence[int]] = None,
+) -> Tuple[int, List[Tuple[int, int]], List[int]]:
+    """
+    Closed-Form Theorem L1 (Same-Parity Spine-Tail Fold) in O(n) time:
+    - prefix_leaves = [c_0, ..., c_a] (arbitrary non-negative ints, len >= 1)
+    - middle_leaves = [c_{a+1}, ..., c_q] (arbitrary non-negative ints, ODD len 2t-1 >= 1)
+    - tail_leaf_counts: optional sub-caterpillar B of exact size W = t + sum_{j=0}^{t-1} middle_leaves[2j]
+      (defaults to star K_{1, W-1}, producing an arbitrary-spine lobster!).
+    """
+    a = len(prefix_leaves) - 1
+    if a < 0 or len(middle_leaves) < 1 or len(middle_leaves) % 2 != 1:
+        raise ValueError("Require len(prefix_leaves) >= 1 and odd len(middle_leaves) >= 1")
+    t = (len(middle_leaves) + 1) // 2
+    W = t + sum(middle_leaves[2 * j] for j in range(t))
+    if tail_leaf_counts is None:
+        tail_leaf_counts = [W - 1]
+    elif sum(1 + c for c in tail_leaf_counts) != W:
+        raise ValueError(f"tail_leaf_counts must have total vertices W={W}")
+
+    all_c = list(prefix_leaves) + list(middle_leaves) + list(tail_leaf_counts)
+    q = a + len(middle_leaves)
+    n, edges, labels, _, _ = build_rosa_caterpillar_exact(all_c, parity_flip=0)
+    assert abs(labels[a] - labels[q + 1]) == W
+    assert abs(labels[q] - labels[q + 1]) == W
+
+    new_edges = [e for e in edges if e != (q, q + 1) and e != (q + 1, q)]
+    new_edges.append((a, q + 1))
+    assert verify_graceful_py(n, new_edges, labels), "Theorem L1 formula verification failed!"
+    return n, new_edges, labels
+
+
+def theorem_l2_simultaneous_k_fold_label(
+    leaf_counts: Sequence[int],
+    cuts: Sequence[int],
+    parity_flip: int = 0,
+    prefer_spine_attach: bool = True,
+) -> Optional[Tuple[int, List[Tuple[int, int]], List[int], List[Tuple[int, int]]]]:
+    """
+    Closed-Form Theorem L2 (Simultaneous k-Cut Rosa Caterpillar Folding) in O(n) time:
+    Independently replaces k spine cuts (v_{q_j}, v_{q_j+1}) -> (u_j, w_j) with u_j in C_{<=q_j},
+    w_j in block B_j, and |f(u_j) - f(w_j)| = |V(C_{>q_j})|.
+    """
+    L = len(leaf_counts) - 1
+    cuts_sorted = sorted(cuts)
+    n, edges, labels, _, spine_leaf_ids = build_rosa_caterpillar_exact(leaf_counts, parity_flip)
+    val_to_v = {labels[v]: v for v in range(n)}
+    v_spine: Dict[int, int] = {}
+    for i in range(L + 1):
+        v_spine[i] = i
+        for w in spine_leaf_ids[i]:
+            v_spine[w] = i
+
+    bounds = list(cuts_sorted) + [L]
+    chosen_adds: List[Tuple[int, int]] = []
+    removed_set = set()
+    for j, qj in enumerate(cuts_sorted):
+        q_next = bounds[j + 1]
+        d_j = sum(1 + leaf_counts[i] for i in range(qj + 1, L + 1))
+        removed_set.add((qj, qj + 1))
+        found: Optional[Tuple[int, int]] = None
+        w_cands = [qj + 1] + [
+            w
+            for i in range(qj + 1, q_next + 1)
+            for w in (([i] if i != qj + 1 else []) + spine_leaf_ids[i])
+        ]
+        for w in w_cands:
+            fw = labels[w]
+            for target_val in (fw - d_j, fw + d_j):
+                if target_val in val_to_v:
+                    u = val_to_v[target_val]
+                    if v_spine[u] <= qj and not (u == qj and w == qj + 1):
+                        if prefer_spine_attach and u <= L and w == qj + 1:
+                            found = (u, w)
+                            break
+                        if found is None:
+                            found = (u, w)
+            if found is not None and prefer_spine_attach and found[0] <= L and found[1] == qj + 1:
+                break
+        if found is None:
+            return None
+        chosen_adds.append(found)
+
+    new_edges = [e for e in edges if e not in removed_set and (e[1], e[0]) not in removed_set]
+    new_edges.extend(chosen_adds)
+    assert verify_graceful_py(n, new_edges, labels), "Theorem L2 verification failed!"
+    return n, new_edges, labels, chosen_adds
+
+
+# =========================================================================
 # Theorem 4: Unified Recursive Constructive Prover
 #   Attempts to prove T is graceful purely via constructive theorems:
 #     1. Rosa Caterpillar alpha-labeling
