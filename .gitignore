@@ -13,3 +13,5 @@ c_engine/libgraceful.so
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*_arxiv.tar.gz
+
