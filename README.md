@@ -8,7 +8,7 @@ Companion code, independent C/Python verifiers, exhaustive JSON certificates, an
 
 > **Isaac Liu** (Panda Intelligence Software LTD · `i@pandacat.ai` · ORCID [`0009-0003-7255-9217`](https://orcid.org/0009-0003-7255-9217))  
 > *Spine-Folding Algebra, Parity Obstructions, and Defect-Tolerant Inductive Closure for Rosa's Graceful Tree Conjecture*  
-> 📄 **Manuscript**: [`paper/graceful_trees_constructive_algebra.pdf`](paper/graceful_trees_constructive_algebra.pdf) (21 pages) · [`graceful_trees_constructive_algebra.tex`](paper/graceful_trees_constructive_algebra.tex) · **DOI**: [`10.5281/zenodo.25089490`](https://doi.org/10.5281/zenodo.25089490)
+> 📄 **Manuscript**: [`paper/graceful_trees_constructive_algebra.pdf`](paper/graceful_trees_constructive_algebra.pdf) (22 pages) · [`graceful_trees_constructive_algebra.tex`](paper/graceful_trees_constructive_algebra.tex) · **DOI**: [`10.5281/zenodo.25089490`](https://doi.org/10.5281/zenodo.25089490)
 
 ---
 
@@ -43,7 +43,7 @@ python3 reproduce_paper.py
 #    and the n<=14 zero-circularity E-Even closure (Exp O) from scratch.
 python3 reproduce_paper.py --full
 
-# 3. Rebuild the 20-page PDF manuscript (requires pdflatex) or package an arXiv tarball:
+# 3. Rebuild the 22-page PDF manuscript (requires pdflatex) or package an arXiv tarball:
 make -C paper pdf
 make -C paper arxiv
 ```
@@ -55,7 +55,7 @@ make -C paper arxiv
 ```text
 graceful-trees/
 ├── paper/
-│   ├── graceful_trees_constructive_algebra.tex   # 20-page AMS LaTeX manuscript (incl. Appendix A)
+│   ├── graceful_trees_constructive_algebra.tex   # 22-page AMS LaTeX manuscript (incl. Appendix A)
 │   ├── graceful_trees_constructive_algebra.pdf   # Compiled camera-ready PDF
 │   ├── Makefile                                  # `make pdf` and `make arxiv`
 │   └── SUBMISSION_GUIDE.md                       # Publishing roadmap, journal list & email templates
