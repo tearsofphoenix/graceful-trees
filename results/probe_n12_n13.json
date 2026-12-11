@@ -1,0 +1,24 @@
+{
+  "n13_alpha_defect": {
+    "total": 1301,
+    "distribution": {
+      "0": 1219,
+      "1": 82
+    },
+    "alpha_pct": 93.7,
+    "defect_ge2_examples": []
+  },
+  "n12_transfer_proof": {
+    "total_trees": 551,
+    "caterpillars_depth0": 272,
+    "krt_depth0": 12,
+    "total_constructively_proved": 551,
+    "coverage_pct": 100.0,
+    "by_transfer_depth": {
+      "0": 284,
+      "1": 215,
+      "2": 52
+    }
+  },
+  "elapsed_sec": 23.23
+}

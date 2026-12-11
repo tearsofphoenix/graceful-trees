@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+*.o
+c_engine/graceful_engine
+c_engine/libgraceful.dylib
+c_engine/libgraceful.so

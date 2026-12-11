@@ -1,0 +1,1921 @@
+{
+  "structured_stress_test": {
+    "n=36": {
+      "total_tested": 127,
+      "total_solved": 127,
+      "families": {
+        "random_prufer": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 1332,
+          "max_work": 15677,
+          "avg_alpha_defect": 3.44,
+          "time_sec": 0.068
+        },
+        "subcubic_maxdeg3": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 1200,
+          "max_work": 15885,
+          "avg_alpha_defect": 4.08,
+          "time_sec": 0.039
+        },
+        "lobster_deg3": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 2666,
+          "max_work": 28599,
+          "avg_alpha_defect": 4.45,
+          "time_sec": 0.035
+        },
+        "lobster_general": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 1133,
+          "max_work": 5286,
+          "avg_alpha_defect": 4.6,
+          "time_sec": 0.01
+        },
+        "double_star_subdiv": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 515,
+          "max_work": 1313,
+          "avg_alpha_defect": 4.05,
+          "time_sec": 0.006
+        },
+        "balanced_binary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 285,
+          "max_work": 285,
+          "avg_alpha_defect": 4,
+          "time_sec": 0.0
+        },
+        "balanced_ternary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 4265,
+          "max_work": 4265,
+          "avg_alpha_defect": 3,
+          "time_sec": 0.01
+        },
+        "equal_leg_spiders": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 3,
+          "median_work": 161,
+          "max_work": 4386,
+          "avg_alpha_defect": 4.67,
+          "time_sec": 0.011
+        },
+        "firecrackers_bananas": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 3,
+          "median_work": 7,
+          "max_work": 2146,
+          "avg_alpha_defect": 2.67,
+          "time_sec": 0.008
+        },
+        "brooms_caterpillars": {
+          "tested": 3,
+          "solved": 3,
+          "constructive_proved": 3,
+          "median_work": 0,
+          "max_work": 0,
+          "avg_alpha_defect": 0,
+          "time_sec": 0.0
+        }
+      }
+    },
+    "n=50": {
+      "total_tested": 127,
+      "total_solved": 127,
+      "families": {
+        "random_prufer": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 27877,
+          "max_work": 199299,
+          "avg_alpha_defect": 8.48,
+          "time_sec": 0.239
+        },
+        "subcubic_maxdeg3": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 25699,
+          "max_work": 63764,
+          "avg_alpha_defect": 7.8,
+          "time_sec": 0.117
+        },
+        "lobster_deg3": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 11714,
+          "max_work": 109585,
+          "avg_alpha_defect": 7.75,
+          "time_sec": 0.122
+        },
+        "lobster_general": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 2596,
+          "max_work": 13657,
+          "avg_alpha_defect": 8.35,
+          "time_sec": 0.019
+        },
+        "double_star_subdiv": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 131,
+          "max_work": 15140,
+          "avg_alpha_defect": 5.75,
+          "time_sec": 0.019
+        },
+        "balanced_binary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 27646,
+          "max_work": 27646,
+          "avg_alpha_defect": 7,
+          "time_sec": 0.028
+        },
+        "balanced_ternary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 48008,
+          "max_work": 48008,
+          "avg_alpha_defect": 8,
+          "time_sec": 0.052
+        },
+        "equal_leg_spiders": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 2,
+          "median_work": 26234,
+          "max_work": 385739,
+          "avg_alpha_defect": 7.5,
+          "time_sec": 0.38
+        },
+        "firecrackers_bananas": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 3,
+          "median_work": 201,
+          "max_work": 10145,
+          "avg_alpha_defect": 3,
+          "time_sec": 0.012
+        },
+        "brooms_caterpillars": {
+          "tested": 3,
+          "solved": 3,
+          "constructive_proved": 3,
+          "median_work": 0,
+          "max_work": 0,
+          "avg_alpha_defect": 0,
+          "time_sec": 0.0
+        }
+      }
+    },
+    "n=75": {
+      "total_tested": 127,
+      "total_solved": 126,
+      "families": {
+        "random_prufer": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 280125,
+          "max_work": 1385741,
+          "avg_alpha_defect": 12.4,
+          "time_sec": 2.332
+        },
+        "subcubic_maxdeg3": {
+          "tested": 25,
+          "solved": 25,
+          "constructive_proved": 0,
+          "median_work": 290119,
+          "max_work": 1121670,
+          "avg_alpha_defect": 13.12,
+          "time_sec": 1.907
+        },
+        "lobster_deg3": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 643152,
+          "max_work": 1995433,
+          "avg_alpha_defect": 13.8,
+          "time_sec": 4.469
+        },
+        "lobster_general": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 32377,
+          "max_work": 225036,
+          "avg_alpha_defect": 13.4,
+          "time_sec": 0.435
+        },
+        "double_star_subdiv": {
+          "tested": 20,
+          "solved": 20,
+          "constructive_proved": 0,
+          "median_work": 762,
+          "max_work": 60055,
+          "avg_alpha_defect": 9.05,
+          "time_sec": 0.092
+        },
+        "balanced_binary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 1152404,
+          "max_work": 1152404,
+          "avg_alpha_defect": 13,
+          "time_sec": 1.542
+        },
+        "balanced_ternary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 128590,
+          "max_work": 128590,
+          "avg_alpha_defect": 12,
+          "time_sec": 0.183
+        },
+        "equal_leg_spiders": {
+          "tested": 6,
+          "solved": 5,
+          "constructive_proved": 2,
+          "median_work": 9,
+          "max_work": 1920007,
+          "avg_alpha_defect": 10.2,
+          "time_sec": 14.337
+        },
+        "firecrackers_bananas": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 3,
+          "median_work": 131,
+          "max_work": 4591,
+          "avg_alpha_defect": 5,
+          "time_sec": 0.009
+        },
+        "brooms_caterpillars": {
+          "tested": 3,
+          "solved": 3,
+          "constructive_proved": 3,
+          "median_work": 0,
+          "max_work": 0,
+          "avg_alpha_defect": 0,
+          "time_sec": 0.0
+        }
+      }
+    },
+    "n=100": {
+      "total_tested": 83,
+      "total_solved": 76,
+      "families": {
+        "random_prufer": {
+          "tested": 15,
+          "solved": 14,
+          "constructive_proved": 0,
+          "median_work": 1198306,
+          "max_work": 2493311,
+          "avg_alpha_defect": 18.07,
+          "time_sec": 29.34
+        },
+        "subcubic_maxdeg3": {
+          "tested": 15,
+          "solved": 14,
+          "constructive_proved": 0,
+          "median_work": 1363812,
+          "max_work": 2718754,
+          "avg_alpha_defect": 18.5,
+          "time_sec": 28.307
+        },
+        "lobster_deg3": {
+          "tested": 12,
+          "solved": 8,
+          "constructive_proved": 0,
+          "median_work": 2064483,
+          "max_work": 2930122,
+          "avg_alpha_defect": 16.62,
+          "time_sec": 28.361
+        },
+        "lobster_general": {
+          "tested": 12,
+          "solved": 12,
+          "constructive_proved": 0,
+          "median_work": 248831,
+          "max_work": 2926283,
+          "avg_alpha_defect": 20.67,
+          "time_sec": 6.089
+        },
+        "double_star_subdiv": {
+          "tested": 12,
+          "solved": 12,
+          "constructive_proved": 0,
+          "median_work": 10359,
+          "max_work": 280243,
+          "avg_alpha_defect": 14,
+          "time_sec": 0.606
+        },
+        "balanced_binary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 1655191,
+          "max_work": 1655191,
+          "avg_alpha_defect": 20,
+          "time_sec": 2.836
+        },
+        "balanced_ternary": {
+          "tested": 1,
+          "solved": 1,
+          "constructive_proved": 0,
+          "median_work": 506259,
+          "max_work": 506259,
+          "avg_alpha_defect": 14,
+          "time_sec": 0.909
+        },
+        "equal_leg_spiders": {
+          "tested": 6,
+          "solved": 5,
+          "constructive_proved": 3,
+          "median_work": 0,
+          "max_work": 2857572,
+          "avg_alpha_defect": 14,
+          "time_sec": 25.026
+        },
+        "firecrackers_bananas": {
+          "tested": 6,
+          "solved": 6,
+          "constructive_proved": 3,
+          "median_work": 388,
+          "max_work": 13160,
+          "avg_alpha_defect": 6,
+          "time_sec": 0.031
+        },
+        "brooms_caterpillars": {
+          "tested": 3,
+          "solved": 3,
+          "constructive_proved": 3,
+          "median_work": 0,
+          "max_work": 0,
+          "avg_alpha_defect": 0,
+          "time_sec": 0.0
+        }
+      }
+    },
+    "scale_probe_n150": {
+      "prufer_150": {
+        "verified": false,
+        "steps": -1,
+        "method": "Directed Weighted Tabu/SA",
+        "time_sec": 90.614
+      },
+      "subcubic_150": {
+        "verified": false,
+        "steps": -1,
+        "method": "Directed Weighted Tabu/SA",
+        "time_sec": 83.399
+      },
+      "lobster_150": {
+        "verified": true,
+        "steps": 5440574,
+        "method": "Directed Weighted Tabu/SA",
+        "time_sec": 37.035
+      },
+      "binary_150": {
+        "verified": false,
+        "steps": -1,
+        "method": "Directed Weighted Tabu/SA",
+        "time_sec": 76.736
+      },
+      "spider_3leg_150": {
+        "verified": true,
+        "steps": 0,
+        "method": "One-Cut Rosa-Path Transfer for 3-Leg Spider S(a,c,c) (n=150)",
+        "time_sec": 0.0002
+      }
+    }
+  },
+  "stress_elapsed_sec": 238.62,
+  "adversarial_evolution": {
+    "n=36": {
+      "n": 36,
+      "generations": [
+        {
+          "gen": 1,
+          "max_hardness": 26959.0,
+          "med_hardness": 1936.3,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 17,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.361,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 2,
+          "max_hardness": 8376.3,
+          "med_hardness": 3155.0,
+          "top_unsolved_of_3": 0,
+          "top_diameter": 12,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.444,
+          "top_bipartite_imbalance": 0.111
+        },
+        {
+          "gen": 3,
+          "max_hardness": 10628.0,
+          "med_hardness": 3139.3,
+          "top_unsolved_of_3": 0,
+          "top_diameter": 11,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.5,
+          "top_bipartite_imbalance": 0.111
+        },
+        {
+          "gen": 4,
+          "max_hardness": 21519.3,
+          "med_hardness": 3207.5,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 18,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.361,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 5,
+          "max_hardness": 27329.0,
+          "med_hardness": 8714.0,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 19,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.306,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 6,
+          "max_hardness": 24626.3,
+          "med_hardness": 3801.7,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 19,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.306,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 7,
+          "max_hardness": 16495.7,
+          "med_hardness": 6813.5,
+          "top_unsolved_of_3": 0,
+          "top_diameter": 19,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.361,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 8,
+          "max_hardness": 30549.3,
+          "med_hardness": 5723.5,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 20,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.333,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 9,
+          "max_hardness": 22675.0,
+          "med_hardness": 7312.8,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 19,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.361,
+          "top_bipartite_imbalance": 0.056
+        },
+        {
+          "gen": 10,
+          "max_hardness": 21807.7,
+          "med_hardness": 6569.0,
+          "top_unsolved_of_3": 1,
+          "top_diameter": 20,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.333,
+          "top_bipartite_imbalance": 0.056
+        }
+      ],
+      "hardest_tree_invariants": {
+        "n": 36,
+        "diameter": 20,
+        "max_deg": 5,
+        "leaves": 12,
+        "leaf_ratio": 0.3333333333333333,
+        "branch_pts": 7,
+        "bipartite_imbalance": 0.05555555555555555,
+        "non_cat_verts": 7,
+        "max_dist_spine": 3,
+        "is_caterpillar": 0,
+        "is_lobster": 0
+      },
+      "random_baseline_invariants": {
+        "avg_diameter": 14.68,
+        "avg_max_deg": 4.62,
+        "avg_leaf_ratio": 0.396,
+        "avg_bipartite_imbalance": 0.079
+      },
+      "hardest_tree_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          30
+        ],
+        [
+          7,
+          35
+        ],
+        [
+          9,
+          22
+        ],
+        [
+          13,
+          15
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          19
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          23,
+          31
+        ],
+        [
+          28,
+          18
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          30,
+          27
+        ],
+        [
+          27,
+          21
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          25,
+          12
+        ],
+        [
+          12,
+          29
+        ],
+        [
+          32,
+          24
+        ],
+        [
+          24,
+          19
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          33,
+          22
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          14,
+          17
+        ],
+        [
+          34,
+          31
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          10,
+          17
+        ],
+        [
+          26,
+          35
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          24,
+          26
+        ],
+        [
+          3,
+          12
+        ]
+      ],
+      "heavy_verification": {
+        "verified_graceful": true,
+        "steps": 9822,
+        "time_sec": 0.01,
+        "alpha_defect": 6
+      }
+    },
+    "n=50": {
+      "n": 50,
+      "generations": [
+        {
+          "gen": 1,
+          "max_hardness": 60000.0,
+          "med_hardness": 17623.3,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.32,
+          "top_bipartite_imbalance": 0.04
+        },
+        {
+          "gen": 2,
+          "max_hardness": 60000.0,
+          "med_hardness": 28931.7,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.32,
+          "top_bipartite_imbalance": 0.04
+        },
+        {
+          "gen": 3,
+          "max_hardness": 60000.0,
+          "med_hardness": 37427.2,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 21,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.34,
+          "top_bipartite_imbalance": 0.12
+        },
+        {
+          "gen": 4,
+          "max_hardness": 60000.0,
+          "med_hardness": 31973.8,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.34,
+          "top_bipartite_imbalance": 0.04
+        },
+        {
+          "gen": 5,
+          "max_hardness": 60000.0,
+          "med_hardness": 40928.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 23,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.36,
+          "top_bipartite_imbalance": 0.0
+        },
+        {
+          "gen": 6,
+          "max_hardness": 60000.0,
+          "med_hardness": 37368.2,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.34,
+          "top_bipartite_imbalance": 0.0
+        },
+        {
+          "gen": 7,
+          "max_hardness": 60000.0,
+          "med_hardness": 37201.5,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.36,
+          "top_bipartite_imbalance": 0.04
+        },
+        {
+          "gen": 8,
+          "max_hardness": 60000.0,
+          "med_hardness": 47123.3,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 4,
+          "top_leaf_ratio": 0.32,
+          "top_bipartite_imbalance": 0.0
+        },
+        {
+          "gen": 9,
+          "max_hardness": 60000.0,
+          "med_hardness": 47428.7,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.34,
+          "top_bipartite_imbalance": 0.04
+        },
+        {
+          "gen": 10,
+          "max_hardness": 60000.0,
+          "med_hardness": 52504.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 25,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.34,
+          "top_bipartite_imbalance": 0.04
+        }
+      ],
+      "hardest_tree_invariants": {
+        "n": 50,
+        "diameter": 25,
+        "max_deg": 4,
+        "leaves": 16,
+        "leaf_ratio": 0.32,
+        "branch_pts": 12,
+        "bipartite_imbalance": 0.04,
+        "non_cat_verts": 10,
+        "max_dist_spine": 5,
+        "is_caterpillar": 0,
+        "is_lobster": 0
+      },
+      "random_baseline_invariants": {
+        "avg_diameter": 18.8,
+        "avg_max_deg": 4.64,
+        "avg_leaf_ratio": 0.384,
+        "avg_bipartite_imbalance": 0.048
+      },
+      "hardest_tree_edges": [
+        [
+          4,
+          38
+        ],
+        [
+          7,
+          23
+        ],
+        [
+          10,
+          45
+        ],
+        [
+          14,
+          27
+        ],
+        [
+          15,
+          47
+        ],
+        [
+          17,
+          12
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          24,
+          34
+        ],
+        [
+          25,
+          9
+        ],
+        [
+          9,
+          26
+        ],
+        [
+          28,
+          3
+        ],
+        [
+          3,
+          37
+        ],
+        [
+          29,
+          6
+        ],
+        [
+          6,
+          16
+        ],
+        [
+          35,
+          13
+        ],
+        [
+          36,
+          12
+        ],
+        [
+          12,
+          43
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          38,
+          21
+        ],
+        [
+          41,
+          23
+        ],
+        [
+          42,
+          5
+        ],
+        [
+          43,
+          2
+        ],
+        [
+          2,
+          39
+        ],
+        [
+          39,
+          11
+        ],
+        [
+          11,
+          27
+        ],
+        [
+          27,
+          30
+        ],
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          33
+        ],
+        [
+          33,
+          18
+        ],
+        [
+          46,
+          32
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          22,
+          18
+        ],
+        [
+          18,
+          26
+        ],
+        [
+          26,
+          19
+        ],
+        [
+          19,
+          5
+        ],
+        [
+          47,
+          16
+        ],
+        [
+          16,
+          31
+        ],
+        [
+          31,
+          45
+        ],
+        [
+          45,
+          34
+        ],
+        [
+          34,
+          44
+        ],
+        [
+          44,
+          13
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          21,
+          8
+        ],
+        [
+          48,
+          5
+        ],
+        [
+          5,
+          23
+        ],
+        [
+          23,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          49
+        ]
+      ],
+      "heavy_verification": {
+        "verified_graceful": true,
+        "steps": 18699,
+        "time_sec": 0.022,
+        "alpha_defect": 8
+      }
+    },
+    "n=75": {
+      "n": 75,
+      "generations": [
+        {
+          "gen": 1,
+          "max_hardness": 240000.0,
+          "med_hardness": 168873.2,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 17,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.347,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 2,
+          "max_hardness": 240000.0,
+          "med_hardness": 215189.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 17,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.347,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 3,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 17,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.413,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 4,
+          "max_hardness": 240000.0,
+          "med_hardness": 216894.3,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 17,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.413,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 5,
+          "max_hardness": 240000.0,
+          "med_hardness": 215481.7,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 17,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.413,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 6,
+          "max_hardness": 240000.0,
+          "med_hardness": 185808.8,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 19,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.373,
+          "top_bipartite_imbalance": 0.013
+        },
+        {
+          "gen": 7,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 19,
+          "top_max_deg": 3,
+          "top_leaf_ratio": 0.373,
+          "top_bipartite_imbalance": 0.013
+        }
+      ],
+      "hardest_tree_invariants": {
+        "n": 75,
+        "diameter": 17,
+        "max_deg": 3,
+        "leaves": 26,
+        "leaf_ratio": 0.3466666666666667,
+        "branch_pts": 24,
+        "bipartite_imbalance": 0.013333333333333334,
+        "non_cat_verts": 47,
+        "max_dist_spine": 7,
+        "is_caterpillar": 0,
+        "is_lobster": 0
+      },
+      "random_baseline_invariants": {
+        "avg_diameter": 24.46,
+        "avg_max_deg": 4.88,
+        "avg_leaf_ratio": 0.371,
+        "avg_bipartite_imbalance": 0.039
+      },
+      "hardest_tree_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          10,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          3,
+          19
+        ],
+        [
+          13,
+          20
+        ],
+        [
+          18,
+          21
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          21,
+          25
+        ],
+        [
+          7,
+          26
+        ],
+        [
+          4,
+          27
+        ],
+        [
+          20,
+          28
+        ],
+        [
+          4,
+          29
+        ],
+        [
+          8,
+          30
+        ],
+        [
+          23,
+          31
+        ],
+        [
+          19,
+          32
+        ],
+        [
+          28,
+          33
+        ],
+        [
+          18,
+          34
+        ],
+        [
+          21,
+          35
+        ],
+        [
+          15,
+          36
+        ],
+        [
+          6,
+          37
+        ],
+        [
+          9,
+          38
+        ],
+        [
+          26,
+          39
+        ],
+        [
+          33,
+          40
+        ],
+        [
+          24,
+          41
+        ],
+        [
+          38,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          19,
+          44
+        ],
+        [
+          7,
+          45
+        ],
+        [
+          33,
+          46
+        ],
+        [
+          25,
+          47
+        ],
+        [
+          31,
+          48
+        ],
+        [
+          43,
+          49
+        ],
+        [
+          36,
+          50
+        ],
+        [
+          46,
+          51
+        ],
+        [
+          44,
+          52
+        ],
+        [
+          48,
+          53
+        ],
+        [
+          53,
+          54
+        ],
+        [
+          26,
+          55
+        ],
+        [
+          34,
+          56
+        ],
+        [
+          38,
+          57
+        ],
+        [
+          20,
+          58
+        ],
+        [
+          54,
+          59
+        ],
+        [
+          49,
+          60
+        ],
+        [
+          47,
+          61
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          56,
+          63
+        ],
+        [
+          37,
+          64
+        ],
+        [
+          28,
+          65
+        ],
+        [
+          31,
+          66
+        ],
+        [
+          55,
+          67
+        ],
+        [
+          24,
+          68
+        ],
+        [
+          64,
+          69
+        ],
+        [
+          30,
+          70
+        ],
+        [
+          63,
+          71
+        ],
+        [
+          35,
+          72
+        ],
+        [
+          67,
+          73
+        ],
+        [
+          60,
+          74
+        ]
+      ],
+      "heavy_verification": {
+        "verified_graceful": true,
+        "steps": 98870,
+        "time_sec": 0.156,
+        "alpha_defect": 12
+      }
+    },
+    "n=100": {
+      "n": 100,
+      "generations": [
+        {
+          "gen": 1,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 2,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 3,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 4,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 5,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 6,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        },
+        {
+          "gen": 7,
+          "max_hardness": 240000.0,
+          "med_hardness": 240000.0,
+          "top_unsolved_of_3": 3,
+          "top_diameter": 22,
+          "top_max_deg": 5,
+          "top_leaf_ratio": 0.37,
+          "top_bipartite_imbalance": 0.02
+        }
+      ],
+      "hardest_tree_invariants": {
+        "n": 100,
+        "diameter": 22,
+        "max_deg": 5,
+        "leaves": 37,
+        "leaf_ratio": 0.37,
+        "branch_pts": 22,
+        "bipartite_imbalance": 0.02,
+        "non_cat_verts": 57,
+        "max_dist_spine": 7,
+        "is_caterpillar": 0,
+        "is_lobster": 0
+      },
+      "random_baseline_invariants": {
+        "avg_diameter": 29.92,
+        "avg_max_deg": 5.26,
+        "avg_leaf_ratio": 0.368,
+        "avg_bipartite_imbalance": 0.04
+      },
+      "hardest_tree_edges": [
+        [
+          3,
+          27
+        ],
+        [
+          4,
+          63
+        ],
+        [
+          7,
+          53
+        ],
+        [
+          8,
+          74
+        ],
+        [
+          10,
+          24
+        ],
+        [
+          14,
+          90
+        ],
+        [
+          19,
+          51
+        ],
+        [
+          21,
+          5
+        ],
+        [
+          5,
+          54
+        ],
+        [
+          22,
+          82
+        ],
+        [
+          24,
+          76
+        ],
+        [
+          26,
+          93
+        ],
+        [
+          28,
+          38
+        ],
+        [
+          30,
+          94
+        ],
+        [
+          31,
+          35
+        ],
+        [
+          32,
+          11
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          15,
+          13
+        ],
+        [
+          33,
+          70
+        ],
+        [
+          34,
+          88
+        ],
+        [
+          35,
+          45
+        ],
+        [
+          39,
+          52
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          47,
+          70
+        ],
+        [
+          48,
+          58
+        ],
+        [
+          49,
+          51
+        ],
+        [
+          50,
+          92
+        ],
+        [
+          51,
+          9
+        ],
+        [
+          53,
+          12
+        ],
+        [
+          12,
+          72
+        ],
+        [
+          54,
+          99
+        ],
+        [
+          56,
+          29
+        ],
+        [
+          29,
+          96
+        ],
+        [
+          58,
+          92
+        ],
+        [
+          60,
+          37
+        ],
+        [
+          37,
+          20
+        ],
+        [
+          20,
+          91
+        ],
+        [
+          62,
+          55
+        ],
+        [
+          55,
+          9
+        ],
+        [
+          9,
+          25
+        ],
+        [
+          25,
+          86
+        ],
+        [
+          64,
+          16
+        ],
+        [
+          16,
+          46
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          17,
+          99
+        ],
+        [
+          65,
+          52
+        ],
+        [
+          66,
+          44
+        ],
+        [
+          68,
+          91
+        ],
+        [
+          69,
+          44
+        ],
+        [
+          71,
+          44
+        ],
+        [
+          78,
+          43
+        ],
+        [
+          81,
+          89
+        ],
+        [
+          82,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          83,
+          1
+        ],
+        [
+          84,
+          70
+        ],
+        [
+          70,
+          59
+        ],
+        [
+          59,
+          76
+        ],
+        [
+          85,
+          72
+        ],
+        [
+          72,
+          27
+        ],
+        [
+          89,
+          75
+        ],
+        [
+          75,
+          42
+        ],
+        [
+          90,
+          73
+        ],
+        [
+          73,
+          86
+        ],
+        [
+          86,
+          27
+        ],
+        [
+          91,
+          6
+        ],
+        [
+          6,
+          52
+        ],
+        [
+          92,
+          18
+        ],
+        [
+          18,
+          52
+        ],
+        [
+          52,
+          76
+        ],
+        [
+          76,
+          88
+        ],
+        [
+          93,
+          74
+        ],
+        [
+          94,
+          43
+        ],
+        [
+          43,
+          63
+        ],
+        [
+          63,
+          27
+        ],
+        [
+          27,
+          79
+        ],
+        [
+          79,
+          13
+        ],
+        [
+          13,
+          61
+        ],
+        [
+          61,
+          40
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          95,
+          38
+        ],
+        [
+          38,
+          87
+        ],
+        [
+          87,
+          42
+        ],
+        [
+          96,
+          57
+        ],
+        [
+          57,
+          80
+        ],
+        [
+          80,
+          74
+        ],
+        [
+          97,
+          36
+        ],
+        [
+          36,
+          42
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          1,
+          41
+        ],
+        [
+          98,
+          41
+        ],
+        [
+          41,
+          74
+        ],
+        [
+          74,
+          44
+        ],
+        [
+          44,
+          77
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          2,
+          88
+        ],
+        [
+          88,
+          67
+        ],
+        [
+          67,
+          23
+        ],
+        [
+          23,
+          99
+        ]
+      ],
+      "heavy_verification": {
+        "verified_graceful": true,
+        "steps": 219734,
+        "time_sec": 0.443,
+        "alpha_defect": 20
+      }
+    }
+  },
+  "ga_elapsed_sec": 18.6,
+  "elapsed_sec": 257.22
+}

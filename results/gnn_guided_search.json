@@ -1,0 +1,62 @@
+{
+  "results": {
+    "unseen_n14_noncat": {
+      "count": 100,
+      "node_budget": 150,
+      "random": {
+        "solved": 0,
+        "solve_pct": 0.0,
+        "avg_nodes": 151
+      },
+      "heuristic": {
+        "solved": 74,
+        "solve_pct": 74.0,
+        "avg_nodes": 79.9
+      },
+      "gnn": {
+        "solved": 80,
+        "solve_pct": 80.0,
+        "avg_nodes": 72.2
+      }
+    },
+    "zeroshot_n18": {
+      "count": 58,
+      "node_budget": 250,
+      "random": {
+        "solved": 0,
+        "solve_pct": 0.0,
+        "avg_nodes": 251
+      },
+      "heuristic": {
+        "solved": 31,
+        "solve_pct": 53.4,
+        "avg_nodes": 161.6
+      },
+      "gnn": {
+        "solved": 33,
+        "solve_pct": 56.9,
+        "avg_nodes": 164.2
+      }
+    },
+    "zeroshot_n22": {
+      "count": 50,
+      "node_budget": 300,
+      "random": {
+        "solved": 0,
+        "solve_pct": 0.0,
+        "avg_nodes": 301
+      },
+      "heuristic": {
+        "solved": 19,
+        "solve_pct": 38.0,
+        "avg_nodes": 241.9
+      },
+      "gnn": {
+        "solved": 20,
+        "solve_pct": 40.0,
+        "avg_nodes": 232.2
+      }
+    }
+  },
+  "elapsed_sec": 9.26
+}
